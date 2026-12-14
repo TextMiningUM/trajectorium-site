@@ -291,3 +291,4 @@ Speltheorie maakt taalmodellen niet rationeel, en haar aannames passen slecht bi
 - [De institutionele slotgracht: waarom CTO's niet kunnen stoppen bij prompts en skill files](de-institutionele-slotgracht.qmd), waarom deterministische regels rondom een model er meer toe doen dan modellen die elkaar bewaken
 - [Denk als alien, handel als mens: de AlphaGo Zero-les voor agentische architecturen](denk-als-alien-handel-als-mens.qmd), waarom het oordeel van een externe beoordelaar moet komen en nooit van het model zelf
 - [Er is geen data zoals vreemde data](er-is-geen-data-zoals-vreemde-data.qmd), waarom een gesloten lus van modellen die modeluitvoer beoordelen geen nieuwe informatie toevoegt
+- [Van *think step by step* naar *reasoning models*](van-think-step-by-step-naar-reasoning-models.qmd), hoe één model leert redeneren voordat er meerdere worden gevraagd het eens te worden

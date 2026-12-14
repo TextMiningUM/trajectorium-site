@@ -102,3 +102,4 @@ Beide stukken blijken dus over hetzelfde te gaan. **De waarde zit in de externe 
 - [Het Besturen van de Autonome Organisatie](het-autonome-bedrijf-besturen.qmd), wie is verantwoordelijk als de afstemmingslaag wordt omzeild of verkeerd geconfigureerd
 - [Van Drieluik naar Quintuplet](van-drieluik-naar-quintuplet.qmd), hoe gestructureerde redeneertraces, in plaats van vrije generatie, de afstemmingslaag iets geven dat zij kan beoordelen
 - [Als vier agents het eens zijn](als-vier-agents-het-eens-zijn.qmd), de externe beoordelaar toegepast op multi-agent-systemen: waarom consensus tussen agents een waarneming is en geen oordeel
+- [Van *think step by step* naar *reasoning models*](van-think-step-by-step-naar-reasoning-models.qmd), hoe *verifiable rewards* de externe beoordelaar de manier maakten waarop *reasoning models* worden getraind

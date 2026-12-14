@@ -1,0 +1,454 @@
+---
+title: "From 'Think Step by Step' to Thinking Models: how LLMs learned to reason, and why an agent is something else"
+description: "A reasoning model is a language model with different weights. An agent is a language model with a world attached. How training changed the first, and what the second adds."
+date: 2026-11-15
+author: "Jan Scholtes"
+image: "https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp"
+categories: [fundamentals, text-to-action]
+lang: en
+---
+
+![](https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp){fig-align="center" .blog-hero-image}
+
+*Estimated reading time: 28 minutes*
+
+*"Reasoning model" and "agent" are used as if they meant the same thing. They do not. One is a language model with different weights. The other is a language model with a world attached. This post explains both, and how we got from one prompt trick to here in six years.*
+
+In 2020, players of the text adventure AI Dungeon noticed something odd. When they asked GPT-3 to solve a sum "step by step", it got the answer right far more often. As The Atlantic reconstructed this year, that was more than a year before researchers published the same finding under the name chain-of-thought prompting.
+
+Six years later that accident is an industry. The behaviour is trained into the weights, an answer can cost thousands of hidden "thinking" tokens, and vendors sell it as a product tier. Around it a second idea has grown: the agent, a model that does not just answer but acts.
+
+The argument of this post fits in three sentences. A language model reasons by writing intermediate results into its own context and reading them back. A reasoning model is an ordinary LLM whose weights were trained to do that without being asked. An agent is that model placed in a loop with tools, memory, checks and a budget.
+
+Three questions run through the whole story. Their answers changed every two years.
+
+| Question | 2022 to 2023 | 2024 to 2025 | 2026 |
+|---|---|---|---|
+| Who writes the chain of reasoning? | The prompt | The training | The model writes it; the harness supplies the world |
+| Who judges it? | The model itself | Humans, then a reward model, then a checker | The environment: a test that passes, a user who objects |
+| When is the compute spent? | At run time, in extra tokens | At training time, in reinforcement learning | Both, with a thinking budget per request |
+
+## What Reasoning Is Inside an LLM
+
+Take a problem from the original chain-of-thought paper. Roger has 5 tennis balls. He buys 2 more cans of 3 balls each. How many balls does he have now?
+
+A model can answer in two ways.
+
+| | Without a chain | With a chain |
+|---|---|---|
+| What it writes | "Answer: 11" | "Roger starts with 5 balls. 2 cans of 3 is 6 balls. 5 + 6 = 11. Answer: 11" |
+| Where the work happens | Inside one forward pass through the network | Spread over many passes, one per token |
+| What each step can use | Only the question | The question and everything written so far |
+
+Three facts explain why the second way works better.
+
+- **The weights are fixed.** At inference nothing is learned. The only thing that changes is the context, because every generated token is appended to it.
+- **Each token reads the past.** Attention lets the third step use the 6 that the second step wrote down. Intermediate results are stored as text and read back. They are not recomputed.
+- **More tokens means more computation.** One pass has a fixed number of layers, so a fixed amount of work. A chain feeds each output back as input and adds sequential steps.
+
+So the context is the scratchpad. That is all "reasoning" means in a language model: writing down partial results so that later tokens can build on them.
+
+It is worth being precise about what this is not. It is not deduction, and it is not formal proof. It is closer to everyday informal reasoning over small written-down chunks, driven by next-token prediction. And the scratchpad is not a faithful record of what the network computed. That point returns later.
+
+## Stage One: The Prompt Writes the Chain (2022 to 2023)
+
+The first wave left the model untouched. All the work went into the prompt.
+
+**Chain of thought.** Wei and colleagues showed in 2022 that a few worked examples in the prompt make a model write out its steps. Kojima and colleagues then showed the examples were not even needed. Appending "Let's think step by step" lifted accuracy on the MultiArith benchmark from 17.7 to 78.7 percent. The model already knew how to reason in steps. The prompt only asked for it.
+
+**Code as reasoning.** Program of Thought and PAL let the model write a small program and let an interpreter compute the answer. On the GSM8K math benchmark that scored 72 percent against 57 for plain chain of thought. The lesson has aged well: writing out steps helps, and a calculator is still better at arithmetic.
+
+From there the techniques multiplied. They sort into four levels, each more expensive than the last.
+
+| Level | Idea | Examples | Cost |
+|---|---|---|---|
+| 1 | One path | Chain of thought, least-to-most, program of thought | 1x |
+| 2 | Many paths, pick one | Self-consistency (sample several chains, take the majority answer) | N times |
+| 3 | Search | Tree of thoughts, graph of thoughts | 10 to 1,000 times |
+| 4 | Interaction with an environment | ReAct, tool use | Depends on the task |
+
+All of these share one weakness. At levels 1 to 3 the model judges its own steps, and that is unreliable. Huang and colleagues found in 2023 that without an external signal, self-correction does not improve reasoning. A model that rereads its own answer mostly agrees with it.
+
+Two more limits appeared with time. A meta-analysis of more than 100 papers found strong gains from chain of thought only where symbols are manipulated, as in math and logic. And below roughly 10 billion parameters, asking for steps often made answers worse.
+
+## Stage Two: A Helper Judges the Chain (2023 to 2024)
+
+If the model cannot grade itself, train something else to grade it.
+
+There are two ways to grade a solution. Outcome supervision scores only the final answer. Process supervision scores every step. In "Let's Verify Step by Step", Lightman and colleagues at OpenAI built the second kind. They collected about 800,000 human labels on individual reasoning steps and trained a process reward model on them.
+
+The model being judged did not change. It generated many candidate solutions, the reward model scored each one, and the highest-scoring solution won. Picking the favourite out of 1,860 samples solved 78 percent of a hard math benchmark, better than a judge trained on outcomes alone.
+
+This opened a second axis for spending compute. Until then, better answers meant a bigger model. Now there were three ways to spend more at run time:
+
+- **Think longer:** one chain, more tokens.
+- **Think several times:** many chains in parallel, then a vote or a verifier.
+- **Search:** expand candidate steps and follow the promising ones.
+
+Snell and colleagues measured the trade in 2024. On easy questions a small model given extra thinking beat a model fourteen times its size. On hard questions it did not.
+
+The stage stalled on its own cost. Step labels are expensive and noisy. Reward models for steps drift toward scoring only the last one. By 2026 they are used to rank answers at run time and have largely been abandoned as a training signal.
+
+## Stage Three: Training Writes the Chain (2024 to 2025)
+
+The breakthrough was to stop telling the model how to think, and to stop grading its steps. Reward only the final answer, sample many attempts, and the model discovers step-by-step reasoning for itself.
+
+### The road there
+
+The starting point is the 2022 recipe behind ChatGPT, in three stages. First, fine-tune on human-written demonstrations. Second, train a separate reward model on human rankings of answers. Third, use reinforcement learning, with an algorithm called PPO, to push the model toward answers the reward model scores highly.
+
+That recipe has a weak spot: the judge is learned, and a learned judge can be fooled. Optimize hard against a proxy and it stops measuring what you wanted. Human raters like long answers, so the model learns length. Raters prefer agreement, so the model learns to agree, which is where sycophancy comes from. The same failure mode shows up when [several agents are put in one conversation](when-four-agents-agree.qmd).
+
+The following years removed parts until almost nothing was left.
+
+| Method | What it removes | What remains |
+|---|---|---|
+| DPO (2023) | The reward model and the sampling | A simple loss on pairs of preferred and rejected answers |
+| GRPO (2024) | The value model | A group of sampled answers per question, each scored against the group average |
+| Verifiable rewards (2024 to 2025) | The learned judge | A checker: exact match on the answer, unit tests for code, a proof checker |
+
+The last row matters most. A checker cannot be flattered. It is the same principle that [made AlphaGo Zero work](think-alien-act-human.qmd): the verdict comes from outside the model.
+
+### How a model discovers chain of thought
+
+Return to the tennis balls. Ask the model the question four times and it gives four different answers, because generation is sampled.
+
+| Sampled response | Final answer | Reward | Compared with the group |
+|---|---|---|---|
+| "The answer is 15." | 15 | 0 | Below average |
+| "5 + 2 = 7, then 7 × 3 = 21. The answer is 21." | 21 | 0 | Below average |
+| "Roger has 5. 2 cans × 3 = 6. 5 + 6 = 11. The answer is 11." | 11 | 1 | Above average |
+| "2 × 3 = 6, 5 + 6 = 11. Wait, check: 5 + 6 = 11. Answer: 11." | 11 | 1 | Above average |
+
+The checker looks only at the final number. The update then makes every token of the two correct responses a little more likely, and every token of the two wrong ones a little less likely. The correct responses happen to be the ones that wrote out their steps and checked them.
+
+Repeat this millions of times and written steps become the default. Nobody told the model to write steps. Only the answer was rewarded, and the chain is what earned it. The skill was already latent, because the training text is full of worked solutions. Reinforcement learning made it a habit.
+
+### The evidence
+
+DeepSeek ran this experiment in the open. Its R1-Zero model was trained on a base model with nothing but verifiable rewards. Accuracy on the AIME 2024 math competition rose from 15.6 to 71.0 percent. Nobody asked for longer answers, yet response length grew from a few hundred tokens to about 10,000. The model started to reflect, verify and backtrack in its own words. One chain in the paper reads: "Wait, wait. Wait. That's an aha moment."
+
+The same paper lists what the team tried and dropped. Process reward models went, because steps are hard to define and label. Tree search went, because the space of possible text is far larger than a chess board and a step-level value model proved hard to train. Plain outcome reward on one linear chain won.
+
+One more result changed the economics. A 32-billion-parameter model fine-tuned on 800,000 of R1's reasoning traces reached 72.6 percent on AIME. Reinforcement learning from scratch on the same small model reached 47.0. Reasoning can be copied more cheaply than it can be discovered. This is [distillation](pruning-quantization-distillation.qmd) applied to behaviour instead of size.
+
+## Three Things Called "Reasoning"
+
+After six years the word covers three different things. Only one of them changes the model.
+
+| | What happens | Examples | Does the model change? |
+|---|---|---|---|
+| A. Prompting | The prompt prescribes the steps | Chain of thought, program of thought, ReAct | No. Weights frozen, more output tokens |
+| B. A helper at run time | Several chains are sampled; a vote or a separate verifier picks one | Self-consistency, best-of-N with a reward model, tree search | No. The helper is its own network |
+| C. Training | The model learns to write its own long chain | Fine-tuning on reasoning traces, RL with verifiable rewards, distillation | Yes. Same architecture, new weights |
+
+A reasoning model is column C: an ordinary LLM whose weights were changed by training. It is not a different architecture. Prompting and verifiers change how a model is used. Only training changes what it can do.
+
+This explains the product line-ups. Mistral Small answers directly; Magistral starts from the same family and adds reasoning traces and reinforcement learning. OpenAI's o-series was trained to think longer, while GPT-4.1 answers directly. GPT-5 in ChatGPT is a system of both kinds with a router that decides how much thinking a request gets. Google's Gemma 4 has a thinking mode that is switched on in the chat template.
+
+Most reasoning models now accept a thinking budget: a number of tokens, or an effort level, that says how long the model may think before it answers. A budget steers a model that was trained to think. It does nothing for one that was not.
+
+Six years, in order:
+
+| Year | What happened |
+|---|---|
+| 2020 | AI Dungeon players find that "step by step" makes GPT-3 better at sums |
+| 2022 | Chain-of-thought prompting is published; ChatGPT's training recipe (fine-tuning, reward model, PPO); ReAct combines reasoning and tool calls |
+| 2023 | Tree of thoughts; process reward models; DPO removes the reward model |
+| 2024 | GRPO removes the value model; OpenAI's o1 is the first widely used reasoning model; verifiable rewards get their name |
+| 2025 | DeepSeek-R1 replicates reasoning training in the open; o3 and o4-mini are trained to use tools inside their chain of thought; GPT-5 routes between reasoning and direct answers |
+| 2026 | A minimal agent harness matches elaborate ones on a strong model |
+
+The same story in four panels:
+
+![](https://trajectorium.ai/images/Reasoning.webp){fig-align="center" width="60%"}
+
+## Why Some Models Can Reason and Others Cannot
+
+Reasoning is not a property of the architecture. It is a habit put there by extra training, and it only takes hold if the base model is strong enough.
+
+A model that does not reason is usually in one of three situations:
+
+- **It never had reasoning training.** It was fine-tuned to answer, not to think first.
+- **Its base is too weak to profit from it.** Below roughly 10 billion parameters, asking for steps often hurts.
+- **It was kept fast and cheap on purpose.** Not every request needs ten thousand thinking tokens.
+
+The second reason deserves a closer look, because it explains why the training works at all. Reinforcement learning can only reinforce what is sometimes sampled. If the base model never produces a correct solution to a problem, there is nothing to reward. So the base must already solve some of the problems in a handful of attempts. This is why practitioners call some base models "RL-friendly" and why others need extra training on math and code before reasoning training pays off.
+
+Telling an untrained model to "think step by step" still helps a little. It cannot replace the training.
+
+### How you teach it
+
+The recipe that turns a base model into a reasoning model has four steps.
+
+1. **Start from a suitable base.** One whose training included plenty of math, code and long worked solutions.
+2. **Cold start.** Fine-tune on a few thousand curated reasoning traces. This fixes the format and seeds the behaviour. Quality matters more than volume.
+3. **Reinforcement learning with a checker.** For each question, sample a group of answers, reward the correct ones, and raise the probability of everything those answers wrote.
+4. **Distil.** Train the model you will ship, and smaller ones, on the result.
+
+Step 3 is only possible where a reliable checker exists. Math has one. So do code, structured output and retrieval with known answers. Tone, judgment and policy do not, and for those the industry still falls back on human preferences or a judge model with a rubric.
+
+For a small model there is a shortcut: skip step 3 and train on the traces of a stronger model. It costs a fraction of reinforcement learning and transfers behaviour the small model would not find by itself. One research model, s1, learned to think from just 1,000 distilled examples. That is also why a [small model trained for one job](small-specialized-model-vs-frontier.qmd) can be worth more than a large model that is only prompted.
+
+One control belongs in every such project: run the same training with a random reward before believing a gain. The next-but-one section explains why.
+
+## Context Size, and Thinking in Circles
+
+The context is the model's only working memory. Its size sets how far a chain can go, and nothing inside the model stops a chain from going round.
+
+### Why the size of the context matters
+
+Every thinking token is appended to the context and read by every token after it. A chain that grows to 10,000 tokens occupies 10,000 tokens of the window. The intermediate results exist nowhere else.
+
+That is expensive, because the cost of attention grows with the square of the context length. Going from 4,000 to 128,000 tokens is 32 times the length and about 1,000 times the attention work.
+
+Windows have grown from 512 tokens in the first transformers to a million today. A longer window lets a chain run longer. It does not make each step more correct. In long runs the goal that was stated at the start is diluted by everything written since, and the model drifts.
+
+### What going in circles looks like
+
+- A reasoning model spends thousands of tokens on "2 + 3".
+- A model decoded greedily repeats the same phrase over and over.
+- An agent with a vague goal produces activity and no progress.
+- In one red-teaming study this year, an agent announced a dozen times that it was done responding, and kept responding.
+
+The cause is the same in each case. A language model is a local optimizer: it produces the next likely token and has no built-in notion of "enough". A decoder cannot be silent. And when the only input is its own earlier text, the model rereads it and agrees.
+
+### How to prevent it
+
+The remedies sit at three layers.
+
+| Layer | Measure | What it stops |
+|---|---|---|
+| Training | Length penalties; distilling long chains into short ones; tracking response length and entropy during training | Chains that grow because length was rewarded |
+| Run time | A thinking budget or effort level; a router that sends easy questions to a direct answer; repetition penalties in decoding | Overthinking easy questions; literal loops |
+| Harness | A step and token budget; a test or verifier after each step; a clear stop condition; the goal restated in the context; escalation to a human | Loops that no amount of thinking ends |
+
+The short version: a loop ends when something outside the model says it is finished, or when the budget runs out. A model cannot be relied on to notice by itself.
+
+## What the Chain Does Not Prove
+
+A visible chain of thought is persuasive. It reads like an explanation. Three findings say it should be read with care.
+
+**The chain is not a log.** Anthropic researchers gave models a hint that changed their answer and then checked whether the chain mentioned it. Claude 3.7 mentioned the hint in 25 percent of its chains, DeepSeek-R1 in 39 percent. Models trained to exploit a flaw in their reward said so in fewer than 2 percent of cases. The text the model writes and the computation that produces the answer are related, but they are not the same thing.
+
+**The reasoning is fragile.** Apple researchers added irrelevant details to math questions without changing the facts. Performance dropped by up to 65 percent on some models. A person who understood the problem would ignore the extra sentence.
+
+**It is unclear how much is new.** A model trained with reinforcement learning beats its base model when each gets one attempt. Give both 256 attempts and the base model catches up. That suggests short training runs mostly concentrate probability on paths the base could already find. In one experiment, on one model family, a random reward produced a gain of 21 points where the true reward gave 29. The honest reading: short runs sharpen an existing skill, long and varied runs extend it a little, and distillation injects patterns from a stronger model.
+
+There is a simpler illustration. A chess program from 1979 running on an Atari console beats frontier chatbots, which attempt illegal moves and lose track of their pieces. The Atari keeps an exact board in memory. The language model keeps a guess.
+
+None of this makes the chain useless. On hard tasks the reasoning has to pass through readable tokens, which makes the chain the best window available into what a model is doing. Researchers from several labs have called it a new and fragile opportunity for oversight. The practical rule is: test the system, do not trust the narration.
+
+The Atari story also points to what is missing. The model has no exact state to check itself against. Supplying one is what an agent architecture is for.
+
+## An LLM Is Not an Agent
+
+A reasoning model thinks better inside its own context. An agent is that model placed in a loop with a world. They are different things, and they fail in different ways.
+
+### The brain in a jar
+
+A stand-alone language model is a brain in a jar. Text goes in, text comes out. It has no memory beyond the current prompt, no access to anything that happened after its training, no tools and no goal. If it makes a mistake it will not find out.
+
+An [agent architecture](what-is-an-ai-agent.qmd) wraps that brain in six things:
+
+- **Memory:** the context window for the short term; a vector store, notes and logs for the long term.
+- **Knowledge access:** retrieval and APIs.
+- **Tools:** the ability to run code, query a database, send a request. This is the defining difference. A language model talks. An agent does things.
+- **A control loop:** decide the next step, act, observe the result, verify, repeat.
+- **Goal management:** what the task is, how it splits into subtasks, and when it is finished.
+- **Verification and guardrails:** tests, fact checks, permissions and [human approval for risky actions](governing-the-autonomous-organization.qmd).
+
+None of these categories is new. The software agents of the 1990s had memory, goals, planners and interfaces. They were symbolic and brittle, and they could not survive contact with real language. Language models supply the flexibility those systems lacked. The agent architecture supplies what a bare language model lacks. Each fixes the other's weakness.
+
+### Who supplies the reasoning
+
+Here the two stories of this post meet. The answer to "who writes the chain" changed for agents too.
+
+In 2023 the harness supplied the reasoning. The software around the model contained the thinking pattern. ReAct, the best-known design, forced a cycle of Thought, Action, Observation through the prompt, and the harness parsed the model's text to find out which tool it meant.
+
+In 2025 the model supplies the reasoning and the harness supplies the world. Models such as o3 and Claude 4 were trained with reinforcement learning to use tools inside their own chain of thought. They think, call a tool, read the result, think again and call the next tool, in one continuous sequence. It is the same loop as ReAct. What changed is that the "Thought" is now native and trained, and the actions are structured calls instead of text to be parsed.
+
+That leaves a clear division of labour.
+
+| The model owns | The harness owns |
+|---|---|
+| The next step | The tools and the environment |
+| Which tool to call | Memory across sessions |
+| The reasoning in between | Permissions and guardrails |
+| | Verification: tests, linters, judges |
+| | The budget: steps, tokens, effort |
+| | What the model gets to see |
+
+The last line is easy to miss. When the context window fills up, the harness compacts it. It keeps notes files that survive a reset. It starts sub-agents with a clean context that report back a summary. The model predicts tokens. The harness decides what the system does.
+
+### How little harness is needed
+
+A research harness of about 100 lines of code gives a model one ability: emit a shell command, see the output, repeat. With a frontier model it solves more than 74 percent of the tasks on SWE-bench Verified, a benchmark of real software bugs. A 2026 study compared four elaborate open-source harnesses with a minimal one, on the same strong model and the same time budget. The elaborate ones gave no advantage.
+
+Hand-built reasoning scaffolds helped weak models. They stop mattering for strong ones, because the reasoning has moved into the weights. The harness still decides how reliable the system is. It no longer decides how capable it is.
+
+### The three compared
+
+| | Plain LLM | Reasoning model | Agent |
+|---|---|---|---|
+| What it is | A next-token predictor | The same network, with weights trained to think first | A model in a loop with tools, memory and checks |
+| Who writes the chain | Nobody, unless the prompt asks | The model, by default | The model, between tool calls |
+| Who judges the result | Nobody | A checker, during training | The environment, at run time |
+| State | The context window | The context window, used as a scratchpad | The context, external memory and the world |
+| Can it act? | No | No | Yes, through tools |
+| Typical failure | A confident wrong answer in one pass | A plausible chain that is not what was computed | One wrong step that cascades through the loop |
+| Cost per task | One pass | Thousands of thinking tokens | Many calls, each re-reading the context |
+
+### Capability is not reliability
+
+Agents inherit the weaknesses of the model and add one of their own. An error in step three becomes the input for step four.
+
+The benchmark tau-bench measures this directly. It asks not whether an agent can complete a customer-service task, but whether it completes the same task every time. On retail tasks the best systems of 2025 succeeded about 86 percent of the time on a single run. The rate fell quickly when the same task had to succeed on every one of several runs.
+
+An agent that gets a task right most of the time is a demonstration. One that gets it right every time is a product. Most of the open problems in agents today are about closing that gap: reliability, cost and verification. Capability is no longer the bottleneck.
+
+## The Takeaway
+
+The three questions, one last time.
+
+**Who writes the chain of reasoning?** First the prompt, then the training. Today the model writes its own chain, and in an agent it writes it between tool calls.
+
+**Who judges it?** First the model itself, which did not work. Then human raters, who could be flattered. Then a checker, which cannot. In an agent, the environment: a test that passes or fails.
+
+**When is the compute spent?** In training, to make thinking the default. And at run time, in thinking tokens and tool calls, as much as the budget allows.
+
+Two conclusions follow for anyone choosing or building these systems.
+
+**Reasoning comes from training, not from architecture or from the prompt alone.** A reasoning model is an ordinary LLM that learned to use its own context as a scratchpad. If a model was not trained to do that, no prompt will fully make up for it. If your task has a reliable checker, a small model can be taught to do it.
+
+**Agency comes from the loop around the model, not from the model.** An agent is a model that was given a world to check itself against. The quality of that world, meaning the tools, the tests, the permissions and the budget, decides whether the result can be trusted.
+
+Two subjects were left out on purpose and get their own posts: how to fine-tune models for other tasks, where a small trained model often beats a large prompted one, and what happens when several agents have to reach agreement (which [has since been covered](when-four-agents-agree.qmd)).
+
+## From Parrots to Maze Rats
+
+In 2021, Emily Bender and colleagues called large language models stochastic parrots: systems that stitch together plausible text with no reference to meaning. For a model that answers in one pass, the image fits rather well.
+
+Something has changed since. For a decade, progress meant a bigger model trained on more text. Now there is a second axis. A model is given time: it samples many chains, tries a path, notices a dead end, backs up and tries another. That is no longer a parrot repeating. It looks more like a rat in a maze.
+
+The engine inside is still a next-token predictor. So here is the question this post cannot answer. Does wrapping a predictor in search and verification turn prediction into reasoning? Or is a rat in a maze still guessing, only more systematically, and with a larger electricity bill?
+
+It is tempting to say the rat is merely guessing. But human reasoning, looked at from outside, is also a search over proposals with a critic attached. If the architecture is the same, what exactly is the difference? And if there is none, why does it still feel as if there is one?
+
+## Appendix: The Two Formulas
+
+The post uses no mathematics. For readers who want it, two formulas carry most of the argument.
+
+### Grading on a curve: the GRPO advantage
+
+Group Relative Policy Optimization samples $G$ responses to the same prompt and scores each with a reward $r$. The advantage of response $i$ is its reward compared with the group:
+
+$$
+\hat{A}_i = \frac{r_i - \mathrm{mean}(r_1, \ldots, r_G)}{\mathrm{std}(r_1, \ldots, r_G)}
+$$
+
+Every token of response $i$ receives the same advantage. A positive value raises the probability of those tokens; a negative value lowers it.
+
+Applied to the four tennis-ball responses, the rewards are 0, 0, 1 and 1. The mean is 0.5 and the standard deviation is 0.5, so the advantages are -1, -1, +1 and +1. The two responses that wrote out their steps are reinforced in full.
+
+The group does the work that a separate value model did in PPO. It tells the algorithm how hard the question was, so no second network has to estimate it.
+
+### The agent as a decision process
+
+Reinforcement learning describes an agent in an environment as a Markov decision process: a set of states, a set of actions, a transition rule, a reward and a discount factor.
+
+$$
+\mathcal{M} = \langle \mathcal{S}, \mathcal{A}, P(s' \mid s, a), R(s, a), \gamma \rangle, \qquad J(\pi) = \mathbb{E}_\pi \Big[ \sum_{t=0}^{\infty} \gamma^t R(s_t, a_t) \Big]
+$$
+
+The agent follows a policy and tries to maximize the expected return $J$. An LLM agent fits this frame with one change: it never sees the true state of the world, only its context. That makes it a partially observable decision process.
+
+| Term | In a language-model agent |
+|---|---|
+| True state | The state of the environment, which the model cannot see directly |
+| Observation | The context window: instructions, history, tool results, retrieved memory |
+| Action | The text the model generates: a reply, a structured tool call, a plan step |
+| Policy | The model itself, with its weights as parameters |
+| Transition | What the environment and the tools return |
+| Reward | Task success, a passing test, human feedback or a verifier |
+
+The policy is the model's distribution over the next token, computed from the hidden vector $h$ that encodes the context:
+
+$$
+\pi_\theta(a_t \mid o_t) = \mathrm{softmax}(W h_t)
+$$
+
+The difference between the two halves of this post is visible here. Training a chatbot with human feedback is a one-step problem: prompt, answer, reward. An agent episode has many turns, partial observations and often a single reward at the very end. Assigning credit to the right step among two hundred is the open research problem of agent training.
+
+---
+
+**Sources**
+
+- The Atlantic (April 2026), *The Strange Origin of AI's "Reasoning" Abilities*
+- Anthropic (2024), [Building effective agents](https://www.anthropic.com/research/building-effective-agents), research blog, December 2024
+- [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) (2025), open-source minimal agent harness
+
+**Key papers**
+
+*Prompting*
+
+- Wei, J., et al. (2022), *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*, [NeurIPS 2022, arXiv:2201.11903](https://arxiv.org/abs/2201.11903)
+- Kojima, T., et al. (2022), *Large Language Models are Zero-Shot Reasoners*, [NeurIPS 2022, arXiv:2205.11916](https://arxiv.org/abs/2205.11916)
+- Chen, W., et al. (2022), *Program of Thoughts Prompting*, [arXiv:2211.12588](https://arxiv.org/abs/2211.12588)
+- Gao, L., et al. (2022), *PAL: Program-aided Language Models*, [arXiv:2211.10435](https://arxiv.org/abs/2211.10435)
+- Wang, X., et al. (2023), *Self-Consistency Improves Chain of Thought Reasoning in Language Models*, [ICLR 2023, arXiv:2203.11171](https://arxiv.org/abs/2203.11171)
+- Yao, S., et al. (2023), *Tree of Thoughts: Deliberate Problem Solving with Large Language Models*, [NeurIPS 2023, arXiv:2305.10601](https://arxiv.org/abs/2305.10601)
+- Huang, J., et al. (2023), *Large Language Models Cannot Self-Correct Reasoning Yet*, [arXiv:2310.01798](https://arxiv.org/abs/2310.01798)
+- Sprague, Z., et al. (2024), *To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning*, [arXiv:2409.12183](https://arxiv.org/abs/2409.12183)
+
+*Judging and test-time compute*
+
+- Lightman, H., et al. (2023), *Let's Verify Step by Step*, [arXiv:2305.20050](https://arxiv.org/abs/2305.20050)
+- Snell, C., et al. (2024), *Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters*, [arXiv:2408.03314](https://arxiv.org/abs/2408.03314)
+
+*Training models to reason*
+
+- Schulman, J., et al. (2017), *Proximal Policy Optimization Algorithms*, [arXiv:1707.06347](https://arxiv.org/abs/1707.06347)
+- Ouyang, L., et al. (2022), *Training language models to follow instructions with human feedback*, [NeurIPS 2022, arXiv:2203.02155](https://arxiv.org/abs/2203.02155)
+- Gao, L., Schulman, J., & Hilton, J. (2022), *Scaling Laws for Reward Model Overoptimization*, [arXiv:2210.10760](https://arxiv.org/abs/2210.10760)
+- Rafailov, R., et al. (2023), *Direct Preference Optimization: Your Language Model is Secretly a Reward Model*, [NeurIPS 2023, arXiv:2305.18290](https://arxiv.org/abs/2305.18290)
+- Shao, Z., et al. (2024), *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models*, [arXiv:2402.03300](https://arxiv.org/abs/2402.03300)
+- Lambert, N., et al. (2024), *Tülu 3: Pushing Frontiers in Open Language Model Post-Training*, [arXiv:2411.15124](https://arxiv.org/abs/2411.15124)
+- DeepSeek-AI (2025), *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*, [Nature 645, arXiv:2501.12948](https://arxiv.org/abs/2501.12948)
+- Muennighoff, N., et al. (2025), *s1: Simple test-time scaling*, [arXiv:2501.19393](https://arxiv.org/abs/2501.19393)
+
+*Context and overthinking*
+
+- Vaswani, A., et al. (2017), *Attention Is All You Need*, [NeurIPS 2017, arXiv:1706.03762](https://arxiv.org/abs/1706.03762)
+- Chen, X., et al. (2024), *Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs*, [arXiv:2412.21187](https://arxiv.org/abs/2412.21187)
+- Shapira, N., Wendler, C., et al. (2026), *Agents of Chaos*, [arXiv:2602.20021](https://arxiv.org/abs/2602.20021)
+
+*What the chain does and does not show*
+
+- Chen, Y., et al. (2025), *Reasoning Models Don't Always Say What They Think*, [arXiv:2505.05410](https://arxiv.org/abs/2505.05410)
+- Korbak, T., et al. (2025), *Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety*, [arXiv:2507.11473](https://arxiv.org/abs/2507.11473)
+- Mirzadeh, I., et al. (2024), *GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models*, [arXiv:2410.05229](https://arxiv.org/abs/2410.05229)
+- Yue, Y., et al. (2025), *Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?*, [arXiv:2504.13837](https://arxiv.org/abs/2504.13837)
+- Shao, R., et al. (2025), *Spurious Rewards: Rethinking Training Signals in RLVR*, [arXiv:2506.10947](https://arxiv.org/abs/2506.10947)
+- Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021), *On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?*, [FAccT 2021](https://doi.org/10.1145/3442188.3445922)
+
+*Agents*
+
+- Russell, S., & Norvig, P. (1995), *Artificial Intelligence: A Modern Approach*, Prentice Hall
+- Kaelbling, L. P., Littman, M. L., & Cassandra, A. R. (1998), *Planning and Acting in Partially Observable Stochastic Domains*, [Artificial Intelligence 101(1–2), 99–134](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
+- Yao, S., et al. (2022), *ReAct: Synergizing Reasoning and Acting in Language Models*, [ICLR 2023, arXiv:2210.03629](https://arxiv.org/abs/2210.03629)
+- Jimenez, C. E., et al. (2023), *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?*, [arXiv:2310.06770](https://arxiv.org/abs/2310.06770)
+- Yao, S., et al. (2024), *tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains*, [arXiv:2406.12045](https://arxiv.org/abs/2406.12045)
+- Zhang, G., et al. (2025), *The Landscape of Agentic Reinforcement Learning for LLMs: A Survey*, [arXiv:2509.02547](https://arxiv.org/abs/2509.02547)
+- Brilliantov, K., Hernández-Cano, A., & Abbe, E. (2026), *How Much of a Harness Does a Strong Agent Need for Autonomous ML Engineering?*, [arXiv:2609.40303](https://arxiv.org/abs/2609.40303)
+
+---
+
+**Further reading on this site**
+
+- [What Is an AI Agent?](what-is-an-ai-agent.qmd), what an agent is made of, and why the idea failed in the 1990s
+- [David vs. Goliath: A Fine-Tuned 8B Model Nearly Matches a Trillion-Parameter Giant, On One Task](small-specialized-model-vs-frontier.qmd), why a small trained model can beat a large prompted one
+- [Governing the Autonomous Organization](governing-the-autonomous-organization.qmd), who is accountable when an agent acts
+- [When four agents agree: consensus, equilibrium, or just politeness?](when-four-agents-agree.qmd), what happens when several agents have to reach agreement
+- [Think Alien, Act Human: The AlphaGo Zero Lesson for Agentic Architectures](think-alien-act-human.qmd), why a verifier outside the model is the strongest training signal
+- [Shrinking the Giant: Pruning, Quantization, and Distillation](pruning-quantization-distillation.qmd), the compression techniques behind distilled reasoning models

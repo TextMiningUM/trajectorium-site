@@ -113,3 +113,4 @@ Een AI-agent is geen chatbot met een langer geheugen, en het is ook geen rebrand
 - [De institutionele slotgracht](de-institutionele-slotgracht.qmd), waarom de architectuur rondom het model er meer toe doet dan het model zelf
 - [Denk als alien, handel als mens](denk-als-alien-handel-als-mens.qmd), hoe je de training van die zeven componenten splitst tussen machinaal controleerbare beloning en menselijk oordeel
 - [Als vier agents het eens zijn](als-vier-agents-het-eens-zijn.qmd), wat er verandert wanneer meerdere agents samenwerken, en waarom hun overeenstemming nog geen bewijs is
+- [Van *think step by step* naar *reasoning models*](van-think-step-by-step-naar-reasoning-models.qmd), hoe redeneren in het model wordt getraind, en waarom de agent-lus eromheen iets anders is

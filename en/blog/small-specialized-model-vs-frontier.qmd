@@ -80,3 +80,4 @@ A handful of percentage points separating an 8-billion-parameter specialist from
 - [Why Europe Needs Its Own AI Models](why-europe-needs-sovereign-ai.qmd), why running this model locally on sovereign infrastructure matters
 - [The Institutional Moat](the-institutional-moat.qmd), the strategic case for building specialized rather than renting general
 - [Adoption is not ROI](adoption-is-not-roi.qmd), the business case: why a small model like this one, owned and frozen, pays back sooner than a rented frontier model
+- [From 'Think Step by Step' to Thinking Models](from-think-step-by-step-to-thinking-models.qmd), how reasoning can be distilled into a small model from the traces of a stronger one

@@ -102,3 +102,4 @@ So both posts turn out to be about the same thing. **The value is in the externa
 - [Governing the Autonomous Organization](governing-the-autonomous-organization.qmd), who is accountable when the alignment layer is bypassed or misconfigured
 - [From Triple to Quintuple](from-triple-to-quintuple.qmd), how structured reasoning traces, rather than free-form generation, give the alignment layer something it can evaluate
 - [When Four Agents Agree](when-four-agents-agree.qmd), the external judge applied to multi-agent systems: why consensus among agents is an observation, not a verdict
+- [From 'Think Step by Step' to Thinking Models](from-think-step-by-step-to-thinking-models.qmd), how verifiable rewards turned the external judge into the way reasoning models are trained

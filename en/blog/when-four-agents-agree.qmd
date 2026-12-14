@@ -291,3 +291,4 @@ Game theory does not make language models rational, and its assumptions fit them
 - [The Institutional Moat: Why CTOs Can't Stop at Prompts and Skill Files](the-institutional-moat.qmd), why deterministic rules around a model matter more than trusting models to police each other
 - [Think Alien, Act Human: The AlphaGo Zero Lesson for Agentic Architectures](think-alien-act-human.qmd), why the verdict has to come from an external judge and never from the model itself
 - [There Is No Data Like Strange Data](there-is-no-data-like-strange-data.qmd), why a closed loop of models judging model output adds no new information
+- [From 'Think Step by Step' to Thinking Models](from-think-step-by-step-to-thinking-models.qmd), how a single model learns to reason, before several of them are asked to agree

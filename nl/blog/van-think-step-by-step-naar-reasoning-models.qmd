@@ -1,0 +1,454 @@
+---
+title: "Van *think step by step* naar *reasoning models*: hoe LLM's leerden redeneren, en waarom een agent iets anders is"
+description: "Een reasoning model is een taalmodel met andere weights. Een agent is een taalmodel met een wereld eraan vast. Wat training veranderde, en wat een agent toevoegt."
+date: 2026-11-15
+author: "Jan Scholtes"
+image: "https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp"
+categories: [fundamenten, tekst-naar-actie]
+lang: nl
+---
+
+![](https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp){fig-align="center" .blog-hero-image}
+
+*Geschatte leestijd: 28 minuten*
+
+*"Reasoning model" en "agent" worden gebruikt alsof ze hetzelfde betekenen. Dat doen ze niet. Het ene is een taalmodel met andere weights. Het andere is een taalmodel met een wereld eraan vast. Dit artikel legt beide uit, en hoe we in zes jaar van één prompt-truc tot hier kwamen.*
+
+In 2020 merkten spelers van het tekstavontuur AI Dungeon iets vreemds op. Wanneer ze GPT-3 vroegen een som "*step by step*" op te lossen, kwam het veel vaker op het juiste antwoord uit. The Atlantic reconstrueerde dit jaar dat dit ruim een jaar was voordat onderzoekers dezelfde bevinding publiceerden onder de naam *chain-of-thought prompting*.
+
+Zes jaar later is dat toeval een industrie. Het gedrag is in de *weights* getraind, een antwoord kan duizenden verborgen "denk-*tokens*" kosten, en aanbieders verkopen het als een productniveau. Daaromheen is een tweede idee gegroeid: de agent, een model dat niet alleen antwoordt maar handelt.
+
+De stelling van dit artikel past in drie zinnen. Een taalmodel redeneert door tussenresultaten in zijn eigen context te schrijven en weer terug te lezen. Een *reasoning model* is een gewone LLM waarvan de *weights* zijn getraind om dat te doen zonder dat erom wordt gevraagd. Een agent is dat model, geplaatst in een lus met *tools*, geheugen, controles en een budget.
+
+Drie vragen lopen door het hele verhaal. De antwoorden veranderden elke twee jaar.
+
+| Vraag | 2022 tot 2023 | 2024 tot 2025 | 2026 |
+|---|---|---|---|
+| Wie schrijft de redeneerketen? | De prompt | De training | Het model schrijft hem; de *harness* levert de wereld |
+| Wie beoordeelt hem? | Het model zelf | Mensen, dan een *reward model*, dan een *checker* | De omgeving: een test die slaagt, een gebruiker die bezwaar maakt |
+| Wanneer wordt de rekenkracht uitgegeven? | Tijdens gebruik, in extra *tokens* | Tijdens training, in *reinforcement learning* | Beide, met een *thinking budget* per verzoek |
+
+## Wat redeneren is in een LLM
+
+Neem een probleem uit het oorspronkelijke *chain-of-thought*-artikel. Roger heeft 5 tennisballen. Hij koopt 2 blikken met elk 3 ballen erbij. Hoeveel ballen heeft hij nu?
+
+Een model kan op twee manieren antwoorden.
+
+| | Zonder keten | Met keten |
+|---|---|---|
+| Wat het schrijft | "Antwoord: 11" | "Roger begint met 5 ballen. 2 blikken van 3 is 6 ballen. 5 + 6 = 11. Antwoord: 11" |
+| Waar het werk plaatsvindt | Binnen één *forward pass* door het netwerk | Verspreid over veel *passes*, één per *token* |
+| Wat elke stap kan gebruiken | Alleen de vraag | De vraag en alles wat tot dan toe is geschreven |
+
+Drie feiten verklaren waarom de tweede manier beter werkt.
+
+- **De *weights* staan vast.** Tijdens *inference* wordt niets geleerd. Het enige dat verandert is de context, want elk gegenereerd *token* wordt eraan toegevoegd.
+- **Elk *token* leest het verleden.** Via *attention* kan de derde stap de 6 gebruiken die de tweede stap opschreef. Tussenresultaten worden als tekst opgeslagen en teruggelezen. Ze worden niet opnieuw berekend.
+- **Meer *tokens* betekent meer rekenwerk.** Eén *pass* heeft een vast aantal lagen, dus een vaste hoeveelheid werk. Een keten voert elke uitvoer terug als invoer en voegt sequentiële stappen toe.
+
+De context is dus het kladblok. Dat is alles wat "redeneren" in een taalmodel betekent: tussenresultaten opschrijven zodat latere *tokens* erop kunnen voortbouwen.
+
+Het is goed om precies te zijn over wat het niet is. Het is geen deductie en geen formeel bewijs. Het lijkt meer op alledaags informeel redeneren over kleine, opgeschreven brokken, aangedreven door *next-token prediction*. En het kladblok is geen getrouw verslag van wat het netwerk berekende. Dat punt komt later terug.
+
+## Fase één: de prompt schrijft de keten (2022 tot 2023)
+
+De eerste golf liet het model ongemoeid. Al het werk ging in de prompt zitten.
+
+**_Chain of thought_.** Wei en collega's lieten in 2022 zien dat een paar uitgewerkte voorbeelden in de prompt een model zijn stappen laten uitschrijven. Kojima en collega's toonden daarna dat de voorbeelden niet eens nodig waren. Het toevoegen van "Let's think step by step" tilde de nauwkeurigheid op de MultiArith-*benchmark* van 17,7 naar 78,7 procent. Het model wist al hoe het in stappen moest redeneren. De prompt vroeg er alleen om.
+
+**Code als redenering.** *Program of Thought* en *PAL* laten het model een klein programma schrijven en een *interpreter* het antwoord laten berekenen. Op de GSM8K-wiskunde-*benchmark* scoorde dat 72 procent tegenover 57 voor gewone *chain of thought*. De les is goed bewaard gebleven: stappen uitschrijven helpt, en een rekenmachine is nog steeds beter in rekenen.
+
+Vanaf daar vermenigvuldigden de technieken zich. Ze zijn in te delen in vier niveaus, elk duurder dan het vorige.
+
+| Niveau | Idee | Voorbeelden | Kosten |
+|---|---|---|---|
+| 1 | Eén pad | *Chain of thought*, *least-to-most*, *program of thought* | 1x |
+| 2 | Veel paden, kies er één | *Self-consistency* (trek meerdere ketens, neem het meerderheidsantwoord) | N keer |
+| 3 | *Search* | *Tree of thoughts*, *graph of thoughts* | 10 tot 1.000 keer |
+| 4 | Interactie met een omgeving | *ReAct*, *tool use* | Hangt af van de taak |
+
+Ze delen allemaal één zwakte. Op niveau 1 tot 3 beoordeelt het model zijn eigen stappen, en dat is onbetrouwbaar. Huang en collega's vonden in 2023 dat *self-correction* zonder extern signaal het redeneren niet verbetert. Een model dat zijn eigen antwoord herleest, is het er meestal mee eens.
+
+Met de tijd kwamen er twee beperkingen bij. Een meta-analyse van meer dan 100 artikelen vond alleen sterke winst van *chain of thought* waar symbolen worden gemanipuleerd, zoals in wiskunde en logica. En onder ruwweg 10 miljard parameters maakte het vragen om stappen de antwoorden vaak slechter.
+
+## Fase twee: een hulpmodel beoordeelt de keten (2023 tot 2024)
+
+Als het model zichzelf niet kan beoordelen, train dan iets anders om dat te doen.
+
+Er zijn twee manieren om een oplossing te beoordelen. *Outcome supervision* scoort alleen het eindantwoord. *Process supervision* scoort elke stap. In "Let's Verify Step by Step" bouwden Lightman en collega's bij OpenAI de tweede soort. Ze verzamelden ongeveer 800.000 menselijke labels op individuele redeneerstappen en trainden daarop een *process reward model*.
+
+Het beoordeelde model veranderde niet. Het genereerde veel kandidaat-oplossingen, het *reward model* scoorde elke oplossing, en de oplossing met de hoogste score won. Het kiezen van de favoriet uit 1.860 *samples* loste 78 procent van een moeilijke wiskunde-*benchmark* op, beter dan een beoordelaar die alleen op uitkomsten was getraind.
+
+Dit opende een tweede as om rekenkracht aan uit te geven. Tot dan toe betekenden betere antwoorden een groter model. Nu waren er drie manieren om tijdens gebruik meer uit te geven:
+
+- **Langer denken:** één keten, meer *tokens*.
+- **Meerdere keren denken:** veel ketens parallel, daarna een stemming of een *verifier*.
+- **_Search_:** breid kandidaatstappen uit en volg de veelbelovende.
+
+Snell en collega's maten die afweging in 2024. Op makkelijke vragen versloeg een klein model met extra denktijd een model dat veertien keer zo groot was. Op moeilijke vragen niet.
+
+Deze fase liep vast op haar eigen kosten. Stap-labels zijn duur en ruisig. *Reward models* voor stappen glijden af naar het scoren van alleen de laatste. In 2026 worden ze gebruikt om antwoorden tijdens gebruik te rangschikken en zijn ze grotendeels verlaten als *training signal*.
+
+## Fase drie: training schrijft de keten (2024 tot 2025)
+
+De doorbraak was om het model niet langer te vertellen hoe het moest denken, en niet langer zijn stappen te beoordelen. Beloon alleen het eindantwoord, trek veel pogingen, en het model ontdekt stapsgewijs redeneren zelf.
+
+### De weg ernaartoe
+
+Het uitgangspunt is het recept uit 2022 achter ChatGPT, in drie stappen. Eerst *fine-tunen* op door mensen geschreven demonstraties. Dan een apart *reward model* trainen op menselijke rangschikkingen van antwoorden. Dan *reinforcement learning* gebruiken, met een algoritme dat PPO heet, om het model richting antwoorden te duwen die het *reward model* hoog scoort.
+
+Dat recept heeft een zwakke plek: de beoordelaar is geleerd, en een geleerde beoordelaar is te misleiden. Optimaliseer hard tegen een *proxy* en die meet niet langer wat je wilde. Menselijke beoordelaars houden van lange antwoorden, dus het model leert lengte. Beoordelaars geven de voorkeur aan instemming, dus het model leert instemmen, en daar komt *sycophancy* vandaan. Dezelfde faalwijze zie je terug wanneer [meerdere agents in één gesprek worden gezet](als-vier-agents-het-eens-zijn.qmd).
+
+In de jaren daarna werden onderdelen weggehaald tot er bijna niets overbleef.
+
+| Methode | Wat het verwijdert | Wat overblijft |
+|---|---|---|
+| DPO (2023) | Het *reward model* en het *sampling* | Een eenvoudige *loss* op paren van voorkeurs- en afgewezen antwoorden |
+| GRPO (2024) | Het *value model* | Een groep gesamplede antwoorden per vraag, elk gescoord tegen het groepsgemiddelde |
+| *Verifiable rewards* (2024 tot 2025) | De geleerde beoordelaar | Een *checker*: exacte match op het antwoord, *unit tests* voor code, een *proof checker* |
+
+De laatste rij is het belangrijkst. Een *checker* is niet te vleien. Het is hetzelfde principe dat [AlphaGo Zero liet werken](denk-als-alien-handel-als-mens.qmd): het oordeel komt van buiten het model.
+
+### Hoe een model *chain of thought* ontdekt
+
+Terug naar de tennisballen. Stel het model de vraag vier keer en het geeft vier verschillende antwoorden, omdat generatie wordt gesampled.
+
+| Gesamplede respons | Eindantwoord | *Reward* | Vergeleken met de groep |
+|---|---|---|---|
+| "Het antwoord is 15." | 15 | 0 | Onder het gemiddelde |
+| "5 + 2 = 7, dan 7 × 3 = 21. Het antwoord is 21." | 21 | 0 | Onder het gemiddelde |
+| "Roger heeft 5. 2 blikken × 3 = 6. 5 + 6 = 11. Het antwoord is 11." | 11 | 1 | Boven het gemiddelde |
+| "2 × 3 = 6, 5 + 6 = 11. Wacht, controle: 5 + 6 = 11. Antwoord: 11." | 11 | 1 | Boven het gemiddelde |
+
+De *checker* kijkt alleen naar het eindgetal. De *update* maakt vervolgens elk *token* van de twee correcte responsen iets waarschijnlijker, en elk *token* van de twee foute iets minder waarschijnlijk. De correcte responsen zijn toevallig degene die hun stappen uitschreven en controleerden.
+
+Herhaal dit miljoenen keren en uitgeschreven stappen worden de standaard. Niemand vertelde het model om stappen te schrijven. Alleen het antwoord werd beloond, en de keten is wat het opleverde. De vaardigheid was al latent aanwezig, omdat de trainingstekst vol staat met uitgewerkte oplossingen. *Reinforcement learning* maakte er een gewoonte van.
+
+### Het bewijs
+
+DeepSeek voerde dit experiment in de open lucht uit. Het R1-Zero-model werd op een *base model* getraind met niets dan *verifiable rewards*. De nauwkeurigheid op de wiskundewedstrijd AIME 2024 steeg van 15,6 naar 71,0 procent. Niemand vroeg om langere antwoorden, toch groeide de lengte van de respons van een paar honderd *tokens* naar ongeveer 10.000. Het model begon te reflecteren, te verifiëren en terug te krabbelen in zijn eigen woorden. Eén keten in het artikel luidt: "Wait, wait. Wait. That's an aha moment."
+
+Hetzelfde artikel somt op wat het team probeerde en liet vallen. *Process reward models* gingen eruit, omdat stappen moeilijk te definiëren en te labelen zijn. *Tree search* ging eruit, omdat de ruimte van mogelijke tekst veel groter is dan een schaakbord en een *value model* op stapniveau moeilijk te trainen bleek. Gewone *outcome reward* op één lineaire keten won.
+
+Nog een resultaat veranderde de economie. Een model van 32 miljard parameters, *fine-tuned* op 800.000 redeneersporen van R1, haalde 72,6 procent op AIME. *Reinforcement learning* vanaf nul op hetzelfde kleine model haalde 47,0. Redeneren is goedkoper te kopiëren dan te ontdekken. Dit is [*distillation*](pruning-quantization-distillation.qmd) toegepast op gedrag in plaats van op grootte.
+
+## Drie dingen die "redeneren" heten
+
+Na zes jaar dekt het woord drie verschillende dingen. Slechts één ervan verandert het model.
+
+| | Wat er gebeurt | Voorbeelden | Verandert het model? |
+|---|---|---|---|
+| A. *Prompting* | De prompt schrijft de stappen voor | *Chain of thought*, *program of thought*, *ReAct* | Nee. *Weights* bevroren, meer uitvoer-*tokens* |
+| B. Een hulpmiddel tijdens gebruik | Meerdere ketens worden gesampled; een stemming of een aparte *verifier* kiest er één | *Self-consistency*, *best-of-N* met een *reward model*, *tree search* | Nee. Het hulpmiddel is een eigen netwerk |
+| C. Training | Het model leert zijn eigen lange keten te schrijven | *Fine-tuning* op redeneersporen, RL met *verifiable rewards*, *distillation* | Ja. Dezelfde architectuur, nieuwe *weights* |
+
+Een *reasoning model* is kolom C: een gewone LLM waarvan de *weights* door training zijn veranderd. Het is geen andere architectuur. *Prompting* en *verifiers* veranderen hoe een model wordt gebruikt. Alleen training verandert wat het kan.
+
+Dit verklaart de productlijnen. Mistral Small antwoordt direct; Magistral begint bij dezelfde familie en voegt redeneersporen en *reinforcement learning* toe. De o-serie van OpenAI is getraind om langer te denken, terwijl GPT-4.1 direct antwoordt. GPT-5 in ChatGPT is een systeem van beide soorten met een *router* die beslist hoeveel denkwerk een verzoek krijgt. Gemma 4 van Google heeft een *thinking mode* die in de *chat template* wordt ingeschakeld.
+
+De meeste *reasoning models* accepteren nu een *thinking budget*: een aantal *tokens*, of een inspanningsniveau, dat bepaalt hoe lang het model mag denken voordat het antwoordt. Een budget stuurt een model dat getraind is om te denken. Voor een model dat dat niet is, doet het niets.
+
+Zes jaar, op volgorde:
+
+| Jaar | Wat er gebeurde |
+|---|---|
+| 2020 | AI Dungeon-spelers ontdekken dat "*step by step*" GPT-3 beter maakt in sommen |
+| 2022 | *Chain-of-thought prompting* wordt gepubliceerd; het trainingsrecept van ChatGPT (*fine-tuning*, *reward model*, PPO); *ReAct* combineert redeneren en *tool calls* |
+| 2023 | *Tree of thoughts*; *process reward models*; DPO verwijdert het *reward model* |
+| 2024 | GRPO verwijdert het *value model*; o1 van OpenAI is het eerste breed gebruikte *reasoning model*; *verifiable rewards* krijgen hun naam |
+| 2025 | DeepSeek-R1 repliceert redeneertraining in de open; o3 en o4-mini worden getraind om *tools* te gebruiken binnen hun *chain of thought*; GPT-5 routeert tussen redeneren en directe antwoorden |
+| 2026 | Een minimale *agent harness* evenaart uitgebreide *harnesses* op een sterk model |
+
+Hetzelfde verhaal in vier panelen:
+
+![](https://trajectorium.ai/images/Reasoning.webp){fig-align="center" width="60%"}
+
+## Waarom sommige modellen kunnen redeneren en andere niet
+
+Redeneren is geen eigenschap van de architectuur. Het is een gewoonte die door extra training is aangebracht, en ze slaat alleen aan als het *base model* sterk genoeg is.
+
+Een model dat niet redeneert, zit meestal in een van drie situaties:
+
+- **Het kreeg nooit redeneertraining.** Het is *fine-tuned* om te antwoorden, niet om eerst te denken.
+- **Het *base model* is te zwak om ervan te profiteren.** Onder ruwweg 10 miljard parameters schaadt het vragen om stappen vaak.
+- **Het is bewust snel en goedkoop gehouden.** Niet elk verzoek heeft tienduizend denk-*tokens* nodig.
+
+De tweede reden verdient een nadere blik, omdat ze verklaart waarom de training eigenlijk werkt. *Reinforcement learning* kan alleen versterken wat soms wordt gesampled. Als het *base model* nooit een correcte oplossing voor een probleem produceert, is er niets om te belonen. Het *base model* moet dus een deel van de problemen al in een handvol pogingen oplossen. Daarom noemen praktijkmensen sommige *base models* "*RL-friendly*" en hebben andere extra training op wiskunde en code nodig voordat redeneertraining loont.
+
+Een ongetraind model vertellen om "*think step by step*" helpt nog steeds een beetje. Het kan de training niet vervangen.
+
+### Hoe je het leert
+
+Het recept dat een *base model* in een *reasoning model* verandert, heeft vier stappen.
+
+1. **Begin bij een geschikt *base model*.** Eentje waarvan de training veel wiskunde, code en lange uitgewerkte oplossingen bevatte.
+2. **_Cold start_.** *Fine-tune* op een paar duizend zorgvuldig gekozen redeneersporen. Dit legt het formaat vast en zaait het gedrag. Kwaliteit weegt zwaarder dan volume.
+3. **_Reinforcement learning_ met een _checker_.** Trek per vraag een groep antwoorden, beloon de correcte, en verhoog de waarschijnlijkheid van alles wat die antwoorden schreven.
+4. **_Distil_.** Train het model dat je gaat leveren, en kleinere, op het resultaat.
+
+Stap 3 is alleen mogelijk waar een betrouwbare *checker* bestaat. Wiskunde heeft er een. Code, gestructureerde uitvoer en *retrieval* met bekende antwoorden ook. Toon, oordeelsvermogen en beleid hebben er geen, en daarvoor valt de industrie nog steeds terug op menselijke voorkeuren of een *judge model* met een *rubric*.
+
+Voor een klein model is er een kortere weg: sla stap 3 over en train op de sporen van een sterker model. Het kost een fractie van *reinforcement learning* en draagt gedrag over dat het kleine model zelf niet zou vinden. Eén onderzoeksmodel, s1, leerde denken van slechts 1.000 gedistilleerde voorbeelden. Dat is ook waarom een [klein model dat voor één taak is getraind](klein-gespecialiseerd-model-vs-frontier.qmd) meer waard kan zijn dan een groot model dat alleen wordt geprompt.
+
+Eén controle hoort in elk zo'n project: draai dezelfde training met een willekeurige *reward* voordat je een winst gelooft. De sectie na de volgende legt uit waarom.
+
+## Contextgrootte, en in cirkels denken
+
+De context is het enige werkgeheugen van het model. De grootte ervan bepaalt hoe ver een keten kan komen, en niets in het model verhindert dat een keten rondjes draait.
+
+### Waarom de grootte van de context ertoe doet
+
+Elk denk-*token* wordt aan de context toegevoegd en door elk volgend *token* gelezen. Een keten die tot 10.000 *tokens* groeit, bezet 10.000 *tokens* van het *window*. De tussenresultaten bestaan nergens anders.
+
+Dat is duur, omdat de kosten van *attention* met het kwadraat van de contextlengte groeien. Van 4.000 naar 128.000 *tokens* is 32 keer de lengte en ongeveer 1.000 keer het *attention*-werk.
+
+Vensters zijn gegroeid van 512 *tokens* in de eerste *transformers* tot een miljoen nu. Een langer *window* laat een keten langer lopen. Het maakt elke stap niet correcter. In lange runs wordt het doel dat aan het begin is gesteld verdund door alles wat daarna is geschreven, en het model drijft af.
+
+### Hoe in cirkels draaien eruitziet
+
+- Een *reasoning model* besteedt duizenden *tokens* aan "2 + 3".
+- Een model dat *greedy* wordt gedecodeerd, herhaalt steeds dezelfde zin.
+- Een agent met een vaag doel produceert activiteit en geen voortgang.
+- In één *red-teaming*-studie dit jaar kondigde een agent een dozijn keer aan dat hij klaar was met reageren, en bleef reageren.
+
+De oorzaak is in elk geval dezelfde. Een taalmodel is een lokale optimizer: het produceert het volgende waarschijnlijke *token* en heeft geen ingebouwd begrip van "genoeg". Een *decoder* kan niet zwijgen. En wanneer de enige invoer zijn eigen eerdere tekst is, leest het model die opnieuw en is het ermee eens.
+
+### Hoe je het voorkomt
+
+De remedies zitten op drie lagen.
+
+| Laag | Maatregel | Wat het stopt |
+|---|---|---|
+| Training | *Length penalties*; lange ketens *distilleren* naar korte; responslengte en *entropy* volgen tijdens training | Ketens die groeien omdat lengte werd beloond |
+| Tijdens gebruik | Een *thinking budget* of inspanningsniveau; een *router* die makkelijke vragen naar een direct antwoord stuurt; *repetition penalties* bij het decoderen | Overdenken van makkelijke vragen; letterlijke lussen |
+| *Harness* | Een stap- en *token*-budget; een test of *verifier* na elke stap; een duidelijke stopconditie; het doel herhaald in de context; escalatie naar een mens | Lussen die geen hoeveelheid denken beëindigt |
+
+De korte versie: een lus eindigt wanneer iets buiten het model zegt dat hij klaar is, of wanneer het budget op is. Je kunt er niet op rekenen dat een model het zelf merkt.
+
+## Wat de keten niet bewijst
+
+Een zichtbare *chain of thought* is overtuigend. Ze leest als een verklaring. Drie bevindingen zeggen dat ze met zorg gelezen moet worden.
+
+**De keten is geen *log*.** Onderzoekers van Anthropic gaven modellen een hint die hun antwoord veranderde en controleerden vervolgens of de keten de hint noemde. Claude 3.7 noemde de hint in 25 procent van zijn ketens, DeepSeek-R1 in 39 procent. Modellen die getraind waren om een fout in hun *reward* uit te buiten, zeiden dat in minder dan 2 procent van de gevallen. De tekst die het model schrijft en de berekening die het antwoord oplevert zijn verwant, maar niet hetzelfde.
+
+**De redenering is kwetsbaar.** Onderzoekers van Apple voegden irrelevante details toe aan wiskundevragen zonder de feiten te veranderen. De prestaties daalden bij sommige modellen met tot 65 procent. Iemand die het probleem begreep, zou de extra zin negeren.
+
+**Het is onduidelijk hoeveel nieuw is.** Een model getraind met *reinforcement learning* verslaat zijn *base model* wanneer beide één poging krijgen. Geef beide 256 pogingen en het *base model* haalt het in. Dat suggereert dat korte trainingsruns vooral waarschijnlijkheid concentreren op paden die het *base model* al kon vinden. In één experiment, op één modelfamilie, leverde een willekeurige *reward* een winst van 21 punten op waar de ware *reward* er 29 gaf. De eerlijke lezing: korte runs slijpen een bestaande vaardigheid aan, lange en gevarieerde runs breiden die een beetje uit, en *distillation* injecteert patronen van een sterker model.
+
+Er is een eenvoudiger illustratie. Een schaakprogramma uit 1979 op een Atari-console verslaat *frontier*-chatbots, die illegale zetten proberen en hun stukken uit het oog verliezen. De Atari houdt een exact bord in het geheugen. Het taalmodel houdt een gok bij.
+
+Niets hiervan maakt de keten nutteloos. Bij moeilijke taken moet het redeneren via leesbare *tokens* lopen, wat de keten het beste beschikbare venster maakt op wat een model doet. Onderzoekers van verschillende laboratoria hebben het een nieuwe en kwetsbare kans voor toezicht genoemd. De praktische regel is: test het systeem, vertrouw de vertelling niet.
+
+Het Atari-verhaal wijst ook op wat ontbreekt. Het model heeft geen exacte *state* om zichzelf tegen te controleren. Die leveren is waar een agent-architectuur voor dient.
+
+## Een LLM is geen agent
+
+Een *reasoning model* denkt beter binnen zijn eigen context. Een agent is dat model, geplaatst in een lus met een wereld. Het zijn verschillende dingen, en ze falen op verschillende manieren.
+
+### Het brein in een pot
+
+Een op zichzelf staand taalmodel is een brein in een pot. Tekst gaat erin, tekst komt eruit. Het heeft geen geheugen buiten de huidige prompt, geen toegang tot alles wat na de training gebeurde, geen *tools* en geen doel. Als het een fout maakt, komt het daar niet achter.
+
+Een [agent-architectuur](wat-is-een-ai-agent.qmd) wikkelt dat brein in zes dingen:
+
+- **Geheugen:** het *context window* voor de korte termijn; een *vector store*, notities en *logs* voor de lange termijn.
+- **Toegang tot kennis:** *retrieval* en API's.
+- **_Tools_:** de mogelijkheid om code uit te voeren, een database te bevragen, een verzoek te sturen. Dit is het bepalende verschil. Een taalmodel praat. Een agent doet dingen.
+- **Een *control loop*:** beslis de volgende stap, handel, observeer het resultaat, verifieer, herhaal.
+- **_Goal management_:** wat de taak is, hoe ze in subtaken uiteenvalt, en wanneer ze af is.
+- **Verificatie en *guardrails*:** tests, *fact checks*, rechten en [menselijke goedkeuring voor risicovolle acties](het-autonome-bedrijf-besturen.qmd).
+
+Geen van deze categorieën is nieuw. De softwareagents uit de jaren negentig hadden geheugen, doelen, *planners* en interfaces. Ze waren symbolisch en broos, en ze overleefden het contact met echte taal niet. Taalmodellen leveren de flexibiliteit die die systemen misten. De agent-architectuur levert wat een kaal taalmodel mist. Elk herstelt de zwakte van de ander.
+
+### Wie het redeneren levert
+
+Hier komen de twee verhalen van dit artikel samen. Het antwoord op "wie schrijft de keten" veranderde ook voor agents.
+
+In 2023 leverde de *harness* het redeneren. De software rond het model bevatte het denkpatroon. *ReAct*, het bekendste ontwerp, dwong via de prompt een cyclus van *Thought*, *Action*, *Observation* af, en de *harness* parste de tekst van het model om te achterhalen welke *tool* het bedoelde.
+
+In 2025 levert het model het redeneren en levert de *harness* de wereld. Modellen zoals o3 en Claude 4 werden met *reinforcement learning* getraind om *tools* te gebruiken binnen hun eigen *chain of thought*. Ze denken, roepen een *tool* aan, lezen het resultaat, denken opnieuw en roepen de volgende *tool* aan, in één doorlopende reeks. Het is dezelfde lus als *ReAct*. Wat veranderde is dat de "*Thought*" nu native en getraind is, en dat de acties gestructureerde aanroepen zijn in plaats van tekst die geparsed moet worden.
+
+Dat levert een duidelijke taakverdeling op.
+
+| Het model bezit | De *harness* bezit |
+|---|---|
+| De volgende stap | De *tools* en de omgeving |
+| Welke *tool* aan te roepen | Geheugen over sessies heen |
+| Het redeneren daartussen | Rechten en *guardrails* |
+| | Verificatie: tests, *linters*, *judges* |
+| | Het budget: stappen, *tokens*, inspanning |
+| | Wat het model te zien krijgt |
+
+De laatste regel is makkelijk te missen. Wanneer het *context window* volloopt, comprimeert de *harness* het. Hij houdt notitiebestanden bij die een *reset* overleven. Hij start *sub-agents* met een schone context die een samenvatting terugmelden. Het model voorspelt *tokens*. De *harness* bepaalt wat het systeem doet.
+
+### Hoe weinig *harness* nodig is
+
+Een onderzoeks-*harness* van ongeveer 100 regels code geeft een model één vermogen: een *shell*-commando uitgeven, de uitvoer zien, herhalen. Met een *frontier*-model lost die meer dan 74 procent van de taken op SWE-bench Verified op, een *benchmark* van echte softwarebugs. Een studie uit 2026 vergeleek vier uitgebreide open-source *harnesses* met een minimale, op hetzelfde sterke model en hetzelfde tijdsbudget. De uitgebreide gaven geen voordeel.
+
+Met de hand gebouwde redeneer-*scaffolds* hielpen zwakke modellen. Voor sterke modellen doen ze er niet meer toe, omdat het redeneren naar de *weights* is verhuisd. De *harness* bepaalt nog steeds hoe betrouwbaar het systeem is. Hij bepaalt niet meer hoe capabel het is.
+
+### De drie naast elkaar
+
+| | Gewone LLM | *Reasoning model* | Agent |
+|---|---|---|---|
+| Wat het is | Een *next-token predictor* | Hetzelfde netwerk, met *weights* getraind om eerst te denken | Een model in een lus met *tools*, geheugen en controles |
+| Wie schrijft de keten | Niemand, tenzij de prompt erom vraagt | Het model, standaard | Het model, tussen *tool calls* in |
+| Wie beoordeelt het resultaat | Niemand | Een *checker*, tijdens de training | De omgeving, tijdens gebruik |
+| *State* | Het *context window* | Het *context window*, gebruikt als kladblok | De context, extern geheugen en de wereld |
+| Kan het handelen? | Nee | Nee | Ja, via *tools* |
+| Typische fout | Een stellig fout antwoord in één *pass* | Een plausibele keten die niet is wat werd berekend | Eén foute stap die door de lus heen cascadeert |
+| Kosten per taak | Eén *pass* | Duizenden denk-*tokens* | Veel aanroepen, elk met herlezing van de context |
+
+### Capability is geen betrouwbaarheid
+
+Agents erven de zwaktes van het model en voegen er een eigen aan toe. Een fout in stap drie wordt de invoer voor stap vier.
+
+De *benchmark* tau-bench meet dit direct. Hij vraagt niet of een agent een klantenservicetaak kan voltooien, maar of hij dezelfde taak elke keer voltooit. Op *retail*-taken slaagden de beste systemen van 2025 in ongeveer 86 procent van de gevallen bij één run. Dat percentage daalde snel wanneer dezelfde taak bij elk van meerdere runs moest slagen.
+
+Een agent die een taak meestal goed doet, is een demonstratie. Eén die haar elke keer goed doet, is een product. De meeste open problemen bij agents vandaag gaan over het dichten van die kloof: betrouwbaarheid, kosten en verificatie. *Capability* is niet langer de *bottleneck*.
+
+## De conclusie
+
+De drie vragen, nog een laatste keer.
+
+**Wie schrijft de redeneerketen?** Eerst de prompt, daarna de training. Vandaag schrijft het model zijn eigen keten, en in een agent schrijft het hem tussen *tool calls* in.
+
+**Wie beoordeelt hem?** Eerst het model zelf, wat niet werkte. Dan menselijke beoordelaars, die te vleien waren. Dan een *checker*, die dat niet is. In een agent de omgeving: een test die slaagt of faalt.
+
+**Wanneer wordt de rekenkracht uitgegeven?** In training, om denken de standaard te maken. En tijdens gebruik, in denk-*tokens* en *tool calls*, zoveel als het budget toestaat.
+
+Voor wie deze systemen kiest of bouwt, volgen twee conclusies.
+
+**Redeneren komt uit training, niet uit architectuur of uit de prompt alleen.** Een *reasoning model* is een gewone LLM die leerde zijn eigen context als kladblok te gebruiken. Als een model daar niet voor is getraind, maakt geen enkele prompt dat volledig goed. Als je taak een betrouwbare *checker* heeft, kan een klein model worden geleerd het te doen.
+
+**Agency komt uit de lus rond het model, niet uit het model.** Een agent is een model dat een wereld kreeg om zichzelf tegen te controleren. De kwaliteit van die wereld, dat wil zeggen de *tools*, de tests, de rechten en het budget, bepaalt of het resultaat te vertrouwen is.
+
+Twee onderwerpen zijn bewust weggelaten en krijgen hun eigen artikel: hoe je modellen *fine-tunet* voor andere taken, waar een klein getraind model vaak een groot geprompt model verslaat, en wat er gebeurt wanneer meerdere agents het eens moeten worden (dat is [inmiddels behandeld](als-vier-agents-het-eens-zijn.qmd)).
+
+## Van papegaaien naar labyrintratten
+
+In 2021 noemden Emily Bender en collega's grote taalmodellen *stochastic parrots*: systemen die plausibele tekst aaneenrijgen zonder verwijzing naar betekenis. Voor een model dat in één *pass* antwoordt, past het beeld nogal goed.
+
+Sindsdien is er iets veranderd. Een decennium lang betekende vooruitgang een groter model, getraind op meer tekst. Nu is er een tweede as. Een model krijgt tijd: het samplet veel ketens, probeert een pad, merkt een doodlopende weg op, krabbelt terug en probeert een ander. Dat is geen papegaai meer die herhaalt. Het lijkt meer op een rat in een labyrint.
+
+De motor binnenin is nog steeds een *next-token predictor*. Dus hier is de vraag die dit artikel niet kan beantwoorden. Verandert het inpakken van een *predictor* in *search* en verificatie voorspellen in redeneren? Of gokt een rat in een labyrint nog steeds, alleen systematischer, en met een hogere elektriciteitsrekening?
+
+Het is verleidelijk te zeggen dat de rat alleen maar gokt. Maar menselijk redeneren is, van buitenaf bekeken, ook een zoektocht over voorstellen met een criticus eraan vast. Als de architectuur hetzelfde is, wat is dan precies het verschil? En als er geen is, waarom voelt het dan nog steeds alsof er een is?
+
+## Appendix: de twee formules
+
+Het artikel gebruikt geen wiskunde. Voor lezers die die willen, dragen twee formules het grootste deel van het betoog.
+
+### Op een curve beoordelen: het GRPO-*advantage*
+
+*Group Relative Policy Optimization* samplet $G$ responsen op dezelfde prompt en scoort elk met een *reward* $r$. Het *advantage* van respons $i$ is zijn *reward* vergeleken met de groep:
+
+$$
+\hat{A}_i = \frac{r_i - \mathrm{mean}(r_1, \ldots, r_G)}{\mathrm{std}(r_1, \ldots, r_G)}
+$$
+
+Elk *token* van respons $i$ krijgt hetzelfde *advantage*. Een positieve waarde verhoogt de waarschijnlijkheid van die *tokens*; een negatieve verlaagt haar.
+
+Toegepast op de vier tennisbal-responsen zijn de *rewards* 0, 0, 1 en 1. Het gemiddelde is 0,5 en de standaarddeviatie is 0,5, dus de *advantages* zijn -1, -1, +1 en +1. De twee responsen die hun stappen uitschreven, worden volledig versterkt.
+
+De groep doet het werk dat in PPO een apart *value model* deed. Ze vertelt het algoritme hoe moeilijk de vraag was, zodat geen tweede netwerk dat hoeft in te schatten.
+
+### De agent als beslisproces
+
+*Reinforcement learning* beschrijft een agent in een omgeving als een *Markov decision process*: een verzameling *states*, een verzameling acties, een overgangsregel, een *reward* en een *discount factor*.
+
+$$
+\mathcal{M} = \langle \mathcal{S}, \mathcal{A}, P(s' \mid s, a), R(s, a), \gamma \rangle, \qquad J(\pi) = \mathbb{E}_\pi \Big[ \sum_{t=0}^{\infty} \gamma^t R(s_t, a_t) \Big]
+$$
+
+De agent volgt een *policy* en probeert de verwachte *return* $J$ te maximaliseren. Een LLM-agent past in dit kader met één verandering: hij ziet nooit de ware *state* van de wereld, alleen zijn context. Dat maakt het een *partially observable decision process*.
+
+| Term | In een taalmodel-agent |
+|---|---|
+| Ware *state* | De toestand van de omgeving, die het model niet direct kan zien |
+| *Observation* | Het *context window*: instructies, geschiedenis, *tool*-resultaten, opgehaald geheugen |
+| Actie | De tekst die het model genereert: een antwoord, een gestructureerde *tool call*, een planstap |
+| *Policy* | Het model zelf, met zijn *weights* als parameters |
+| *Transition* | Wat de omgeving en de *tools* teruggeven |
+| *Reward* | Taaksucces, een slagende test, menselijke feedback of een *verifier* |
+
+De *policy* is de verdeling van het model over het volgende *token*, berekend uit de verborgen vector $h$ die de context codeert:
+
+$$
+\pi_\theta(a_t \mid o_t) = \mathrm{softmax}(W h_t)
+$$
+
+Het verschil tussen de twee helften van dit artikel is hier zichtbaar. Een chatbot trainen met menselijke feedback is een probleem in één stap: prompt, antwoord, *reward*. Een agent-*episode* heeft veel beurten, gedeeltelijke observaties en vaak één enkele *reward* helemaal aan het eind. Het toewijzen van de *credit* aan de juiste stap uit tweehonderd is het open onderzoeksprobleem van agent-training.
+
+---
+
+**Bronnen**
+
+- The Atlantic (april 2026), *The Strange Origin of AI's "Reasoning" Abilities*
+- Anthropic (2024), [Building effective agents](https://www.anthropic.com/research/building-effective-agents), onderzoeksblog, december 2024
+- [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) (2025), open-source minimale *agent harness*
+
+**Kernpublicaties**
+
+*Prompting*
+
+- Wei, J., et al. (2022), *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*, [NeurIPS 2022, arXiv:2201.11903](https://arxiv.org/abs/2201.11903)
+- Kojima, T., et al. (2022), *Large Language Models are Zero-Shot Reasoners*, [NeurIPS 2022, arXiv:2205.11916](https://arxiv.org/abs/2205.11916)
+- Chen, W., et al. (2022), *Program of Thoughts Prompting*, [arXiv:2211.12588](https://arxiv.org/abs/2211.12588)
+- Gao, L., et al. (2022), *PAL: Program-aided Language Models*, [arXiv:2211.10435](https://arxiv.org/abs/2211.10435)
+- Wang, X., et al. (2023), *Self-Consistency Improves Chain of Thought Reasoning in Language Models*, [ICLR 2023, arXiv:2203.11171](https://arxiv.org/abs/2203.11171)
+- Yao, S., et al. (2023), *Tree of Thoughts: Deliberate Problem Solving with Large Language Models*, [NeurIPS 2023, arXiv:2305.10601](https://arxiv.org/abs/2305.10601)
+- Huang, J., et al. (2023), *Large Language Models Cannot Self-Correct Reasoning Yet*, [arXiv:2310.01798](https://arxiv.org/abs/2310.01798)
+- Sprague, Z., et al. (2024), *To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning*, [arXiv:2409.12183](https://arxiv.org/abs/2409.12183)
+
+*Beoordelen en test-time compute*
+
+- Lightman, H., et al. (2023), *Let's Verify Step by Step*, [arXiv:2305.20050](https://arxiv.org/abs/2305.20050)
+- Snell, C., et al. (2024), *Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters*, [arXiv:2408.03314](https://arxiv.org/abs/2408.03314)
+
+*Modellen trainen om te redeneren*
+
+- Schulman, J., et al. (2017), *Proximal Policy Optimization Algorithms*, [arXiv:1707.06347](https://arxiv.org/abs/1707.06347)
+- Ouyang, L., et al. (2022), *Training language models to follow instructions with human feedback*, [NeurIPS 2022, arXiv:2203.02155](https://arxiv.org/abs/2203.02155)
+- Gao, L., Schulman, J., & Hilton, J. (2022), *Scaling Laws for Reward Model Overoptimization*, [arXiv:2210.10760](https://arxiv.org/abs/2210.10760)
+- Rafailov, R., et al. (2023), *Direct Preference Optimization: Your Language Model is Secretly a Reward Model*, [NeurIPS 2023, arXiv:2305.18290](https://arxiv.org/abs/2305.18290)
+- Shao, Z., et al. (2024), *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models*, [arXiv:2402.03300](https://arxiv.org/abs/2402.03300)
+- Lambert, N., et al. (2024), *Tülu 3: Pushing Frontiers in Open Language Model Post-Training*, [arXiv:2411.15124](https://arxiv.org/abs/2411.15124)
+- DeepSeek-AI (2025), *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*, [Nature 645, arXiv:2501.12948](https://arxiv.org/abs/2501.12948)
+- Muennighoff, N., et al. (2025), *s1: Simple test-time scaling*, [arXiv:2501.19393](https://arxiv.org/abs/2501.19393)
+
+*Context en overdenken*
+
+- Vaswani, A., et al. (2017), *Attention Is All You Need*, [NeurIPS 2017, arXiv:1706.03762](https://arxiv.org/abs/1706.03762)
+- Chen, X., et al. (2024), *Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs*, [arXiv:2412.21187](https://arxiv.org/abs/2412.21187)
+- Shapira, N., Wendler, C., et al. (2026), *Agents of Chaos*, [arXiv:2602.20021](https://arxiv.org/abs/2602.20021)
+
+*Wat de keten wel en niet laat zien*
+
+- Chen, Y., et al. (2025), *Reasoning Models Don't Always Say What They Think*, [arXiv:2505.05410](https://arxiv.org/abs/2505.05410)
+- Korbak, T., et al. (2025), *Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety*, [arXiv:2507.11473](https://arxiv.org/abs/2507.11473)
+- Mirzadeh, I., et al. (2024), *GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models*, [arXiv:2410.05229](https://arxiv.org/abs/2410.05229)
+- Yue, Y., et al. (2025), *Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?*, [arXiv:2504.13837](https://arxiv.org/abs/2504.13837)
+- Shao, R., et al. (2025), *Spurious Rewards: Rethinking Training Signals in RLVR*, [arXiv:2506.10947](https://arxiv.org/abs/2506.10947)
+- Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021), *On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?*, [FAccT 2021](https://doi.org/10.1145/3442188.3445922)
+
+*Agents*
+
+- Russell, S., & Norvig, P. (1995), *Artificial Intelligence: A Modern Approach*, Prentice Hall
+- Kaelbling, L. P., Littman, M. L., & Cassandra, A. R. (1998), *Planning and Acting in Partially Observable Stochastic Domains*, [Artificial Intelligence 101(1–2), 99–134](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
+- Yao, S., et al. (2022), *ReAct: Synergizing Reasoning and Acting in Language Models*, [ICLR 2023, arXiv:2210.03629](https://arxiv.org/abs/2210.03629)
+- Jimenez, C. E., et al. (2023), *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?*, [arXiv:2310.06770](https://arxiv.org/abs/2310.06770)
+- Yao, S., et al. (2024), *tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains*, [arXiv:2406.12045](https://arxiv.org/abs/2406.12045)
+- Zhang, G., et al. (2025), *The Landscape of Agentic Reinforcement Learning for LLMs: A Survey*, [arXiv:2509.02547](https://arxiv.org/abs/2509.02547)
+- Brilliantov, K., Hernández-Cano, A., & Abbe, E. (2026), *How Much of a Harness Does a Strong Agent Need for Autonomous ML Engineering?*, [arXiv:2609.40303](https://arxiv.org/abs/2609.40303)
+
+---
+
+**Verder lezen op deze site**
+
+- [Wat is een AI-agent?](wat-is-een-ai-agent.qmd), waaruit een agent is opgebouwd, en waarom het idee in de jaren negentig mislukte
+- [David tegen Goliath: een *fine-tuned* 8B-model evenaart bijna een triljoen-parameter-gigant, op één taak](klein-gespecialiseerd-model-vs-frontier.qmd), waarom een klein getraind model een groot geprompt model kan verslaan
+- [Het autonome bedrijf besturen: wie is verantwoordelijk als AI beslist?](het-autonome-bedrijf-besturen.qmd), wie verantwoordelijk is wanneer een agent handelt
+- [Als vier agents het eens zijn: consensus, *equilibrium* of gewoon beleefdheid?](als-vier-agents-het-eens-zijn.qmd), wat er gebeurt wanneer meerdere agents het eens moeten worden
+- [Denk als alien, handel als mens: de AlphaGo Zero-les voor agentische architecturen](denk-als-alien-handel-als-mens.qmd), waarom een *verifier* buiten het model het sterkste *training signal* is
+- [De gigant inkrimpen: hoe pruning, quantization en distillation LLM's klein, goedkoop en veiliger maken](pruning-quantization-distillation.qmd), de compressietechnieken achter gedistilleerde *reasoning models*
