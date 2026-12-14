@@ -593,6 +593,14 @@ mjx-container[display="true"],
   overflow-y: hidden;
 }
 
+// Same for wide content tables on small screens.
+@media (max-width: 768px) {
+  main table.table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 // ── Mobile adjustments ─────────────────────────────────────────────────────
 
 @media (max-width: 768px) {
