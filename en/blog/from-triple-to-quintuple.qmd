@@ -44,11 +44,11 @@ The practical consequence is that a logbook written with even one sentence of th
 
 The complete record that turns practitioner experience into agentic training data is not a triple but a **quintuple**:
 
-1. **Observation** — what the system (or practitioner) perceived: conditions, context, relevant facts
-2. **Reasoning** — the inference chain connecting observation to action: *why this action, given these conditions*
-3. **Action** — what was done
-4. **Worst alternative** — the most plausible bad choice, and *why it would have been bad*
-5. **Consequence** — what happened as a result: success, partial success, or failure
+1. **Observation**: what the system (or practitioner) perceived: conditions, context, relevant facts
+2. **Reasoning**: the inference chain connecting observation to action: *why this action, given these conditions*
+3. **Action**: what was done
+4. **Worst alternative**: the most plausible bad choice, and *why it would have been bad*
+5. **Consequence**: what happened as a result: success, partial success, or failure
 
 This structure is not hypothetical. It maps directly onto five concrete uses in the training pipeline, each covered in earlier posts on this site:
 
@@ -86,15 +86,15 @@ A logbook triple is sufficient to teach reproduction. A quintuple is what teache
 
 **Key papers**
 
-- Rafailov et al. (2023), *Direct Preference Optimization: Your Language Model is Secretly a Reward Model* (DPO) — [arXiv:2305.18290](https://arxiv.org/abs/2305.18290)
-- Wei et al. (2022), *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models* — [arXiv:2201.11903](https://arxiv.org/abs/2201.11903)
-- Lightman et al. (2023), *Let's Verify Step by Step* (Process Reward Models) — [arXiv:2305.20050](https://arxiv.org/abs/2305.20050)
+- Rafailov et al. (2023), *Direct Preference Optimization: Your Language Model is Secretly a Reward Model* (DPO), [arXiv:2305.18290](https://arxiv.org/abs/2305.18290)
+- Wei et al. (2022), *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*, [arXiv:2201.11903](https://arxiv.org/abs/2201.11903)
+- Lightman et al. (2023), *Let's Verify Step by Step* (Process Reward Models), [arXiv:2305.20050](https://arxiv.org/abs/2305.20050)
 
 ---
 
 **Further reading on this site**
 
-- [From Logbooks to Agent Training Data](from-logbooks-to-agent-training-data.qmd) — the agricultural example that introduced the observation-action-consequence framework
-- [From Text to Action: Turning NLP Pipelines into Agentic Workflows](from-text-to-agentic-workflows.qmd) — how the full quintuple feeds each component of the training pipeline
-- [David vs. Goliath: Small Model vs. Frontier](small-specialized-model-vs-frontier.qmd) — how process reward models trained on step-level quintuples work in practice
-- [The Institutional Moat](the-institutional-moat.qmd) — why collecting this data from your own operations is the durable competitive advantage
+- [From Logbooks to Agent Training Data](from-logbooks-to-agent-training-data.qmd), the agricultural example that introduced the observation-action-consequence framework
+- [From Text to Action: Turning NLP Pipelines into Agentic Workflows](from-text-to-agentic-workflows.qmd), how the full quintuple feeds each component of the training pipeline
+- [David vs. Goliath: Small Model vs. Frontier](small-specialized-model-vs-frontier.qmd), how process reward models trained on step-level quintuples work in practice
+- [The Institutional Moat](the-institutional-moat.qmd), why collecting this data from your own operations is the durable competitive advantage

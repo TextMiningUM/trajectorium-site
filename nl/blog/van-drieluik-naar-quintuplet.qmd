@@ -44,11 +44,11 @@ De praktische consequentie is dat een logboek geschreven met zelfs één zin van
 
 Het volledige record dat praktijkervaring omzet in agentische trainingsdata is geen drieluik maar een **quintuplet**:
 
-1. **Observatie** — wat het systeem (of de beoefenaar) waarnam: omstandigheden, context, relevante feiten
-2. **Redenering** — de gevolgtrekkingsketen die observatie verbindt met actie: *waarom deze actie, gegeven deze omstandigheden*
-3. **Actie** — wat er werd gedaan
-4. **Slechtste alternatief** — de meest plausibele slechte keuze, en *waarom die slecht zou zijn geweest*
-5. **Gevolg** — wat er als resultaat is gebeurd: succes, gedeeltelijk succes of mislukking
+1. **Observatie**: wat het systeem (of de beoefenaar) waarnam: omstandigheden, context, relevante feiten
+2. **Redenering**: de gevolgtrekkingsketen die observatie verbindt met actie: *waarom deze actie, gegeven deze omstandigheden*
+3. **Actie**: wat er werd gedaan
+4. **Slechtste alternatief**: de meest plausibele slechte keuze, en *waarom die slecht zou zijn geweest*
+5. **Gevolg**: wat er als resultaat is gebeurd: succes, gedeeltelijk succes of mislukking
 
 Deze structuur is niet hypothetisch. Ze vertaalt direct naar vijf concrete toepassingen in de trainingspijplijn, elk behandeld in eerdere artikelen op deze site:
 
@@ -86,15 +86,15 @@ Een logboek-drieluik is voldoende om reproductie te leren. Een quintuplet is wat
 
 **Kernpublicaties**
 
-- Rafailov et al. (2023), *Direct Preference Optimization: Your Language Model is Secretly a Reward Model* (DPO) — [arXiv:2305.18290](https://arxiv.org/abs/2305.18290)
-- Wei et al. (2022), *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models* — [arXiv:2201.11903](https://arxiv.org/abs/2201.11903)
-- Lightman et al. (2023), *Let's Verify Step by Step* (Process Reward Models) — [arXiv:2305.20050](https://arxiv.org/abs/2305.20050)
+- Rafailov et al. (2023), *Direct Preference Optimization: Your Language Model is Secretly a Reward Model* (DPO), [arXiv:2305.18290](https://arxiv.org/abs/2305.18290)
+- Wei et al. (2022), *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*, [arXiv:2201.11903](https://arxiv.org/abs/2201.11903)
+- Lightman et al. (2023), *Let's Verify Step by Step* (Process Reward Models), [arXiv:2305.20050](https://arxiv.org/abs/2305.20050)
 
 ---
 
 **Verder lezen op deze site**
 
-- [Van logboeken naar agent-trainingsdata](van-logboeken-naar-agent-trainingsdata.qmd) — het agrarische voorbeeld dat het observatie-actie-gevolg-raamwerk introduceerde
-- [Van tekst naar actie](van-tekst-naar-agentische-workflows.qmd) — hoe het volledige quintuplet elk component van de trainingspijplijn voedt
-- [David tegen Goliath: klein model versus frontier](klein-gespecialiseerd-model-vs-frontier.qmd) — hoe *process reward models* getraind op stap-niveau quintupletten in de praktijk werken
-- [De institutionele slotgracht](de-institutionele-slotgracht.qmd) — waarom het verzamelen van deze data vanuit je eigen operaties het duurzame concurrentievoordeel is
+- [Van logboeken naar agent-trainingsdata](van-logboeken-naar-agent-trainingsdata.qmd), het agrarische voorbeeld dat het observatie-actie-gevolg-raamwerk introduceerde
+- [Van tekst naar actie](van-tekst-naar-agentische-workflows.qmd), hoe het volledige quintuplet elk component van de trainingspijplijn voedt
+- [David tegen Goliath: klein model versus frontier](klein-gespecialiseerd-model-vs-frontier.qmd), hoe *process reward models* getraind op stap-niveau quintupletten in de praktijk werken
+- [De institutionele slotgracht](de-institutionele-slotgracht.qmd), waarom het verzamelen van deze data vanuit je eigen operaties het duurzame concurrentievoordeel is

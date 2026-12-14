@@ -88,16 +88,16 @@ Beide stukken blijken dus over hetzelfde te gaan. **De waarde zit in de externe 
 
 **Kernpublicaties**
 
-- Silver, D., Schrittwieser, J., Simonyan, K., et al. (2017), *Mastering the Game of Go Without Human Knowledge* — [Nature 550, 354–359](https://doi.org/10.1038/nature24270)
-- Guo, D., Yang, D., Zhang, H., et al. (2025), *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning* — [arXiv:2501.12948](https://arxiv.org/abs/2501.12948)
-- Skalse, J., Howe, N. H. R., Krasheninnikov, D., & Krueger, D. (2022), *Defining and Characterizing Reward Hacking* — [arXiv:2209.13085](https://arxiv.org/abs/2209.13085)
+- Silver, D., Schrittwieser, J., Simonyan, K., et al. (2017), *Mastering the Game of Go Without Human Knowledge*, [Nature 550, 354–359](https://doi.org/10.1038/nature24270)
+- Guo, D., Yang, D., Zhang, H., et al. (2025), *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*, [arXiv:2501.12948](https://arxiv.org/abs/2501.12948)
+- Skalse, J., Howe, N. H. R., Krasheninnikov, D., & Krueger, D. (2022), *Defining and Characterizing Reward Hacking*, [arXiv:2209.13085](https://arxiv.org/abs/2209.13085)
 
 ---
 
 **Verder lezen op deze site**
 
-- [Er Is Geen Data Zoals Vreemde Data](er-is-geen-data-zoals-vreemde-data.qmd) — waarom de externe beoordelaar, niet het volume van data, bepaalt of training het model daadwerkelijk verbetert
-- [Wat Is een AI-agent?](wat-is-een-ai-agent.qmd) — de zeven-componenten-architectuur waarop de hier beschreven splitsing van toepassing is
-- [Van Tekst naar Actie: NLP-pipelines omzetten in agentische workflows](van-tekst-naar-agentische-workflows.qmd) — het bouwen van trainingspipelines waar machinaal controleerbare beloningssignalen werkelijk gedefinieerd kunnen worden
-- [Het Besturen van de Autonome Organisatie](het-autonome-bedrijf-besturen.qmd) — wie is verantwoordelijk als de afstemmingslaag wordt omzeild of verkeerd geconfigureerd
-- [Van Drieluik naar Quintuplet](van-drieluik-naar-quintuplet.qmd) — hoe gestructureerde redeneertraces, in plaats van vrije generatie, de afstemmingslaag iets geven dat zij kan beoordelen
+- [Er Is Geen Data Zoals Vreemde Data](er-is-geen-data-zoals-vreemde-data.qmd), waarom de externe beoordelaar, niet het volume van data, bepaalt of training het model daadwerkelijk verbetert
+- [Wat Is een AI-agent?](wat-is-een-ai-agent.qmd), de zeven-componenten-architectuur waarop de hier beschreven splitsing van toepassing is
+- [Van Tekst naar Actie: NLP-pipelines omzetten in agentische workflows](van-tekst-naar-agentische-workflows.qmd), het bouwen van trainingspipelines waar machinaal controleerbare beloningssignalen werkelijk gedefinieerd kunnen worden
+- [Het Besturen van de Autonome Organisatie](het-autonome-bedrijf-besturen.qmd), wie is verantwoordelijk als de afstemmingslaag wordt omzeild of verkeerd geconfigureerd
+- [Van Drieluik naar Quintuplet](van-drieluik-naar-quintuplet.qmd), hoe gestructureerde redeneertraces, in plaats van vrije generatie, de afstemmingslaag iets geven dat zij kan beoordelen

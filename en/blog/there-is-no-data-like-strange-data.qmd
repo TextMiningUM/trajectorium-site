@@ -54,17 +54,17 @@ Jelinek was right, for his time, and for the problem he was solving. But for age
 
 **Key papers**
 
-- Sorscher, B., Geirhos, R., Shekhar, S., Ganguli, S., & Morcos, A. (2022), *Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning* — [arXiv:2206.14486](https://arxiv.org/abs/2206.14486)
-- Shumailov, I. et al. (2024), *AI models collapse when trained on recursively generated data* — [Nature](https://doi.org/10.1038/s41586-024-07566-y) / [arXiv:2305.17493](https://arxiv.org/abs/2305.17493)
-- Halevy, A., Norvig, P., & Pereira, F. (2009), *The Unreasonable Effectiveness of Data* — [IEEE Intelligent Systems, 24(2), 8–12](https://doi.org/10.1109/MIS.2009.36)
+- Sorscher, B., Geirhos, R., Shekhar, S., Ganguli, S., & Morcos, A. (2022), *Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning*, [arXiv:2206.14486](https://arxiv.org/abs/2206.14486)
+- Shumailov, I. et al. (2024), *AI models collapse when trained on recursively generated data*, [Nature](https://doi.org/10.1038/s41586-024-07566-y) / [arXiv:2305.17493](https://arxiv.org/abs/2305.17493)
+- Halevy, A., Norvig, P., & Pereira, F. (2009), *The Unreasonable Effectiveness of Data*, [IEEE Intelligent Systems, 24(2), 8–12](https://doi.org/10.1109/MIS.2009.36)
 
 ---
 
 **Further reading on this site**
 
-- [From Logbooks to Agent Training Data](from-logbooks-to-agent-training-data.qmd) — how the same "exception data" principle applies to agricultural and institutional logbooks
-- [From Triple to Quintuple](from-triple-to-quintuple.qmd) — why the worst-alternative dimension of training data is only learnable from real exceptions, not synthetic outputs
-- [From Text to Action: Turning NLP Pipelines into Agentic Workflows](from-text-to-agentic-workflows.qmd) — the full pipeline for turning exception-rich text into structured training signal
-- [The Institutional Moat](the-institutional-moat.qmd) — why your organization's strange data, not its volume, is the durable competitive advantage
-- [What It Takes to Build a Sovereign AI Agent](building-sovereign-ai-agents.qmd) — step 2 of that guide is exactly about curating the right data, not just the most data
-- [Think Alien, Act Human: The AlphaGo Zero Lesson for Agentic Architectures](think-alien-act-human.qmd) — why the external judge, not human-shaped reasoning, is the thing that separates productive self-play from model collapse
+- [From Logbooks to Agent Training Data](from-logbooks-to-agent-training-data.qmd), how the same "exception data" principle applies to agricultural and institutional logbooks
+- [From Triple to Quintuple](from-triple-to-quintuple.qmd), why the worst-alternative dimension of training data is only learnable from real exceptions, not synthetic outputs
+- [From Text to Action: Turning NLP Pipelines into Agentic Workflows](from-text-to-agentic-workflows.qmd), the full pipeline for turning exception-rich text into structured training signal
+- [The Institutional Moat](the-institutional-moat.qmd), why your organization's strange data, not its volume, is the durable competitive advantage
+- [What It Takes to Build a Sovereign AI Agent](building-sovereign-ai-agents.qmd), step 2 of that guide is exactly about curating the right data, not just the most data
+- [Think Alien, Act Human: The AlphaGo Zero Lesson for Agentic Architectures](think-alien-act-human.qmd), why the external judge, not human-shaped reasoning, is the thing that separates productive self-play from model collapse

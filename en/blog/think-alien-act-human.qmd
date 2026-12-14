@@ -88,16 +88,16 @@ So both posts turn out to be about the same thing. **The value is in the externa
 
 **Key papers**
 
-- Silver, D., Schrittwieser, J., Simonyan, K., et al. (2017), *Mastering the Game of Go Without Human Knowledge* — [Nature 550, 354–359](https://doi.org/10.1038/nature24270)
-- Guo, D., Yang, D., Zhang, H., et al. (2025), *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning* — [arXiv:2501.12948](https://arxiv.org/abs/2501.12948)
-- Skalse, J., Howe, N. H. R., Krasheninnikov, D., & Krueger, D. (2022), *Defining and Characterizing Reward Hacking* — [arXiv:2209.13085](https://arxiv.org/abs/2209.13085)
+- Silver, D., Schrittwieser, J., Simonyan, K., et al. (2017), *Mastering the Game of Go Without Human Knowledge*, [Nature 550, 354–359](https://doi.org/10.1038/nature24270)
+- Guo, D., Yang, D., Zhang, H., et al. (2025), *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*, [arXiv:2501.12948](https://arxiv.org/abs/2501.12948)
+- Skalse, J., Howe, N. H. R., Krasheninnikov, D., & Krueger, D. (2022), *Defining and Characterizing Reward Hacking*, [arXiv:2209.13085](https://arxiv.org/abs/2209.13085)
 
 ---
 
 **Further reading on this site**
 
-- [There Is No Data Like Strange Data](there-is-no-data-like-strange-data.qmd) — why the external judge, not the volume of data, determines whether training actually improves the model
-- [What Is an AI Agent?](what-is-an-ai-agent.qmd) — the seven-component architecture that the split described here maps onto
-- [From Text to Action: Turning NLP Pipelines into Agentic Workflows](from-text-to-agentic-workflows.qmd) — building the training pipelines where machine-checkable reward signals can actually be defined
-- [Governing the Autonomous Organization](governing-the-autonomous-organization.qmd) — who is accountable when the alignment layer is bypassed or misconfigured
-- [From Triple to Quintuple](from-triple-to-quintuple.qmd) — how structured reasoning traces, rather than free-form generation, give the alignment layer something it can evaluate
+- [There Is No Data Like Strange Data](there-is-no-data-like-strange-data.qmd), why the external judge, not the volume of data, determines whether training actually improves the model
+- [What Is an AI Agent?](what-is-an-ai-agent.qmd), the seven-component architecture that the split described here maps onto
+- [From Text to Action: Turning NLP Pipelines into Agentic Workflows](from-text-to-agentic-workflows.qmd), building the training pipelines where machine-checkable reward signals can actually be defined
+- [Governing the Autonomous Organization](governing-the-autonomous-organization.qmd), who is accountable when the alignment layer is bypassed or misconfigured
+- [From Triple to Quintuple](from-triple-to-quintuple.qmd), how structured reasoning traces, rather than free-form generation, give the alignment layer something it can evaluate

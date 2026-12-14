@@ -54,17 +54,17 @@ Jelinek had gelijk, voor zijn tijd en voor het probleem dat hij oploste. Maar vo
 
 **Kernpublicaties**
 
-- Sorscher, B., Geirhos, R., Shekhar, S., Ganguli, S., & Morcos, A. (2022), *Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning* — [arXiv:2206.14486](https://arxiv.org/abs/2206.14486)
-- Shumailov, I. et al. (2024), *AI models collapse when trained on recursively generated data* — [Nature](https://doi.org/10.1038/s41586-024-07566-y) / [arXiv:2305.17493](https://arxiv.org/abs/2305.17493)
-- Halevy, A., Norvig, P., & Pereira, F. (2009), *The Unreasonable Effectiveness of Data* — [IEEE Intelligent Systems, 24(2), 8–12](https://doi.org/10.1109/MIS.2009.36)
+- Sorscher, B., Geirhos, R., Shekhar, S., Ganguli, S., & Morcos, A. (2022), *Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning*, [arXiv:2206.14486](https://arxiv.org/abs/2206.14486)
+- Shumailov, I. et al. (2024), *AI models collapse when trained on recursively generated data*, [Nature](https://doi.org/10.1038/s41586-024-07566-y) / [arXiv:2305.17493](https://arxiv.org/abs/2305.17493)
+- Halevy, A., Norvig, P., & Pereira, F. (2009), *The Unreasonable Effectiveness of Data*, [IEEE Intelligent Systems, 24(2), 8–12](https://doi.org/10.1109/MIS.2009.36)
 
 ---
 
 **Verder lezen op deze site**
 
-- [Van logboeken naar agent-trainingsdata](van-logboeken-naar-agent-trainingsdata.qmd) — hoe hetzelfde 'uitzonderingsdata'-principe van toepassing is op agrarische en institutionele logboeken
-- [Van drieluik naar quintuplet](van-drieluik-naar-quintuplet.qmd) — waarom de slechtste-alternatief-dimensie van trainingsdata alleen leerbaar is uit echte uitzonderingen, niet uit synthetische uitvoer
-- [Van tekst naar actie](van-tekst-naar-agentische-workflows.qmd) — de volledige *pipeline* voor het omzetten van uitzonderingsrijke tekst in gestructureerd trainingssignaal
-- [De institutionele slotgracht](de-institutionele-slotgracht.qmd) — waarom de vreemde data van je organisatie, niet het volume, het duurzame concurrentievoordeel is
-- [Wat er nodig is om een soevereine AI-agent te bouwen](een-soevereine-ai-agent-bouwen.qmd) — stap 2 van die handleiding gaat precies over het cureren van de juiste data, niet alleen de meeste data
-- [Denk als alien, handel als mens: de AlphaGo Zero-les](denk-als-alien-handel-als-mens.qmd) — waarom de externe beoordelaar, niet menselijk gevormde redenering, het verschil maakt tussen productief zelfspel en model collapse
+- [Van logboeken naar agent-trainingsdata](van-logboeken-naar-agent-trainingsdata.qmd), hoe hetzelfde 'uitzonderingsdata'-principe van toepassing is op agrarische en institutionele logboeken
+- [Van drieluik naar quintuplet](van-drieluik-naar-quintuplet.qmd), waarom de slechtste-alternatief-dimensie van trainingsdata alleen leerbaar is uit echte uitzonderingen, niet uit synthetische uitvoer
+- [Van tekst naar actie](van-tekst-naar-agentische-workflows.qmd), de volledige *pipeline* voor het omzetten van uitzonderingsrijke tekst in gestructureerd trainingssignaal
+- [De institutionele slotgracht](de-institutionele-slotgracht.qmd), waarom de vreemde data van je organisatie, niet het volume, het duurzame concurrentievoordeel is
+- [Wat er nodig is om een soevereine AI-agent te bouwen](een-soevereine-ai-agent-bouwen.qmd), stap 2 van die handleiding gaat precies over het cureren van de juiste data, niet alleen de meeste data
+- [Denk als alien, handel als mens: de AlphaGo Zero-les](denk-als-alien-handel-als-mens.qmd), waarom de externe beoordelaar, niet menselijk gevormde redenering, het verschil maakt tussen productief zelfspel en model collapse
