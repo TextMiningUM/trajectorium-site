@@ -3,9 +3,12 @@ title: "Adoptie is geen ROI: waarom een eigen klein model zich sneller terugverd
 description: "AI-adoptie is opgelost, het rendement niet. Waarom een klein model voor één taak op eigen infrastructuur zich sneller terugverdient dan een frontier-abonnement."
 date: 2026-12-14
 author: "Jan Scholtes"
+image: "https://trajectorium.ai/images/AdoptionIsNotROI.png"
 categories: [enterprise-strategie, governance]
 lang: nl
 ---
+
+![](https://trajectorium.ai/images/AdoptionIsNotROI.png){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 12 minuten*
 
