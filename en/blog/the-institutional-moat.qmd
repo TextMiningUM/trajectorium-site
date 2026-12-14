@@ -91,3 +91,4 @@ The question every CTO and CIO needs an honest answer to isn't whether to use Cl
 - [Why Europe Needs Its Own AI Models](why-europe-needs-sovereign-ai.qmd), the geopolitical dimension of why this architecture cannot rest on foreign infrastructure
 - [Governing the Autonomous Organization](governing-the-autonomous-organization.qmd), the governance layer that sits on top
 - [What It Takes to Build a Sovereign AI Agent](building-sovereign-ai-agents.qmd), the step-by-step guide putting everything in this post into practice
+- [Adoption is not ROI](adoption-is-not-roi.qmd), what renting costs in practice: rising frontier prices, forced model retirements and a compliance file that keeps reopening

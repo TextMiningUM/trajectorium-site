@@ -1,0 +1,167 @@
+---
+title: "Adoptie is geen ROI: waarom een eigen klein model zich sneller terugverdient"
+description: "AI-adoptie is opgelost, het rendement niet. Waarom een klein model voor één taak op eigen infrastructuur zich sneller terugverdient dan een frontier-abonnement."
+date: 2026-12-14
+author: "Jan Scholtes"
+categories: [enterprise-strategie, governance]
+lang: nl
+---
+
+*Geschatte leestijd: 12 minuten*
+
+*Bijna elke medewerker gebruikt inmiddels AI. Bijna geen CFO kan laten zien wat het heeft opgeleverd. Een klein model dat voor één taak is getraind, door je eigen mensen wordt gecontroleerd en van jou is, dicht dat gat sneller dan nog een frontier-abonnement.*
+
+**25 miljoen dollar per jaar, of 5 tot 7 miljoen.** Dat is het verschil dat Innovaccer, een bedrijf in zorgtechnologie met 1.500 medewerkers, rapporteert tussen alles op frontier-modellen draaien en de meeste AI-intensieve taken laten uitvoeren door kleine modellen die op eigen data zijn getraind. Hetzelfde bedrijf, hetzelfde werk, zo [meldde The Wall Street Journal deze week](https://www.wsj.com/tech/ai/ai-adoption-workplace-productivity-15390dbb).
+
+Het verhaal achter het getal is belangrijker dan het getal zelf. Innovaccer gaf eerst elke medewerker onbeperkt toegang tot de beste AI-producten en wachtte tot productie en omzet zouden stijgen. Geen van beide gebeurde. Medewerkers voelden zich productiever, de organisatie kreeg meer werk en meer *slop*, en het oordeel van de CEO was onomwonden: "The ROI isn't there" (het rendement is er niet).
+
+Dit is niet het probleem van één bedrijf. Hetzelfde artikel citeert adviesbureau Section, dat 2.900 gesprekken met bestuurders analyseerde: 30% van degenen die een zorg noemden, bracht het aantonen van het rendement van AI ter sprake, tegen 24% een jaar eerder. **Adoptie is opgelost. Rendement niet.**
+
+De stelling van dit artikel: voor de meeste bedrijfstaken is de kortste weg naar rendement een klein taalmodel (*small language model*, SLM) dat je voor één taak traint, verifieert en zelf bezit.
+
+## De meeste taken zijn smal: leer één taak, niet alles
+
+Een frontier-model kent belastingrecht, Python, eiwitvouwing en Portugese poëzie. Je betaalt bij elke aanroep voor dat alles. De meeste bedrijfsprocessen vragen precies één vaardigheid: velden van de ene database naar de andere overzetten, een binnenkomend document classificeren, een claim toetsen aan een polis, twaalf waarden uit een factuur halen.
+
+De leiding van Innovaccer besteedde ongeveer een maand aan het inventariseren van **1.200 processen** in het hele bedrijf. Ze scheidden de processen die volledig geautomatiseerd kunnen worden van de processen die menselijk oordeel vragen, zoals het aannemen van personeel. Die inventaris is de eigenlijke AI-strategie. Zodra hij er ligt, blijken de meeste posten smal, repetitief en goed afgebakend.
+
+Wat uit die lijst voortkwam, is het model voor dit artikel. De meeste AI-intensieve taken bij Innovaccer draaien nu op kleine taalmodellen die elk voor één opdracht op bedrijfsdata zijn getraind, gekozen op nauwkeurigheid, betrouwbaarheid en kosten. Veel workflows zijn eromheen opnieuw ontworpen. De leiding rapporteert nu een veel sterker rendement dan de aanpak met frontier-modellen voor alles ooit opleverde.
+
+Dat is het profiel waarin een klein gespecialiseerd model zich staande houdt. Een eerder artikel op deze site beschreef een *fine-tuned* model van 8 miljard parameters dat binnen **1,2 punt** bleef van een frontier-model van ruwweg 625 keer zijn omvang, op de ene taak waarvoor het was getraind ([David tegen Goliath](klein-gespecialiseerd-model-vs-frontier.qmd)). Het kleine model ruilde breedte in voor diepte, en de taak vroeg alleen om diepte.
+
+Zelfs de grootste leveranciers zeggen dit nu hardop. De CEO van Microsoft heeft publiekelijk gewaarschuwd voor de aanname dat elke taak een LLM nodig heeft, en verwacht dat klanten de kosten van *tokens* afwegen tegen de resultaten die ze opleveren.
+
+## De frontier wordt duurder, niet goedkoper
+
+De gangbare aanname is dat *tokens* elk jaar goedkoper worden. Dat geldt voor het voordelige segment. Aan de top geldt het niet meer.
+
+De [BenchLM Token Price Index](https://benchlm.ai/stats/llm-pricing) volgt de gemengde prijs (*blended price*) van de tien hoogst gerangschikte modellen. In de 12 maanden tot 13 december 2026 steeg die frontier-prijs met **204%**, terwijl de prijzen in het middensegment met ongeveer 35% daalden. Twee kanttekeningen horen hierbij. Frontier-prijzen liggen nog altijd 79% onder het niveau van maart 2023, en een deel van de stijging komt doordat nieuwe premiumvarianten de top tien binnenkomen, niet alleen doordat bestaande modellen duurder zijn geworden. Maar als je workflow afhangt van "het beste beschikbare model", dan is dit de prijslijn waarop je staat.
+
+De prijs per *token* is de helft van de rekening. Volume is de andere helft. Agents verbruiken per taak veel meer *tokens* dan een chatvenster, en iemand moet lezen wat eruit komt. Volgens de Journal bleek uit een interne evaluatie van Anthropic zelf dat alleen al het lezen van de uitvoer van Claude in sales, finance en engineering iemand 35 uur of meer per week kan kosten.
+
+Een klein model verandert de vorm van de kosten. Je betaalt één keer voor de training en daarna voor een bekende hoeveelheid hardware of gehuurde GPU-capaciteit. De duizendste aanroep kost vrijwel niets meer dan de eerste, en het budget van volgend jaar hangt niet af van de prijspagina van een leverancier.
+
+## Gehuurde modellen gaan met pensioen. Eigen modellen niet.
+
+Een model achter een API is een product met een einddatum die iemand anders bepaalt. De [deprecations-pagina](https://platform.claude.com/docs/about-claude/model-deprecations) van Anthropic belooft een aankondigingstermijn van minimaal 60 dagen en vermeldt **acht modelversies die alleen al in 2026 op de API zijn uitgefaseerd**. Claude Sonnet 4.5 verdween op 30 november, veertien maanden na de release. Verzoeken aan een uitgefaseerd model mislukken simpelweg. OpenAI publiceert [een vergelijkbaar schema](https://developers.openai.com/api/docs/deprecations).
+
+Elke uitfasering is een gedwongen migratie. Prompts worden opnieuw afgesteld, regressietests opnieuw gedraaid, uitvoer opnieuw gevalideerd, gebruikers opnieuw getraind. Niets daarvan voegt waarde toe. Het zijn de kosten van stilstaan.
+
+| | Gehuurd frontier-model | Eigen klein model |
+|---|---|---|
+| Prijs | Bepaald door de leverancier, op het moment dat de leverancier kiest | Vaste infrastructuurkosten die je zelf in de hand hebt |
+| Levensduur | Eindigt wanneer de leverancier het uitfaseert | Draait tot je het vervangt |
+| Gedrag | Verandert bij elke gedwongen upgrade | Bevroren tot je opnieuw traint |
+| Hertesten | Wanneer de kalender van de leverancier dat voorschrijft | Wanneer je zelf iets verandert |
+| Reikwijdte | Alles, waarvan het meeste ongebruikt blijft | Eén taak, gemeten |
+| Data | Verwerkt op de infrastructuur van de leverancier | Blijft op infrastructuur die je zelf kiest |
+
+Een eigen model is een bestand met gewichten. Het geeft in 2029 dezelfde antwoorden als vandaag, tenzij je anders besluit. Eén waarschuwing: een *fine-tune* die op het platform van een leverancier wordt gehost, is nog steeds gehuurd, en leveranciers [faseren ook die uit](https://learn.microsoft.com/en-za/azure/foundry/openai/concepts/model-retirements). Eigendom betekent *open weights* op infrastructuur die je zelf beheert.
+
+## Elke gedwongen modelwissel opent het compliancedossier opnieuw
+
+Voor organisaties die burgers bedienen of in gereguleerde sectoren werken, is hertesten niet alleen een technisch karwei. Het is ook een juridisch karwei.
+
+De EU AI Act vereist een conformiteitsbeoordeling voor hoogrisicosystemen, waaronder AI die wordt gebruikt bij werving, kredietbeoordeling, onderwijs en toegang tot essentiële publieke diensten. De Digital Omnibus, [Verordening (EU) 2026/1744](https://www.mckennaconsultants.com/the-eu-ai-act-after-the-ai-omnibus-the-timeline-that-now-applies/), verschoof de ingangsdatum van die verplichtingen naar **2 december 2027** voor zelfstandige systemen en naar 2 augustus 2028 voor AI die is ingebouwd in gereguleerde producten. Voor de eerste groep is dat over minder dan een jaar.
+
+De relevante bepaling is [artikel 43, lid 4](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43): een hoogrisicosysteem dat substantieel wordt gewijzigd, moet een nieuwe conformiteitsbeoordeling ondergaan. Of een nieuw onderliggend model als substantieel geldt, wordt per geval beoordeeld. Het is moeilijk vol te houden dat een ander model met ander gedrag niets verandert. Bankentoezichthouders en toezichthouders op medische hulpmiddelen verwachten al lang hervalidatie wanneer een model verandert.
+
+Bij een gehuurd model wordt de uitfaseringskalender van de leverancier dus jouw compliancekalender. Bij een bevroren model in eigen bezit beoordeel je één keer en open je het dossier pas opnieuw wanneer je zelf besluit iets te veranderen.
+
+Het bezit van het model neemt geen enkele verplichting weg. Documentatie, logging, menselijk toezicht en risicobeheer blijven allemaal bestaan, zoals betoogd in [Het autonome bedrijf besturen](het-autonome-bedrijf-besturen.qmd). Wat eigendom wegneemt, is de onvrijwillige herhaling. En een model voor één taak, met begrensde invoer en uitvoer, is veel eenvoudiger te testen en te documenteren dan een systeem dat alles kan.
+
+## Onder de AI Act: de regels die overheden zichzelf opleggen
+
+De AI Act is de ondergrens. Overheidsorganisaties in heel Europa hebben daar een eigen laag bovenop gelegd, grotendeels zelfregulering, en ze verwachten dat leveranciers daar vandaag al aan voldoen, niet pas in december 2027.
+
+Nederland is het duidelijkste voorbeeld. Het landelijke [Algoritmeregister](https://algoritmes.overheid.nl/nl) beschrijft inmiddels **1.701 algoritmes** die door overheidsorganisaties worden gebruikt. Registratie is geen wettelijke plicht: in september 2025 liet de verantwoordelijke staatssecretaris het parlement weten dat een wettelijke verplichting niet opportuun was. Ministeries, uitvoeringsorganisaties en gemeenten publiceren toch, omdat het parlement en hun eigen raden dat verwachten. Rond het register staan het Algoritmekader, het overheidsbrede kader van vereisten en maatregelen, en de mensenrechtentoets IAMA, [geactualiseerd in februari 2026](https://www.rijksoverheid.nl/documenten/rapporten/2026/02/16/impact-assessment-mensenrechten-en-algoritmes) om aan te sluiten op de grondrechteneffectbeoordeling uit artikel 27 van de AI Act.
+
+Andere landen hebben dezelfde laag op hun eigen manier opgebouwd.
+
+| Land | Instrument | Aard |
+|---|---|---|
+| Nederland | Algoritmeregister, Algoritmekader, IAMA | Zelfregulering; register niet wettelijk verplicht |
+| Frankrijk | Artikel L.312-1-3 van het wetboek over de betrekkingen tussen publiek en bestuur | Wettelijk: overheidsdiensten publiceren de regels van de belangrijkste algoritmes achter individuele besluiten |
+| Duitsland | Marktplatz der KI-Möglichkeiten (MaKI) | Federaal register, dat tevens dienstdoet als AI-transparantieregister van de overheid |
+| Finland | AI-register van Helsinki; richtlijnen van het ministerie van Financiën over generatieve AI | Gemeentelijk register sinds 2020; nationale richtlijnen sinds 2025 |
+| Denemarken | Richtsnoeren van de gegevensbeschermingsautoriteit over AI bij overheidsinstanties | Richtsnoeren van de toezichthouder sinds 2023 |
+
+Wetgeving alleen beslecht het niet. In Frankrijk [schat](https://odap.fr/articles/communique-lancement-inventaire-v2/) het burgerobservatorium Odap dat 18 van de 24 algoritmes in zijn inventaris die onder de publicatieplicht vallen, daar niet aan voldoen. De druk komt net zo goed van raden, rekenkamers, ombudsmannen en journalisten als van de wet.
+
+Voor iedereen die AI aan een gemeente verkoopt, maakt dit van compliance een dossier dat bij de eerste pilot al op tafel moet liggen:
+
+- een gegevensbeschermingseffectbeoordeling (DPIA)
+- een mensenrechtentoets (IAMA), en vanaf december 2027 de beoordeling uit artikel 27 voor hoogrisicotoepassingen
+- een vertaling van de maatregelen uit het Algoritmekader naar productfuncties
+- een publicatieklare registervermelding, met een voorbeeld van de audittrail
+- een [bias-analyse](bias-analyse-in-de-praktijk.qmd) met fairness-maatstaven die vooraf met belanghebbenden zijn gekozen
+- een beveiligingsdossier getoetst aan de informatiebeveiligingsbaseline van de overheid en NIS2
+- een *model card* en een *red-teaming*-rapport per model en per implementatie
+
+Bijna elk document op die lijst noemt een model en een versie. Vervang het model, en de *model card*, het *red-teaming*-rapport en de bias-analyse worden opnieuw gemaakt, de registervermelding wordt bijgewerkt en de effectbeoordelingen worden opnieuw bekeken. Bij een gehuurd model gebeurt dat volgens de planning van de leverancier. Bij een bevroren model in eigen bezit wordt het dossier één keer geschreven en pas weer geopend wanneer je besluit opnieuw te trainen.
+
+## Een klein model heeft jouw kennis nodig, en jouw controle
+
+Een klein model is maar zo goed als wat je het leert. Een tweede artikel in de Journal van deze week, over [werknemers die AI leren hoe je een fabriek draait](https://www.wsj.com/tech/ai/the-workers-teaching-ai-how-to-run-a-factory-faa7bc46), laat zien waar dat lesmateriaal vandaan komt.
+
+Bij Nailor Industries, een fabrikant van klimaatinstallaties (HVAC) in Houston, leggen medewerkers op de werkvloer hun eigen werk vast met een op het hoofd gedragen camera en een microfoon. Een AI-systeem zet de beelden om in stapsgewijze instructies. Honderden uren video zijn **320 handleidingen** geworden, en een mens beoordeelt elke handleiding voordat die de werkvloer bereikt. Bij één product verhoogden door AI voorgestelde wijzigingen de productie van **35 naar 60 stuks per dag**, zonder extra arbeid, machines of vloeroppervlak.
+
+Hetzelfde artikel herinnert aan een fabrikant van landbouwmachines die 15 jaar lang probeerde de ongeschreven vakkennis van zijn medewerkers op papier te krijgen, en het toen opgaf. Vastleggen en bijhouden kostte te veel. Die kosten zijn ingestort.
+
+Het patroon is rechtstreeks over te zetten op taalmodellen. Je SOP's, dossiers en uitzonderingslogboeken zijn trainingsdata, zoals beschreven in [Van de volgende boerenknecht naar de volgende AI-agent](van-logboeken-naar-agent-trainingsdata.qmd). Leg vast wat je experts doen, train er een smal model op en houd een menselijke controle op de uitvoer.
+
+Die controle is niet optioneel. Ze betekent een vaste testset, een acceptatiedrempel en een bij naam genoemde beoordelaar die aftekent. Een smalle taak maakt dat haalbaar. Niemand kan een testset schrijven voor "alles".
+
+## Waar frontier-modellen nog steeds thuishoren
+
+Niets hiervan maakt frontier-modellen nutteloos. Ze zijn het juiste gereedschap voor verkenning, voor open redeneerwerk en voor taken met een laag volume waarbij het trainen van een model de moeite niet loont. Het zijn ook [goede leermeesters](pruning-quantization-distillation.qmd): een frontier-model kan voorbeelden labelen en trainingsdata opstellen waar een klein model vervolgens van leert.
+
+Een klein model is evenmin gratis. Het vraagt schone voorbeelden, iemand die het kan trainen en evalueren, en een plek om te draaien. En het is geen sluiproute om organisatorisch werk heen. De Journal citeert een enquête van Wharton en GBK Collective waarin de bedrijven met het sterkste rendement hun workflows rond AI opnieuw hadden ontworpen en op nieuwe groei mikten. Het waren niet de bedrijven die het meeste personeel schrapten.
+
+## Wat je maandagochtend doet
+
+1. **Inventariseer je processen.** Markeer welke van begin tot eind geautomatiseerd kunnen worden en welke menselijk oordeel vragen.
+2. **Kies één smalle taak met een hoog volume** en een uitkomst die je kunt meten.
+3. **Train een klein model met open gewichten** (*open weights*) op je eigen data voor die taak, op infrastructuur die je zelf beheert.
+4. **Test het tegen een vaste set** en laat een bij naam genoemde persoon aftekenen voordat het live gaat.
+5. **Meet rendement zoals Innovaccer dat doet:** extra output, afgezet tegen de menselijke arbeid die het anders had gekost.
+6. **Houd het frontier-model als een verwisselbaar onderdeel** voor de taken die breedte vragen.
+
+## De conclusie
+
+De eerste golf van enterprise-AI kocht breedte voor iedereen en hoopte dat rendement zou volgen. Dat gebeurde meestal niet. De tweede golf begint bij de taak: één taak, één klein model, gecontroleerd door je eigen mensen en in eigen bezit. De kosten zijn vooraf bekend, het gedrag verandert alleen wanneer jij het verandert, en het compliancedossier blijft dicht tot jij het opent.
+
+**Huur breedte wanneer je die nodig hebt. Bezit de diepte waarop je bedrijf draait.**
+
+**Bronnen**
+
+- Katherine Bindley en Lindsay Ellis, [Companies Got Workers to Use AI. Now They're Wondering Where the Return Is.](https://www.wsj.com/tech/ai/ai-adoption-workplace-productivity-15390dbb), The Wall Street Journal, 13 december 2026
+- John Keilman, [The Workers Teaching AI How to Run a Factory](https://www.wsj.com/tech/ai/the-workers-teaching-ai-how-to-run-a-factory-faa7bc46), The Wall Street Journal, 13 december 2026
+- BenchLM, [LLM Pricing Statistics](https://benchlm.ai/stats/llm-pricing), stand per 13 december 2026
+- Anthropic, [Model deprecations](https://platform.claude.com/docs/about-claude/model-deprecations)
+- EU AI Act Service Desk, [Article 43: Conformity assessment](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43)
+- [Het Algoritmeregister van de Nederlandse overheid](https://algoritmes.overheid.nl/nl), geraadpleegd op 14 december 2026
+- Rijksoverheid, [Impact Assessment Mensenrechten en Algoritmes](https://www.rijksoverheid.nl/documenten/rapporten/2026/02/16/impact-assessment-mensenrechten-en-algoritmes), 16 februari 2026
+- Légifrance, [Article L.312-1-3, Code des relations entre le public et l'administration](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033205516)
+- Odap, [Deuxième édition de l'inventaire des algorithmes publics](https://odap.fr/articles/communique-lancement-inventaire-v2/), november 2025
+- Bundesministerium für Digitales und Staatsmodernisierung, [Marktplatz der KI-Möglichkeiten](https://www.kimarktplatz.bund.de/Webs/MaKI/DE/der-marktplatz/der-markplatz-node.html)
+- City of Helsinki, [AI Register](https://oecd.ai/en/dashboards/policy-initiatives/ai-register-2737) (vermelding op OECD.AI)
+
+**Kernpublicaties**
+
+- Belcak et al. (2025), *Small Language Models are the Future of Agentic AI*, [arXiv:2506.02153](https://arxiv.org/abs/2506.02153)
+- Chen, Zaharia & Zou (2023), *FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance*, [arXiv:2305.05176](https://arxiv.org/abs/2305.05176)
+- Chen, Zaharia & Zou (2023), *How Is ChatGPT's Behavior Changing over Time?*, [arXiv:2307.09009](https://arxiv.org/abs/2307.09009)
+- Mitchell et al. (2019), *Model Cards for Model Reporting*, [arXiv:1810.03993](https://arxiv.org/abs/1810.03993)
+- Hinton, Vinyals & Dean (2015), *Distilling the Knowledge in a Neural Network*, [arXiv:1503.02531](https://arxiv.org/abs/1503.02531)
+
+---
+
+**Verder lezen op deze site**
+
+- [David tegen Goliath: een *fine-tuned* 8B-model evenaart bijna een triljoen-parameter-gigant, op één taak](klein-gespecialiseerd-model-vs-frontier.qmd), de metingen achter de stelling dat een kleine specialist zich op een smalle taak staande houdt
+- [De institutionele slotgracht: waarom CTO's niet kunnen stoppen bij prompts en skill files](de-institutionele-slotgracht.qmd), de strategische case voor een eigen laag bouwen in plaats van de hele capaciteit huren
+- [Van de volgende boerenknecht naar de volgende AI-agent](van-logboeken-naar-agent-trainingsdata.qmd), hoe opgeschreven vakkennis trainingsdata wordt voor een smal model
+- [Het autonome bedrijf besturen](het-autonome-bedrijf-besturen.qmd), de verplichtingen die blijven gelden, welk model je ook draait
+- [Bias-analyse in de praktijk](bias-analyse-in-de-praktijk.qmd), hoe je de bias-analyse maakt die in het compliancedossier thuishoort
+- [Waarom Europa eigen AI-modellen nodig heeft](waarom-europa-eigen-ai-modellen-nodig-heeft.qmd), waarom *open weights* op infrastructuur in eigen beheer ook een soevereiniteitsvraag is

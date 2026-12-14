@@ -79,3 +79,4 @@ Een handvol procentpunten dat een 8-miljard-parameter specialist scheidt van een
 - [De gigant inkrimpen: *pruning*, *quantization* en *distillation*](pruning-quantization-distillation.qmd), de complementaire compressietechnieken die kleine modellen nog kleiner en goedkoper maken
 - [Waarom Europa eigen AI-modellen nodig heeft](waarom-europa-eigen-ai-modellen-nodig-heeft.qmd), waarom dit model lokaal draaien op soevereine infrastructuur ertoe doet
 - [De institutionele slotgracht](de-institutionele-slotgracht.qmd), de strategische case voor specialiseren in plaats van huren
+- [Adoptie is geen ROI](adoptie-is-geen-roi.qmd), de businesscase: waarom een klein model als dit, in eigen bezit en bevroren, zich sneller terugverdient dan een gehuurd frontier-model

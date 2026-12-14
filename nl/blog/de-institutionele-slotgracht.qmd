@@ -94,3 +94,4 @@ De vraag waarop elke CTO en CIO een eerlijk antwoord nodig heeft, is niet of ze 
 - [Waarom Europa eigen AI-modellen nodig heeft](waarom-europa-eigen-ai-modellen-nodig-heeft.qmd), de geopolitieke dimensie van waarom deze architectuur niet op buitenlandse infrastructuur kan rusten
 - [Het autonome bedrijf besturen](het-autonome-bedrijf-besturen.qmd), de governance-laag die er bovenop zit
 - [Wat er nodig is om een soevereine AI-agent te bouwen](een-soevereine-ai-agent-bouwen.qmd), de stapsgewijze gids die alles uit dit artikel in de praktijk brengt
+- [Adoptie is geen ROI](adoptie-is-geen-roi.qmd), wat huren in de praktijk kost: stijgende frontier-prijzen, gedwongen uitfasering van modellen en een compliancedossier dat steeds opnieuw opengaat

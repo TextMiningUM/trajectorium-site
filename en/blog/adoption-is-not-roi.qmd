@@ -1,0 +1,167 @@
+---
+title: "Adoption is not ROI: why a small model you own pays back sooner"
+description: "AI adoption is solved, return is not. Why a small model trained for one task and run on your own infrastructure pays back sooner than a frontier subscription."
+date: 2026-12-14
+author: "Jan Scholtes"
+categories: [enterprise-strategy, governance]
+lang: en
+---
+
+*Estimated reading time: 11 minutes*
+
+*Almost every employee now uses AI. Almost no CFO can show what it returned. A small model trained for one job, checked by your own people and owned by you, closes that gap faster than another frontier subscription.*
+
+**$25 million a year, or $5 to $7 million.** That is the gap Innovaccer, a 1,500-person healthcare technology company, reports between running everything on frontier models and running most AI-heavy tasks on small models trained on its own data. Same company, same work, as [The Wall Street Journal reported this week](https://www.wsj.com/tech/ai/ai-adoption-workplace-productivity-15390dbb).
+
+The story behind the number matters more than the number. Innovaccer first gave every employee unlimited access to the best AI products and waited for output and revenue to rise. Neither did. Staff felt more productive, the organization got more work and more slop, and the CEO's verdict was blunt: "The ROI isn't there."
+
+This is not one company's problem. The same report cites consulting firm Section, which analyzed 2,900 calls with executives: 30% of those who named a concern raised proving AI's return, up from 24% a year earlier. **Adoption is solved. Return is not.**
+
+The argument of this post: for most business tasks, the shortest route to return is a small language model (SLM) that you train for one job, verify, and own.
+
+## Most Tasks Are Narrow: Teach One Job, Not Everything
+
+A frontier model knows tax law, Python, protein folding and Portuguese poetry. You pay for all of it on every call. Most business processes need exactly one skill: map fields from one database to another, classify an incoming document, check a claim against a policy, extract twelve values from an invoice.
+
+Innovaccer's leadership spent about a month listing **1,200 processes** across the company. They sorted the ones that can be fully automated from the ones that need human judgment, such as hiring. That inventory is the real AI strategy. Once it exists, most items on it turn out to be narrow, repetitive and well defined.
+
+What came out of that list is the model for this post. Most AI-heavy tasks at Innovaccer now run on small language models trained on company data for one assignment each, chosen for accuracy, reliability and cost. Many workflows were redesigned around them. The leadership team now reports a much stronger return than the frontier-for-everything approach ever gave.
+
+That is the profile where a small specialized model holds its own. An earlier post on this site described a fine-tuned 8-billion-parameter model that came within **1.2 points** of a frontier model roughly 625 times its size, on the one task it was trained for ([David vs. Goliath](small-specialized-model-vs-frontier.qmd)). The small model traded breadth for depth, and the task only needed depth.
+
+Even the largest vendors now say this out loud. Microsoft's CEO has publicly warned against assuming every task needs an LLM, and expects customers to weigh the cost of tokens against the outcomes they produce.
+
+## The Frontier Is Getting More Expensive, Not Cheaper
+
+The common assumption is that tokens get cheaper every year. That holds for the value tier. It no longer holds at the top.
+
+The [BenchLM Token Price Index](https://benchlm.ai/stats/llm-pricing) tracks the blended price of the ten top-ranked models. In the 12 months to December 13, 2026, that frontier price rose **204%**, while mid-tier prices fell about 35%. Two caveats belong here. Frontier prices are still 79% below their March 2023 level, and part of the rise comes from new premium tiers entering the top ten, not only from existing models being repriced. But if your workflow depends on "the best model available", this is the price line you are standing on.
+
+Price per token is half the bill. Volume is the other half. Agents use far more tokens per task than a chat window does, and somebody has to read what comes out. According to the Journal, Anthropic's own internal review found that just reading Claude's output in sales, finance and engineering could take a person 35 hours or more a week.
+
+A small model changes the shape of the cost. You pay for training once and for a known amount of hardware or rented GPU capacity after that. The thousandth call costs almost nothing more than the first, and next year's budget does not depend on a vendor's pricing page.
+
+## Rented Models Retire. Owned Models Don't.
+
+A model behind an API is a product with an end-of-life date that someone else sets. Anthropic's [deprecations page](https://platform.claude.com/docs/about-claude/model-deprecations) promises at least 60 days' notice, and lists **eight model versions retired on its API in 2026 alone**. Claude Sonnet 4.5 went on November 30, fourteen months after its release. Requests to a retired model simply fail. OpenAI publishes [a similar schedule](https://developers.openai.com/api/docs/deprecations).
+
+Every retirement is a forced migration. Prompts are re-tuned, regression tests rerun, outputs re-validated, users retrained. None of that adds value. It is the cost of standing still.
+
+| | Rented frontier model | Owned small model |
+|---|---|---|
+| Price | Set by the vendor, on the vendor's schedule | Fixed infrastructure cost you control |
+| Lifetime | Ends when the vendor retires it | Runs until you replace it |
+| Behaviour | Changes with every forced upgrade | Frozen until you retrain |
+| Retesting | When the vendor's calendar says so | When you change something |
+| Scope | Everything, most of it unused | One task, measured |
+| Data | Processed on the vendor's infrastructure | Stays on infrastructure you choose |
+
+An owned model is a file of weights. It gives the same answers in 2029 as it does today, unless you decide otherwise. One caution: a fine-tune hosted on a vendor's platform is still rented, and vendors [retire those too](https://learn.microsoft.com/en-za/azure/foundry/openai/concepts/model-retirements). Ownership means open weights on infrastructure you control.
+
+## Every Forced Model Swap Reopens the Compliance File
+
+For organizations that serve citizens or work in regulated industries, retesting is not only an engineering chore. It is a legal one.
+
+The EU AI Act requires a conformity assessment for high-risk systems, which include AI used in recruitment, credit scoring, education and access to essential public services. The Digital Omnibus, [Regulation (EU) 2026/1744](https://www.mckennaconsultants.com/the-eu-ai-act-after-the-ai-omnibus-the-timeline-that-now-applies/), moved the start of those obligations to **2 December 2027** for stand-alone systems and 2 August 2028 for AI built into regulated products. That is less than a year away for the first group.
+
+The relevant rule is [Article 43(4)](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43): a high-risk system that is substantially modified must go through a new conformity assessment. Whether a new underlying model counts as substantial is judged case by case. It is hard to argue that a different model with different behaviour changes nothing. Banking supervisors and medical-device regulators have long expected revalidation when a model changes.
+
+So with a rented model, the vendor's retirement calendar becomes your compliance calendar. With a frozen model you own, you assess once and reopen the file when you choose to change something.
+
+Owning the model does not remove a single obligation. Documentation, logging, human oversight and risk management all remain, as argued in [Governing the Autonomous Organization](governing-the-autonomous-organization.qmd). What ownership removes is the involuntary repetition. And a single-task model with bounded inputs and outputs is far easier to test and document than a system that can do anything.
+
+## Below the AI Act: The Rules Governments Set for Themselves
+
+The AI Act is the floor. Public bodies across Europe have added their own layer on top, much of it self-regulation, and they expect suppliers to deliver against it today, not in December 2027.
+
+The Netherlands is the clearest case. The national [Algoritmeregister](https://algoritmes.overheid.nl/nl) now describes **1,701 algorithms** used by government organizations. Registration is not a legal duty: in September 2025 the responsible state secretary told parliament that a statutory obligation was not opportune. Ministries, agencies and municipalities publish anyway, because parliament and their own councils expect it. Around the register sits the Algoritmekader, the government-wide framework of requirements and measures, and the human-rights impact assessment IAMA, [updated in February 2026](https://www.rijksoverheid.nl/documenten/rapporten/2026/02/16/impact-assessment-mensenrechten-en-algoritmes) to line up with the fundamental-rights assessment in Article 27 of the AI Act.
+
+Other countries have built the same layer in their own way.
+
+| Country | Instrument | Nature |
+|---|---|---|
+| Netherlands | Algoritmeregister, Algoritmekader, IAMA | Self-regulation; register not legally mandatory |
+| France | Article L.312-1-3 of the code on relations between the public and the administration | Statutory: administrations publish the rules of the main algorithms behind individual decisions |
+| Germany | Marktplatz der KI-Möglichkeiten (MaKI) | Federal register, doubling as the AI transparency register of the administration |
+| Finland | Helsinki AI Register; Ministry of Finance guidelines on generative AI | Municipal register since 2020; national guidance since 2025 |
+| Denmark | Data protection authority guidance on AI in public authorities | Supervisory guidance since 2023 |
+
+Law alone does not settle it. In France the citizen observatory Odap [estimates](https://odap.fr/articles/communique-lancement-inventaire-v2/) that 18 of the 24 algorithms in its inventory that fall under the publication duty do not meet it. The pressure comes from councils, auditors, ombudsmen and journalists as much as from statute.
+
+For anyone selling AI to a municipality, this turns compliance into a file that must be on the table at the first pilot:
+
+- a data protection impact assessment (DPIA)
+- a human-rights impact assessment (IAMA), and from December 2027 the Article 27 assessment for high-risk use
+- a mapping of the Algoritmekader measures onto product functions
+- a publication-ready register entry, with an example of the audit trail
+- a [bias analysis](bias-analysis-in-practice.qmd) with fairness metrics chosen in advance with stakeholders
+- a security dossier against the government baseline and NIS2
+- a model card and red-teaming report per model and per deployment
+
+Almost every document on that list names a model and a version. Replace the model, and the model card, the red-teaming report and the bias analysis are redone, the register entry is updated, and the impact assessments are revisited. With a rented model that happens on the vendor's schedule. With a frozen model you own, the file is written once and reopened when you decide to retrain.
+
+## A Small Model Needs Your Knowledge, and Your Review
+
+A small model is only as good as what you teach it. A second Journal story this week, on [workers teaching AI how to run a factory](https://www.wsj.com/tech/ai/the-workers-teaching-ai-how-to-run-a-factory-faa7bc46), shows where that teaching material comes from.
+
+At Nailor Industries, a Houston HVAC manufacturer, shop-floor workers record their own work with a head-mounted camera and a microphone. An AI system turns the footage into step-by-step instructions. Hundreds of hours of video have become **320 guides**, and a person reviews each one before it reaches the factory floor. On one product, AI-suggested changes raised output from **35 to 60 units a day** with no extra labour, machinery or floor space.
+
+The same article recalls a farm-equipment maker that spent 15 years trying to write down its workers' unwritten know-how, then gave up. Capture and upkeep cost too much. That cost has collapsed.
+
+The pattern carries over directly to language models. Your SOPs, case files and exception logs are training data, as described in [From the Next Farmhand to the Next AI Agent](from-logbooks-to-agent-training-data.qmd). Capture what your experts do, train a narrow model on it, and keep a human check on the output.
+
+That check is not optional. It means a fixed test set, an acceptance threshold and a named reviewer who signs off. A narrow task makes this feasible. Nobody can write a test set for "everything".
+
+## Where Frontier Models Still Belong
+
+None of this makes frontier models useless. They are the right tool for exploration, for open-ended reasoning, and for low-volume tasks where training a model is not worth the effort. They also make [good teachers](pruning-quantization-distillation.qmd): a frontier model can label examples and draft training data that a small model then learns from.
+
+A small model is not free either. It needs clean examples, someone who can train and evaluate it, and a place to run. And it is no shortcut around organizational work. The Journal cites a Wharton and GBK Collective survey in which the companies with the strongest returns had redesigned workflows around AI and aimed at new growth. They were not the ones that cut the most staff.
+
+## What to Do Monday Morning
+
+1. **List your processes.** Mark which can be automated end to end and which need human judgment.
+2. **Pick one narrow, high-volume task** with an outcome you can measure.
+3. **Train a small open-weight model** on your own data for that task, on infrastructure you control.
+4. **Test it against a fixed set** and have a named person sign off before it goes live.
+5. **Measure return the way Innovaccer does:** extra output, set against the human labour it would otherwise have taken.
+6. **Keep the frontier model as a swappable component** for the tasks that need breadth.
+
+## The Takeaway
+
+The first wave of enterprise AI bought breadth for everyone and hoped return would follow. It mostly did not. The second wave starts from the task: one job, one small model, checked by your people and owned by you. Its cost is known in advance, its behaviour changes only when you change it, and its compliance file stays closed until you open it.
+
+**Rent breadth when you need it. Own the depth your business runs on.**
+
+**Sources**
+
+- Katherine Bindley and Lindsay Ellis, [Companies Got Workers to Use AI. Now They're Wondering Where the Return Is.](https://www.wsj.com/tech/ai/ai-adoption-workplace-productivity-15390dbb), The Wall Street Journal, December 13, 2026
+- John Keilman, [The Workers Teaching AI How to Run a Factory](https://www.wsj.com/tech/ai/the-workers-teaching-ai-how-to-run-a-factory-faa7bc46), The Wall Street Journal, December 13, 2026
+- BenchLM, [LLM Pricing Statistics](https://benchlm.ai/stats/llm-pricing), as of December 13, 2026
+- Anthropic, [Model deprecations](https://platform.claude.com/docs/about-claude/model-deprecations)
+- EU AI Act Service Desk, [Article 43: Conformity assessment](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43)
+- [Het Algoritmeregister van de Nederlandse overheid](https://algoritmes.overheid.nl/nl), accessed December 14, 2026
+- Rijksoverheid, [Impact Assessment Mensenrechten en Algoritmes](https://www.rijksoverheid.nl/documenten/rapporten/2026/02/16/impact-assessment-mensenrechten-en-algoritmes), February 16, 2026
+- Légifrance, [Article L.312-1-3, Code des relations entre le public et l'administration](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033205516)
+- Odap, [Deuxième édition de l'inventaire des algorithmes publics](https://odap.fr/articles/communique-lancement-inventaire-v2/), November 2025
+- Bundesministerium für Digitales und Staatsmodernisierung, [Marktplatz der KI-Möglichkeiten](https://www.kimarktplatz.bund.de/Webs/MaKI/DE/der-marktplatz/der-markplatz-node.html)
+- City of Helsinki, [AI Register](https://oecd.ai/en/dashboards/policy-initiatives/ai-register-2737) (OECD.AI entry)
+
+**Key papers**
+
+- Belcak et al. (2025), *Small Language Models are the Future of Agentic AI*, [arXiv:2506.02153](https://arxiv.org/abs/2506.02153)
+- Chen, Zaharia & Zou (2023), *FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance*, [arXiv:2305.05176](https://arxiv.org/abs/2305.05176)
+- Chen, Zaharia & Zou (2023), *How Is ChatGPT's Behavior Changing over Time?*, [arXiv:2307.09009](https://arxiv.org/abs/2307.09009)
+- Mitchell et al. (2019), *Model Cards for Model Reporting*, [arXiv:1810.03993](https://arxiv.org/abs/1810.03993)
+- Hinton, Vinyals & Dean (2015), *Distilling the Knowledge in a Neural Network*, [arXiv:1503.02531](https://arxiv.org/abs/1503.02531)
+
+---
+
+**Further reading on this site**
+
+- [David vs. Goliath: A Fine-Tuned 8B Model Nearly Matches a Trillion-Parameter Giant, On One Task](small-specialized-model-vs-frontier.qmd), the measurements behind the claim that a small specialist can hold its own on a narrow task
+- [The Institutional Moat: Why CTOs Can't Stop at Prompts and Skill Files](the-institutional-moat.qmd), the strategic case for building your own layer instead of renting the whole capability
+- [From the Next Farmhand to the Next AI Agent](from-logbooks-to-agent-training-data.qmd), how written expert knowledge becomes training data for a narrow model
+- [Governing the Autonomous Organization](governing-the-autonomous-organization.qmd), the obligations that remain in place whichever model you run
+- [Bias Analysis in Practice](bias-analysis-in-practice.qmd), how to produce the bias analysis that belongs in the compliance file
+- [Why Europe Needs Its Own AI Models](why-europe-needs-sovereign-ai.qmd), why open weights on infrastructure you control is also a sovereignty question
