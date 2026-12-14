@@ -91,3 +91,4 @@ Tekst omzetten in agentische trainingsdata is geen enkele technische truc, het i
 - [Van logboeken naar agent-trainingsdata](van-logboeken-naar-agent-trainingsdata.qmd), dezelfde *pipeline* toegepast op een echte agrarische kennisbase
 - [David tegen Goliath: klein model versus frontier](klein-gespecialiseerd-model-vs-frontier.qmd), wat een goed getraind gespecialiseerd model zo gebouwd kan bereiken
 - [De institutionele slotgracht](de-institutionele-slotgracht.qmd), waarom het bouwen van deze propriëtaire architectuur er strategisch toe doet
+- [Als vier agents het eens zijn](als-vier-agents-het-eens-zijn.qmd), wat je logt wanneer meerdere van deze agents aan één taak werken, zodat hun overeenstemming te controleren is

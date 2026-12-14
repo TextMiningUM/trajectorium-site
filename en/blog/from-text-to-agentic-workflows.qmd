@@ -91,3 +91,4 @@ Converting text into agentic training data isn't a single technical trick, it's 
 - [From Logbooks to Agent Training Data](from-logbooks-to-agent-training-data.qmd), the same pipeline applied to a real agricultural knowledge base
 - [David vs. Goliath: Small Model vs. Frontier](small-specialized-model-vs-frontier.qmd), what a well-trained specialized model built this way can achieve
 - [The Institutional Moat](the-institutional-moat.qmd), why building this proprietary architecture matters strategically
+- [When Four Agents Agree](when-four-agents-agree.qmd), what to log when several of these agents work on one task, so that their agreement can be checked

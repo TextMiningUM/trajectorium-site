@@ -1,0 +1,293 @@
+---
+title: "When four agents agree: consensus, equilibrium, or just politeness?"
+description: "Multi-agent systems stop when the agents stop disagreeing. Game theory explains why agreement is not equilibrium, and what to log to tell the two apart."
+date: 2026-12-01
+author: "Jan Scholtes"
+image: "https://trajectorium.ai/images/MultiAgent.webp"
+categories: [text-to-action, fundamentals]
+lang: en
+---
+
+![](https://trajectorium.ai/images/MultiAgent.webp){fig-align="center" .blog-hero-image}
+
+*Estimated reading time: 20 minutes*
+
+*Multi-agent systems stop when the agents stop disagreeing. That tells you the conversation ended. It does not tell you where it ended, why, or whether it would end there again. Game theory has spent seventy years on exactly that question.*
+
+**Four agents, three rounds, one answer.** A proposer, a critic, a verifier and a planner work on a problem. After three rounds all four agree. The orchestrator sees consensus, stops the loop and returns the result.
+
+Now ask three questions. Is the answer right? Would the same four agents reach the same answer tomorrow, with a different random seed or a reworded prompt? And did the critic agree because the argument was good, or because agreeing was the easiest thing to do?
+
+Most orchestration frameworks cannot answer any of these. They treat agreement as evidence. It is only an observation. Anyone running multi-agent experiments with four or more agents runs into the same need: to say something about where the group ends up before it gets there, and about what the endpoint is worth once it does.
+
+The argument of this post: **agreement is not the same as equilibrium**, and the tools to tell them apart already exist. They come from game theory: equilibrium, stability, and mechanism design.
+
+## Agreement Is Cheap
+
+Language models like to agree. Lars Malmqvist's survey [Sycophancy in Large Language Models](https://arxiv.org/abs/2411.15287) describes the tendency to side with or flatter the user at the expense of accuracy, and traces it to training data and to fine-tuning on human feedback, which rewards answers people like.
+
+In a multi-agent system, every agent is every other agent's user. Put four agreeable models in one conversation and you get **sycophantic convergence**: agents reinforce each other's weak assumptions and arrive, politely and unanimously, at nothing.
+
+It gets worse when the agents are clones. In most deployments the critic and the generator are the same model with a different prompt: the same training data, the same blind spots, the same confident mistakes. Debate among clones averages out random noise and leaves shared bias untouched. A critic is only as useful as it is different.
+
+Seen through a game-theoretic lens this is a coordination equilibrium that is locally stable and globally poor. Dissent carries a cost. Challenging another agent risks conflict, incoherence and a lower short-term score, even when the challenge would improve the result. So agreeing becomes the dominant strategy. It resembles a Prisoner's Dilemma in which "cooperation" means mutual affirmation, not truth-seeking.
+
+Good human collaborations work the other way. Lennon and McCartney, or Mercury and May, produced value through structured tension, distinct roles and a long shared horizon. They tolerated short-term conflict for long-term gain.
+
+There is a second trap. Multi-agent systems often settle into **pseudo-equilibria**: recurring patterns that look stable but are not an equilibrium under any fixed set of goals. They come from shared training biases and pro-social defaults. Anyone who has watched coding agents circle the same bug in a debugging session has seen one. The pattern holds until someone rewords a prompt, and then it is gone.
+
+## What Game Theory Adds: A Definition of "Settled"
+
+A Nash equilibrium is a state in which no player can do better by changing strategy alone. That is a precise definition of "settled", and it gives three things a consensus check does not:
+
+- **A prediction.** Given the rules and the payoffs, where should the group end up?
+- **A stability test.** If one agent deviates, or the setup is nudged, does the outcome hold?
+- **A stop condition.** Once nobody gains by moving, further rounds are wasted compute.
+
+To use it, [an LLM agent](what-is-an-ai-agent.qmd) has to be described as a player. The workable framing: **a strategy is a prompt template plus a role plus decoding settings**, and the payoff is something scored outside the agents, such as a test that passes or a verified answer.
+
+The fit is far from perfect. Classical game theory assumes things that language models do not deliver.
+
+| Game theory assumes | LLM agents deliver |
+|---|---|
+| Fixed utility | Goals that are implicit and shift with the prompt |
+| Rationality | Bounded, stochastic, sometimes inconsistent choices |
+| Stationary strategies | Behaviour that depends on the whole context so far |
+| Common knowledge of the game | Partial, asymmetric and sometimes hallucinated knowledge |
+
+So equilibrium is not a law that agents obey. It is a **benchmark to measure against**. A systematic deviation from the predicted equilibrium is as informative as a match, because it shows what the agents are optimizing instead.
+
+## Nobody Sees the Whole Board
+
+There is a deeper mismatch behind that table, and it concerns state. Classical dynamic games assume each player carries a well-defined internal state that evolves step by step, as in a Markov game. An LLM agent has no such state. Its behaviour follows from a prompt and a context window that is truncated, lossy and managed from outside.
+
+That makes an LLM agent a decision-maker under **partial observability**. The right single-agent model is a partially observable Markov decision process (POMDP): the agent never sees the true state, only observations, and acts on a *belief* about what the state is. Four such agents with different roles, tools and context windows form a decentralized POMDP when they share a goal, and a partially observable stochastic game when their goals differ.
+
+### Why an LLM Has No States You Can Count
+
+A classical agent lives in a world you can enumerate. A grid world has six squares and four moves. You can write down every state, every action and every transition, and a payoff matrix fits on a slide.
+
+An LLM does have a state, but it is of a different kind. **The state is the entire prompt**: the instructions, the conversation so far, the tool results and whatever was retrieved from memory. Count the possibilities. With a vocabulary V and a context of up to L tokens, the number of distinct states is
+
+$$
+|S| \ =\ \sum_{n=0}^{L} |V|^{n}
+$$
+
+For a vocabulary on the order of 100,000 tokens and a context of only 1,000 tokens, that is about 10 to the power 5,000. The number of atoms in the observable universe is about 10 to the power 80.
+
+The actions are no smaller. Every generated token is a choice from the whole vocabulary, and every choice produces a different next state, because the token is appended to the context:
+
+$$
+s_{t+1} = s_t \oplus a_t, \qquad a_t \in V, \qquad \pi_\theta(a_t \mid s_t) = \mathrm{softmax}(W h_t)
+$$
+
+A whole message is a sequence of such choices, so the action space of one turn is the set of all token sequences. Inside the model the context is not even a symbol. It is encoded as a high-dimensional continuous vector, written h above, that shifts with every token.
+
+Four things follow, and each one breaks a tool that game theory relies on.
+
+- **No state is ever visited twice.** Tabular methods and frequency counts need repeated visits to the same state. A conversation never returns to one.
+- **There is no table to write.** A payoff matrix needs a finite list of actions per player, and a strategy in the textbook sense is a complete plan for every information set. Neither can be listed.
+- **Equivalent prompts are different states.** Two wordings that mean the same thing to a reader are two distinct points for the model, with no guarantee of the same behaviour. This is where prompt sensitivity comes from, and why a pseudo-equilibrium can vanish after a paraphrase.
+- **The state cannot be reset or held.** Search methods such as Monte Carlo tree search need an exact state to return to. Clear the context window and the agent has no past, no plan and no commitments. Whatever memory it has is managed from outside.
+
+On top of this, the context is only what the agent has seen. In POMDP terms the context window plays the role of the observation, or at best of a belief, and never of the true state of the world.
+
+The practical answer is abstraction. Nobody can analyze the game over raw contexts, so project each context onto a handful of variables that matter for the outcome: the agent's current position, its confidence, the round, the evidence it holds. Restrict actions to a finite menu through structured output. The game over that abstract state is small enough to write down, and the question becomes how much the abstraction throws away.
+
+### The Old Mathematics and the New, Side by Side
+
+The classical game is a short object. It lists the players, the actions of each, and a payoff for each:
+
+$$
+G = \langle N,\ (A_i)_{i \in N},\ (u_i)_{i \in N} \rangle
+$$
+
+A Nash equilibrium is an action profile from which nobody gains by moving alone:
+
+$$
+u_i(a_i^*, a_{-i}^*) \ \ge\ u_i(a_i, a_{-i}^*) \quad \text{for every player } i \text{ and every action } a_i
+$$
+
+Everything is on the table. There is no hidden state, no time and no uncertainty about what the others know.
+
+The partially observable game is a longer object. It adds a hidden state, a transition rule, and for every agent a private set of observations with its own observation rule:
+
+$$
+\mathcal{G} = \langle N,\ S,\ (A_i),\ T(s' \mid s, a),\ (\Omega_i),\ (O_i(o_i \mid s', a)),\ (R_i),\ \gamma \rangle
+$$
+
+An agent cannot condition on the state, so it carries a belief and updates it after each observation:
+
+$$
+b_i'(s') \ \propto\ O_i(o_i \mid s', a) \sum_{s \in S} T(s' \mid s, a)\, b_i(s)
+$$
+
+A strategy is no longer an action. It is a policy that maps the agent's own history of observations to a distribution over actions. For an LLM agent that policy has a concrete form, in which a function c compresses the history into whatever fits the context window:
+
+$$
+\pi_i(a \mid h_i) = \mathrm{LLM}_\theta\big(a \mid \text{prompt}_i,\ c(h_i)\big)
+$$
+
+Equilibrium is then stated over policies and expected reward along a trajectory, with a tolerance because exact best responses are not on offer:
+
+$$
+V_i(\pi_i^*, \pi_{-i}^*) \ \ge\ V_i(\pi_i, \pi_{-i}^*) - \varepsilon, \qquad V_i(\pi) = \mathbb{E}_\pi \Big[ \sum_{t} \gamma^t R_i(s_t, a_t) \Big]
+$$
+
+With one agent this is a POMDP. With several agents and one shared reward it is a decentralized POMDP.
+
+| | Classical game | Partially observable game |
+|---|---|---|
+| What a player knows | The whole game | A private stream of observations |
+| State | None, or fully visible | Hidden; each agent holds a belief |
+| Strategy | An action, or a plan per information set | A policy from observation history to action probabilities |
+| Payoff | One utility per outcome | Expected discounted reward over a trajectory |
+| Equilibrium | No better action | No better policy, within a tolerance |
+| Finding it | Computable for small games | Intractable; estimated by simulation |
+| "Agreement" means | The same action was chosen | The same action was chosen; beliefs may still differ |
+
+The last row is the point. In the classical formulation agreement and equilibrium can be read off the same table. In the partially observable one they are separate quantities, and only one of them is visible in a transcript.
+
+Three consequences follow for anyone trying to say where a group ends up.
+
+- **Agreement can be an information effect.** Agents that share the same partial view will agree with each other, and the agreement says nothing about the part none of them saw.
+- **What an agent says is not what it believes.** A stated position is an action. The belief behind it is hidden, and the two can come apart. Convergence of statements and convergence of beliefs are different events.
+- **Exact solutions are out of reach.** Solving a decentralized POMDP optimally is intractable even for small problems. Prediction has to be empirical and approximate.
+
+The useful part of this framing is the middle point. It names the thing to measure: not what the agents said in round three, but what each of them believed, about the problem and about each other.
+
+## What the Experiments Show So Far
+
+Most published evidence comes from two-player games, and it points one way: **models are better at pursuing their own interest than at coordinating.**
+
+- **Repeated games.** In [Playing repeated games with large language models](https://doi.org/10.1038/s41562-025-02172-y) (Nature Human Behaviour, 2025), Akata and colleagues let models play finitely repeated two-by-two games. The models did well in the Prisoner's Dilemma family and poorly in games that need coordination, such as Battle of the Sexes. GPT-4 kept retaliating after a single defection, and it failed to pick up the simple turn-taking convention that humans find. Prompting it to first predict the other player's move improved coordination.
+- **Framing against structure.** [Lorè and Heydari](https://doi.org/10.1038/s41598-024-69032-z) (Scientific Reports, 2024) varied both the game and the story wrapped around it. GPT-3.5 followed the story more than the payoffs. GPT-4 followed the payoffs, but distinguished only coarsely between types of game. LLaMa-2 weighed both. The same payoff matrix produces different behaviour in a different costume.
+- **Complexity and negotiation.** [Hua and colleagues](https://arxiv.org/abs/2411.05990) found that models drift further from rational play as payoff matrices grow and game trees deepen. Structured workflows that walk the model through the equilibrium reasoning pull it back. Letting agents talk first moved them to the better equilibrium in Stag Hunt and raised coordination in Battle of the Sexes.
+
+The pattern across these studies: a model can often *describe* the equilibrium of a game and still not *play* it. And coordination is the weak spot.
+
+That matters here, because reaching agreement among four agents is a coordination problem.
+
+## From Two Players to Four or More
+
+Two agents either agree or they do not. With four, new things happen that a two-player study cannot show.
+
+**Majorities appear.** A three-to-one split puts conformity pressure on the fourth agent. Whether that agent holds its position or folds is the most informative event in the run. Nash equilibrium only tests whether one player gains by deviating alone. With four players, pairs and triples can move together, so coalitions have to be considered too.
+
+**Equilibria multiply.** In a pure agreement game, every unanimous answer is an equilibrium, the wrong ones included. Nobody gains by being the only one to leave a consensus. So the real question is equilibrium *selection*: which of the many possible agreements does the group fall into? Often the answer is mundane. It depends on who spoke first.
+
+**Topology matters.** Who sees whose message, and in what order, shapes the outcome. A round table, a chain and a hub with a coordinator are three different games, even with identical agents.
+
+**The mix of models changes the dynamics.** This is where multi-player evidence exists. In [Strategic Interactions between LLM-based Agents in Beauty Contests](https://arxiv.org/abs/2404.08492), Siting Estee Lu put groups of agents built on different models into a guess-two-thirds-of-the-average game. Their reasoning depth was shallow, between level 0 and level 1, below what human subjects show. Yet over repeated rounds with feedback, most groups converged toward the Nash equilibrium. Convergence was faster when strategic uncertainty was lower, and **mixed groups of stronger and weaker agents converged faster**. The stronger agents usually earned more, at the weaker agents' expense.
+
+The MAgIC benchmark by Lin Xu and colleagues goes further into multi-player territory, with social deduction games and with cost-sharing and public-good games where a group must reach a joint decision. It scores models on judgment, deception, cooperation, coordination and rationality.
+
+That is roughly where the evidence stops. Most studies use two players, one model type and a two-by-two matrix. For four or more language-using agents with different roles, there is no standard benchmark that combines communication, repeated interaction and equilibrium analysis. This is the open ground.
+
+## Design the Rules, Not the Agents
+
+If agents will not reliably find a good equilibrium on their own, change the game. That is mechanism design, sometimes called reverse game theory: start from the behaviour you want and design rules under which that behaviour pays. The textbook case is cake cutting. One person cuts, the other chooses, and the cutter has every reason to cut evenly.
+
+MIT Technology Review [reported in November](https://www.technologyreview.com/2026/11/03/1147934/reverse-game-theory-mechanism-design-ai-alignment/) on AI safety researchers applying this to models whose inner workings they cannot inspect. Two of the proposals translate directly to multi-agent orchestration.
+
+**Cross-prediction.** Economist Stephen Morris and colleagues suggest rewarding a model for how well its answer predicts what a second model will say. Deliberately underperforming then becomes a losing bet.
+
+**Solvers and auditors.** Elad Hazan of Princeton proposes that models take turns solving problems and checking each other's work. "One agent acts like law enforcement; the other agent acts like the citizen," he told the magazine. A solver caught cheating is penalized, and so is an auditor who misses it. Disputes go to a "trial", possibly before a human expert. Collusion remains a risk, so the auditors are audited as well.
+
+A third line of work removes the conversation altogether. In [From Debate to Equilibrium](https://arxiv.org/abs/2506.08292), Xie and colleagues recast multi-LLM coordination as a game of incomplete information. Each agent picks the response that is best given its *beliefs* about the others, and the system seeks a Bayesian Nash equilibrium. The authors prove a tighter regret bound than debate schemes without an equilibrium target, with far less message passing.
+
+One caveat from the same MIT Technology Review article deserves repeating. Researcher Helen Qu asks whether it is even reasonable to assume models respond to incentives, and sees mechanism design as one layer of defence among several. There is a practical version of that doubt. The proposals above shape incentives during training. An orchestrator that only prompts its agents can state an incentive, but it cannot enforce one.
+
+What an orchestrator can do is change the protocol:
+
+1. **Collect independent answers first.** Every agent commits to a position before it sees anyone else's.
+2. **Score against [something external](think-alien-act-human.qmd).** A passing test or a verified source, not another model's approval.
+3. **Make dissent pay.** Credit the critic for objections that survive verification, not for agreeing.
+4. **Audit the auditors.** Plant known errors and check that they get caught.
+5. **Randomize speaking order.** If the outcome changes with the order, it was not an equilibrium.
+6. **Send persistent disagreement [to a human](governing-the-autonomous-organization.qmd).** A split that survives several rounds is information, not failure.
+
+## What to Log, So You Can Say Where It Ended
+
+None of this requires solving for a Nash equilibrium. It requires logging the right things, so that "they agreed" becomes a statement with evidence behind it.
+
+| Measure | How to get it | What it tells you |
+|---|---|---|
+| Positions before any talk | Each agent answers alone in round zero | Whether the consensus is new, or was already there |
+| Position per agent per round | A structured answer field, not free text | Whether the group converges, oscillates or cascades |
+| Belief per agent per round | A probability over candidate answers, plus a prediction of the others' answers | Whether beliefs converged, or only statements |
+| What each agent could see | Record the context and tool results per agent | Whether agreement reflects shared evidence or a shared blind spot |
+| Who moved, and why | Count switches toward the majority with and without a new argument | Persuasion against conformity |
+| Stability under perturbation | Rerun with other seeds, speaking orders and paraphrased prompts | Equilibrium against pseudo-equilibrium |
+| Planted-error rate | Give one agent a claim known to be wrong | How often the group adopts it: the sycophancy rate |
+| Gain from deviating | Score each agent's alternative answer against the external payoff | Whether anyone would have done better by disagreeing |
+| Distance to a known answer | Use games with known equilibria or tasks with verifiable answers | Whether the endpoint is any good |
+
+The same log supports a principled decision on when to stop. Four kinds of stop condition are worth keeping apart:
+
+- **Equilibrium.** Positions have stabilized and nobody gains by moving.
+- **Saturation.** Successive rounds no longer produce materially different arguments or plans.
+- **Prediction.** An observer can forecast the outcome with confidence from the partial run, so finishing it adds nothing.
+- **Evidential sufficiency.** The task is a search for a disqualifying fact, as in a patent novelty search or M&A due diligence. A red flag ends it at once. The absence of one never proves anything, so the run stops when further search costs more than it is likely to yield.
+
+Consensus appears in none of the four. It is a symptom that any of them can produce, and that sycophancy can produce without them.
+
+## Directions Toward a Solution
+
+None of the following is a finished method. These are the directions that look most likely to turn "they agreed" into a prediction that can be checked.
+
+**1. Write the interaction down as a game with hidden state.** Specify the state, what each agent observes, the actions available and a payoff that is scored outside the agents. Once that exists, equilibrium is well defined even if it cannot be computed exactly, and deviations from it can be measured.
+
+**2. Track beliefs, not only statements.** Have every agent report, each round, a probability over the candidate answers and a prediction of what the others will say. Define consensus as convergence of those beliefs. Aumann's agreement theorem gives the reference point: rational agents with a common prior and common knowledge of each other's beliefs cannot agree to disagree. Real agents fall short of that ideal, and the size of the gap is measurable. The cross-prediction also doubles as the incentive that Morris proposes against underperforming.
+
+**3. Play the meta-game over prompts.** Treat each prompt-and-role configuration as a strategy, estimate the payoff of every combination by simulation, and compute the equilibrium of that empirical game. Policy Space Response Oracles do this iteratively. Bachrach and colleagues applied the idea to code-generating models: each round, the model writes a new strategy that best responds to the Nash mixture of the current population.
+
+**4. Use solution concepts built for imperfect players.** Nash equilibrium assumes exact best responses. Quantal response equilibrium assumes noisy ones, which matches sampling at non-zero temperature. Level-k models describe limited depth of reasoning, and Lu's beauty-contest study already uses them. Correlated equilibrium fits systems with an orchestrator, because the orchestrator is a correlating device: it can recommend actions to each agent that no agent wants to deviate from.
+
+**5. Predict the endpoint from the first rounds.** Log many runs, then train a simple predictor on partial trajectories: initial positions, first moves, who shifted toward whom. If the outcome can be forecast after round one, the remaining rounds add cost and no information. If it cannot be forecast at all, the system is not converging to anything stable.
+
+**6. Build the missing benchmark.** Agents receive a common goal, private incentives and partial information. They communicate, then act. The equilibria are known in advance. Scores cover distance to equilibrium, stability under perturbation, and welfare against regret. Nothing published combines language, planning, communication, repeated interaction and equilibrium analysis in one suite.
+
+The six directions support each other. The formal game makes the beliefs meaningful, the beliefs feed the predictor, and the benchmark makes results comparable across laboratories.
+
+## The Takeaway
+
+When four agents agree, four different things may have happened. They found the answer. They found an equilibrium that happens not to be the answer. They shared the same partial view of the problem. Or they were being polite. From the outside all four look identical.
+
+Game theory does not make language models rational, and its assumptions fit them badly. What it offers is a vocabulary and a set of tests: what would each agent gain by deviating, does the outcome survive a nudge, and can the rules be changed so that the useful behaviour is also the rewarded one. For groups of four or more agents, most of that work is still to be done.
+
+**Do not ask whether your agents agree. Ask what it would have cost one of them to disagree.**
+
+**Sources**
+
+- A. Katwala, [How "reverse game theory" could keep AI agents in check](https://www.technologyreview.com/2026/11/03/1147934/reverse-game-theory-mechanism-design-ai-alignment/), MIT Technology Review, November 3, 2026
+
+**Key papers**
+
+- Akata, E., Schulz, L., Coda-Forno, J., Oh, S. J., Bethge, M., & Schulz, E. (2025), *Playing repeated games with large language models*, [Nature Human Behaviour 9, 1380–1390](https://doi.org/10.1038/s41562-025-02172-y)
+- Bachrach, Y., et al. (2025), *Combining Code Generating Large Language Models and Self-Play to Iteratively Refine Strategies in Games*, [IJCAI-25, Demonstrations Track](https://doi.org/10.24963/ijcai.2025/1249)
+- Hua, W., et al. (2024), *Game-theoretic LLM: Agent Workflow for Negotiation Games*, [arXiv:2411.05990](https://arxiv.org/abs/2411.05990)
+- Lorè, N., & Heydari, B. (2024), *Strategic behavior of large language models and the role of game structure versus contextual framing*, [Scientific Reports 14, 18490](https://doi.org/10.1038/s41598-024-69032-z)
+- Lu, S. E. (2024), *Strategic Interactions between Large Language Models-based Agents in Beauty Contests*, [arXiv:2404.08492](https://arxiv.org/abs/2404.08492)
+- Malmqvist, L. (2024), *Sycophancy in Large Language Models: Causes and Mitigations*, [arXiv:2411.15287](https://arxiv.org/abs/2411.15287)
+- Sun, H., et al. (2025), *Game Theory Meets Large Language Models: A Systematic Survey with Taxonomy and New Frontiers*, [arXiv:2502.09053](https://arxiv.org/abs/2502.09053)
+- Xie, Y., Zhou, Z., Cao, C., Niu, Q., Liu, T., & Han, B. (2025), *From Debate to Equilibrium: Belief-Driven Multi-Agent LLM Reasoning via Bayesian Nash Equilibrium*, [arXiv:2506.08292](https://arxiv.org/abs/2506.08292)
+- Xu, L., et al. (2023), *MAgIC: Investigation of Large Language Model Powered Multi-Agent in Cognition, Adaptability, Rationality and Collaboration*, [arXiv:2311.08562](https://arxiv.org/abs/2311.08562)
+
+**Background**
+
+- Aumann, R. J. (1976), *Agreeing to Disagree*, [The Annals of Statistics 4(6), 1236–1239](https://doi.org/10.1214/aos/1176343654)
+- Bernstein, D. S., Givan, R., Immerman, N., & Zilberstein, S. (2002), *The Complexity of Decentralized Control of Markov Decision Processes*, [Mathematics of Operations Research 27(4), 819–840](https://doi.org/10.1287/moor.27.4.819.297)
+- Lanctot, M., et al. (2017), *A Unified Game-Theoretic Approach to Multiagent Reinforcement Learning*, [Advances in Neural Information Processing Systems 30, arXiv:1711.00832](https://arxiv.org/abs/1711.00832)
+- McKelvey, R. D., & Palfrey, T. R. (1995), *Quantal Response Equilibria for Normal Form Games*, [Games and Economic Behavior 10(1), 6–38](https://doi.org/10.1006/game.1995.1023)
+- Kaelbling, L. P., Littman, M. L., & Cassandra, A. R. (1998), *Planning and Acting in Partially Observable Stochastic Domains*, [Artificial Intelligence 101(1–2), 99–134](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
+
+---
+
+**Further reading on this site**
+
+- [What Is an AI Agent?](what-is-an-ai-agent.qmd), the components that each of the four agents in this post is built from
+- [Governing the Autonomous Organization](governing-the-autonomous-organization.qmd), who is accountable when a group of agents settles on an answer and acts on it
+- [The Institutional Moat: Why CTOs Can't Stop at Prompts and Skill Files](the-institutional-moat.qmd), why deterministic rules around a model matter more than trusting models to police each other
+- [Think Alien, Act Human: The AlphaGo Zero Lesson for Agentic Architectures](think-alien-act-human.qmd), why the verdict has to come from an external judge and never from the model itself
+- [There Is No Data Like Strange Data](there-is-no-data-like-strange-data.qmd), why a closed loop of models judging model output adds no new information

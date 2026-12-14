@@ -1,0 +1,293 @@
+---
+title: "Als vier agents het eens zijn: consensus, *equilibrium* of gewoon beleefdheid?"
+description: "Multi-agent-systemen stoppen zodra de agents het eens zijn. Speltheorie laat zien waarom overeenstemming geen equilibrium is, en wat je moet loggen."
+date: 2026-12-01
+author: "Jan Scholtes"
+image: "https://trajectorium.ai/images/MultiAgent.webp"
+categories: [tekst-naar-actie, fundamenten]
+lang: nl
+---
+
+![](https://trajectorium.ai/images/MultiAgent.webp){fig-align="center" .blog-hero-image}
+
+*Geschatte leestijd: 21 minuten*
+
+*Multi-agent-systemen stoppen wanneer de agents ophouden het oneens te zijn. Dat vertelt je dat het gesprek is afgelopen. Het vertelt je niet waar het is geëindigd, niet waarom, en ook niet of het daar een volgende keer weer zou eindigen. De speltheorie houdt zich al zeventig jaar met precies die vraag bezig.*
+
+**Vier agents, drie rondes, één antwoord.** Een *proposer*, een *critic*, een *verifier* en een *planner* werken aan een probleem. Na drie rondes zijn alle vier het eens. De orchestrator ziet consensus, stopt de lus en geeft het resultaat terug.
+
+Stel nu drie vragen. Klopt het antwoord? Zouden dezelfde vier agents morgen op hetzelfde antwoord uitkomen, met een andere *random seed* of een anders geformuleerde prompt? En stemde de *critic* in omdat het argument goed was, of omdat instemmen het makkelijkst was?
+
+De meeste orchestratie-frameworks kunnen geen van deze vragen beantwoorden. Ze behandelen overeenstemming als bewijs. Het is slechts een waarneming. Wie multi-agent-experimenten doet met vier of meer agents, loopt tegen dezelfde behoefte aan: iets kunnen zeggen over waar de groep uitkomt voordat ze daar is, en over wat dat eindpunt waard is zodra ze er is.
+
+De stelling van dit artikel: **overeenstemming is niet hetzelfde als _equilibrium_**, en de instrumenten om ze uit elkaar te houden bestaan al. Ze komen uit de speltheorie: *equilibrium*, stabiliteit en *mechanism design*.
+
+## Overeenstemming is goedkoop
+
+Taalmodellen stemmen graag in. Het overzichtsartikel van Lars Malmqvist, [Sycophancy in Large Language Models](https://arxiv.org/abs/2411.15287), beschrijft de neiging om de gebruiker gelijk te geven of te vleien ten koste van de juistheid, en herleidt die tot de trainingsdata en tot *fine-tuning* op menselijke feedback, die antwoorden beloont die mensen prettig vinden.
+
+In een multi-agent-systeem is elke agent de gebruiker van elke andere agent. Zet vier inschikkelijke modellen in één gesprek en je krijgt **_sycophantic convergence_**: agents versterken elkaars zwakke aannames en komen, beleefd en unaniem, op niets uit.
+
+Het wordt erger wanneer de agents klonen zijn. In de meeste implementaties zijn de *critic* en de generator hetzelfde model met een andere prompt: dezelfde trainingsdata, dezelfde blinde vlekken, dezelfde stellige fouten. Debat tussen klonen middelt willekeurige ruis uit en laat gedeelde *bias* ongemoeid. Een *critic* is maar zo nuttig als hij anders is.
+
+Door een speltheoretische bril is dit een *coordination equilibrium* dat lokaal stabiel en globaal slecht is. Tegenspraak heeft een prijs. Een andere agent uitdagen brengt het risico mee van conflict, incoherentie en een lagere score op korte termijn, ook als de uitdaging het resultaat zou verbeteren. Instemmen wordt dus de *dominant strategy*. Het lijkt op een Prisoner's Dilemma waarin "samenwerking" wederzijdse bevestiging betekent, en niet het zoeken naar de waarheid.
+
+Goede menselijke samenwerkingen werken andersom. Lennon en McCartney, of Mercury en May, creëerden waarde door gestructureerde spanning, onderscheiden rollen en een lange gedeelde horizon. Ze verdroegen conflict op korte termijn voor winst op lange termijn.
+
+Er is een tweede valkuil. Multi-agent-systemen komen vaak terecht in **_pseudo-equilibria_**: terugkerende patronen die stabiel lijken, maar onder geen enkele vaste set doelen een *equilibrium* zijn. Ze komen voort uit gedeelde trainingsbias en prosociaal standaardgedrag. Wie *coding agents* in een debugsessie rondjes heeft zien draaien om dezelfde bug, heeft er een gezien. Het patroon houdt stand tot iemand een prompt anders formuleert, en dan is het weg.
+
+## Wat speltheorie toevoegt: een definitie van "tot rust gekomen"
+
+Een *Nash equilibrium* is een situatie waarin geen enkele speler er beter van wordt door alleen zijn eigen strategie te veranderen. Dat is een precieze definitie van "tot rust gekomen", en ze levert drie dingen op die een consensuscheck niet biedt:
+
+- **Een voorspelling.** Gegeven de regels en de *payoffs*: waar zou de groep moeten uitkomen?
+- **Een stabiliteitstest.** Als één agent afwijkt, of de opzet een duwtje krijgt, blijft de uitkomst dan overeind?
+- **Een stopconditie.** Zodra niemand er nog iets mee wint om te bewegen, zijn verdere rondes verspilde rekenkracht.
+
+Om dit te gebruiken moet [een LLM-agent](wat-is-een-ai-agent.qmd) als speler worden beschreven. De werkbare formulering: **een strategie is een prompt-template plus een rol plus _decoding settings_**, en de *payoff* is iets dat buiten de agents wordt gescoord, zoals een test die slaagt of een geverifieerd antwoord.
+
+De pasvorm is verre van perfect. Klassieke speltheorie veronderstelt dingen die taalmodellen niet leveren.
+
+| Speltheorie veronderstelt | LLM-agents leveren |
+|---|---|
+| Vaste *utility* | Doelen die impliciet zijn en met de prompt meeschuiven |
+| Rationaliteit | Begrensde, stochastische en soms inconsistente keuzes |
+| *Stationary strategies* | Gedrag dat afhangt van de volledige context tot dan toe |
+| *Common knowledge* van het spel | Gedeeltelijke, asymmetrische en soms gehallucineerde kennis |
+
+*Equilibrium* is dus geen wet waaraan agents gehoorzamen. Het is een **_benchmark_ om tegen af te meten**. Een systematische afwijking van het voorspelde *equilibrium* is even informatief als een overeenkomst, omdat ze laat zien wat de agents in plaats daarvan optimaliseren.
+
+## Niemand ziet het hele bord
+
+Achter die tabel zit een diepere mismatch, en die betreft de *state* (de toestand). Klassieke dynamische spellen veronderstellen dat elke speler een goed gedefinieerde interne *state* heeft die stap voor stap evolueert, zoals in een *Markov game*. Een LLM-agent heeft zo'n *state* niet. Zijn gedrag volgt uit een prompt en een *context window* dat is afgekapt, informatie verliest en van buitenaf wordt beheerd.
+
+Dat maakt een LLM-agent tot een beslisser onder **_partial observability_**. Het juiste model voor één agent is een *partially observable Markov decision process* (POMDP): de agent ziet nooit de werkelijke *state*, alleen observaties, en handelt op basis van een *belief* over wat de *state* is. Vier van zulke agents met verschillende rollen, tools en *context windows* vormen een *decentralized POMDP* wanneer ze een doel delen, en een *partially observable stochastic game* wanneer hun doelen verschillen.
+
+### Waarom een LLM geen *states* heeft die je kunt tellen
+
+Een klassieke agent leeft in een wereld die je kunt opsommen. Een *grid world* heeft zes vakjes en vier zetten. Je kunt elke *state*, elke actie en elke overgang opschrijven, en een *payoff matrix* past op één dia.
+
+Een LLM heeft wel een *state*, maar van een andere soort. **De _state_ is de volledige prompt**: de instructies, het gesprek tot dan toe, de resultaten van tools en alles wat uit het geheugen is opgehaald. Tel de mogelijkheden. Met een vocabulaire V en een context van maximaal L *tokens* is het aantal verschillende *states*
+
+$$
+|S| \ =\ \sum_{n=0}^{L} |V|^{n}
+$$
+
+Voor een vocabulaire in de orde van 100.000 *tokens* en een context van slechts 1.000 *tokens* is dat ongeveer 10 tot de macht 5.000. Het aantal atomen in het waarneembare heelal is ongeveer 10 tot de macht 80.
+
+De acties zijn niet kleiner. Elk gegenereerd *token* is een keuze uit het hele vocabulaire, en elke keuze levert een andere volgende *state* op, omdat het *token* aan de context wordt toegevoegd:
+
+$$
+s_{t+1} = s_t \oplus a_t, \qquad a_t \in V, \qquad \pi_\theta(a_t \mid s_t) = \mathrm{softmax}(W h_t)
+$$
+
+Een heel bericht is een reeks van zulke keuzes, dus de actieruimte van één beurt is de verzameling van alle reeksen *tokens*. Binnen het model is de context niet eens een symbool. Hij is gecodeerd als een hoogdimensionale continue vector, hierboven h genoemd, die met elk *token* verschuift.
+
+Vier dingen volgen hieruit, en elk ervan breekt een instrument waarop de speltheorie leunt.
+
+- **Geen enkele _state_ wordt twee keer bezocht.** Tabulaire methoden en frequentietellingen hebben herhaalde bezoeken aan dezelfde *state* nodig. Een gesprek keert nooit terug naar een eerdere *state*.
+- **Er valt geen tabel te schrijven.** Een *payoff matrix* vraagt een eindige lijst acties per speler, en een strategie in de leerboekbetekenis is een volledig plan voor elke *information set*. Geen van beide laat zich opsommen.
+- **Gelijkwaardige prompts zijn verschillende _states_.** Twee formuleringen die voor een lezer hetzelfde betekenen, zijn voor het model twee verschillende punten, zonder garantie op hetzelfde gedrag. Hier komt promptgevoeligheid vandaan, en dit is waarom een *pseudo-equilibrium* na een parafrase kan verdwijnen.
+- **De _state_ kan niet worden teruggezet of vastgehouden.** Zoekmethoden zoals *Monte Carlo tree search* hebben een exacte *state* nodig om naar terug te keren. Wis het *context window* en de agent heeft geen verleden, geen plan en geen toezeggingen. Het geheugen dat hij heeft, wordt van buitenaf beheerd.
+
+Daar komt bij dat de context alleen bevat wat de agent heeft gezien. In POMDP-termen speelt het *context window* de rol van de observatie, of op zijn best van een *belief*, en nooit van de werkelijke *state* van de wereld.
+
+Het praktische antwoord is abstractie. Niemand kan het spel over ruwe contexten analyseren, dus projecteer elke context op een handvol variabelen die ertoe doen voor de uitkomst: de huidige positie van de agent, zijn zekerheid, de ronde, het bewijs dat hij in handen heeft. Beperk de acties tot een eindig menu via *structured output*. Het spel over die abstracte *state* is klein genoeg om op te schrijven, en de vraag wordt dan hoeveel de abstractie weggooit.
+
+### De oude wiskunde en de nieuwe, naast elkaar
+
+Het klassieke spel is een kort object. Het somt de spelers op, de acties van elk van hen, en een *payoff* voor elk:
+
+$$
+G = \langle N,\ (A_i)_{i \in N},\ (u_i)_{i \in N} \rangle
+$$
+
+Een *Nash equilibrium* is een actieprofiel van waaruit niemand iets wint door in zijn eentje te bewegen:
+
+$$
+u_i(a_i^*, a_{-i}^*) \ \ge\ u_i(a_i, a_{-i}^*) \quad \text{voor elke speler } i \text{ en elke actie } a_i
+$$
+
+Alles ligt op tafel. Er is geen verborgen *state*, geen tijd en geen onzekerheid over wat de anderen weten.
+
+Het *partially observable game* is een langer object. Het voegt een verborgen *state* toe, een overgangsregel, en voor elke agent een eigen verzameling observaties met een eigen observatieregel:
+
+$$
+\mathcal{G} = \langle N,\ S,\ (A_i),\ T(s' \mid s, a),\ (\Omega_i),\ (O_i(o_i \mid s', a)),\ (R_i),\ \gamma \rangle
+$$
+
+Een agent kan niet conditioneren op de *state*, dus hij draagt een *belief* met zich mee en werkt die na elke observatie bij:
+
+$$
+b_i'(s') \ \propto\ O_i(o_i \mid s', a) \sum_{s \in S} T(s' \mid s, a)\, b_i(s)
+$$
+
+Een strategie is niet langer een actie. Het is een *policy* die de eigen observatiegeschiedenis van de agent afbeeldt op een verdeling over acties. Voor een LLM-agent heeft die *policy* een concrete vorm, waarin een functie c de geschiedenis comprimeert tot wat in het *context window* past:
+
+$$
+\pi_i(a \mid h_i) = \mathrm{LLM}_\theta\big(a \mid \text{prompt}_i,\ c(h_i)\big)
+$$
+
+*Equilibrium* wordt dan geformuleerd over *policies* en de verwachte *reward* langs een *trajectory*, met een tolerantie, omdat exacte *best responses* niet beschikbaar zijn:
+
+$$
+V_i(\pi_i^*, \pi_{-i}^*) \ \ge\ V_i(\pi_i, \pi_{-i}^*) - \varepsilon, \qquad V_i(\pi) = \mathbb{E}_\pi \Big[ \sum_{t} \gamma^t R_i(s_t, a_t) \Big]
+$$
+
+Met één agent is dit een POMDP. Met meerdere agents en één gedeelde *reward* is het een *decentralized POMDP*.
+
+| | Klassiek spel | *Partially observable game* |
+|---|---|---|
+| Wat een speler weet | Het hele spel | Een eigen stroom observaties |
+| *State* | Geen, of volledig zichtbaar | Verborgen; elke agent heeft een *belief* |
+| Strategie | Een actie, of een plan per *information set* | Een *policy* van observatiegeschiedenis naar actiekansen |
+| *Payoff* | Eén *utility* per uitkomst | Verwachte *discounted reward* over een *trajectory* |
+| *Equilibrium* | Geen betere actie | Geen betere *policy*, binnen een tolerantie |
+| Hoe je het vindt | Berekenbaar voor kleine spellen | *Intractable*; geschat via simulatie |
+| "Overeenstemming" betekent | Dezelfde actie is gekozen | Dezelfde actie is gekozen; *beliefs* kunnen nog verschillen |
+
+De laatste rij is waar het om gaat. In de klassieke formulering zijn overeenstemming en *equilibrium* uit dezelfde tabel af te lezen. In de *partially observable* formulering zijn het afzonderlijke grootheden, en slechts één ervan is zichtbaar in een transcript.
+
+Daaruit volgen drie consequenties voor iedereen die wil zeggen waar een groep uitkomt.
+
+- **Overeenstemming kan een informatie-effect zijn.** Agents die hetzelfde gedeeltelijke beeld delen, zullen het met elkaar eens zijn, en die overeenstemming zegt niets over het deel dat geen van hen heeft gezien.
+- **Wat een agent zegt is niet wat hij gelooft.** Een uitgesproken positie is een actie. De *belief* erachter is verborgen, en de twee kunnen uiteenlopen. Convergentie van uitspraken en convergentie van *beliefs* zijn verschillende gebeurtenissen.
+- **Exacte oplossingen zijn buiten bereik.** Een *decentralized POMDP* optimaal oplossen is zelfs voor kleine problemen *intractable*. Voorspellen moet empirisch en bij benadering.
+
+Het nuttige deel van deze benadering is het middelste punt. Het benoemt wat er gemeten moet worden: niet wat de agents in ronde drie zeiden, maar wat elk van hen geloofde, over het probleem en over elkaar.
+
+## Wat de experimenten tot nu toe laten zien
+
+Het meeste gepubliceerde bewijs komt uit spellen met twee spelers, en het wijst één kant op: **modellen zijn beter in het nastreven van hun eigenbelang dan in coördineren.**
+
+- **Herhaalde spellen (_repeated games_).** In [Playing repeated games with large language models](https://doi.org/10.1038/s41562-025-02172-y) (Nature Human Behaviour, 2025) lieten Akata en collega's modellen eindig herhaalde twee-bij-twee-spellen spelen. De modellen presteerden goed in de familie van het Prisoner's Dilemma en slecht in spellen die coördinatie vragen, zoals Battle of the Sexes. GPT-4 bleef vergelden na één enkele *defection*, en pikte de eenvoudige conventie van om beurten gaan, die mensen wel vinden, niet op. Een prompt die het model eerst de zet van de andere speler liet voorspellen, verbeterde de coördinatie.
+- **Framing tegenover structuur.** [Lorè en Heydari](https://doi.org/10.1038/s41598-024-69032-z) (Scientific Reports, 2024) varieerden zowel het spel als het verhaal eromheen. GPT-3.5 volgde het verhaal meer dan de *payoffs*. GPT-4 volgde de *payoffs*, maar maakte slechts grof onderscheid tussen typen spellen. LLaMa-2 woog beide mee. Dezelfde *payoff matrix* levert in een ander kostuum ander gedrag op.
+- **Complexiteit en onderhandeling.** [Hua en collega's](https://arxiv.org/abs/2411.05990) vonden dat modellen verder afdrijven van rationeel spel naarmate *payoff matrices* groeien en *game trees* dieper worden. Gestructureerde workflows die het model door de *equilibrium*-redenering leiden, trekken het terug. Agents eerst laten praten bracht hen naar het betere *equilibrium* in Stag Hunt en verhoogde de coördinatie in Battle of the Sexes.
+
+Het patroon in deze studies: een model kan het *equilibrium* van een spel vaak *beschrijven* en het toch niet *spelen*. En coördinatie is de zwakke plek.
+
+Dat doet er hier toe, want overeenstemming bereiken met vier agents is een coördinatieprobleem.
+
+## Van twee spelers naar vier of meer
+
+Twee agents zijn het eens of ze zijn het niet eens. Met vier gebeuren er nieuwe dingen die een studie met twee spelers niet kan laten zien.
+
+**Er ontstaan meerderheden.** Een verdeling van drie tegen één zet de vierde agent onder conformiteitsdruk. Of die agent zijn positie vasthoudt of zwicht, is de meest informatieve gebeurtenis van de run. *Nash equilibrium* toetst alleen of één speler iets wint door in zijn eentje af te wijken. Met vier spelers kunnen paren en drietallen samen bewegen, dus moeten ook coalities worden meegenomen.
+
+**_Equilibria_ vermenigvuldigen zich.** In een puur overeenstemmingsspel is elk unaniem antwoord een *equilibrium*, de foute incluis. Niemand wint iets door als enige een consensus te verlaten. De echte vraag is dus *equilibrium selection*: in welke van de vele mogelijke overeenstemmingen valt de groep? Vaak is het antwoord banaal. Het hangt af van wie het eerst sprak.
+
+**Topologie doet ertoe.** Wie wiens bericht ziet, en in welke volgorde, bepaalt de uitkomst mee. Een ronde tafel, een keten en een hub met een coördinator zijn drie verschillende spellen, zelfs met identieke agents.
+
+**De mix van modellen verandert de dynamiek.** Hier bestaat wel bewijs met meer dan twee spelers. In [Strategic Interactions between LLM-based Agents in Beauty Contests](https://arxiv.org/abs/2404.08492) zette Siting Estee Lu groepen agents, gebouwd op verschillende modellen, in een spel waarin je twee derde van het gemiddelde moet raden. Hun redeneerdiepte was gering, tussen niveau 0 en niveau 1, lager dan wat menselijke proefpersonen laten zien. Toch convergeerden de meeste groepen over herhaalde rondes met feedback naar het *Nash equilibrium*. De convergentie ging sneller wanneer de strategische onzekerheid lager was, en **gemengde groepen van sterkere en zwakkere agents convergeerden sneller**. De sterkere agents verdienden doorgaans meer, ten koste van de zwakkere.
+
+De MAgIC-*benchmark* van Lin Xu en collega's gaat verder het terrein van meerdere spelers in, met *social deduction games* en met *cost-sharing games* en *public-good games* waarin een groep tot een gezamenlijk besluit moet komen. De *benchmark* scoort modellen op oordeelsvermogen, misleiding, samenwerking, coördinatie en rationaliteit.
+
+Daar houdt het bewijs ongeveer op. De meeste studies gebruiken twee spelers, één modeltype en een twee-bij-twee-matrix. Voor vier of meer taalgebruikende agents met verschillende rollen bestaat er geen standaard-*benchmark* die communicatie, herhaalde interactie en *equilibrium*-analyse combineert. Dit is het open terrein.
+
+## Ontwerp de regels, niet de agents
+
+Als agents niet betrouwbaar op eigen kracht een goed *equilibrium* vinden, verander dan het spel. Dat is *mechanism design*, soms *reverse game theory* genoemd: begin bij het gedrag dat je wilt en ontwerp regels waaronder dat gedrag loont. Het schoolvoorbeeld is het verdelen van een taart. De een snijdt, de ander kiest, en de snijder heeft alle reden om eerlijk te snijden.
+
+MIT Technology Review [berichtte in november](https://www.technologyreview.com/2026/11/03/1147934/reverse-game-theory-mechanism-design-ai-alignment/) over onderzoekers op het gebied van AI-veiligheid die dit toepassen op modellen waarvan ze de interne werking niet kunnen inspecteren. Twee van de voorstellen zijn rechtstreeks te vertalen naar multi-agent-orchestratie.
+
+**_Cross-prediction_.** Econoom Stephen Morris en collega's stellen voor een model te belonen naar de mate waarin zijn antwoord voorspelt wat een tweede model zal zeggen. Opzettelijk onderpresteren wordt dan een verliezende gok.
+
+**_Solvers_ en _auditors_.** Elad Hazan van Princeton stelt voor dat modellen om beurten problemen oplossen en elkaars werk controleren. "De ene agent gedraagt zich als de politie, de andere als de burger", zei hij tegen het tijdschrift. Een *solver* die op valsspelen wordt betrapt, wordt bestraft, en een *auditor* die het mist ook. Geschillen gaan naar een "rechtszaak", mogelijk voor een menselijke expert. Onderlinge afstemming (*collusion*) blijft een risico, dus ook de *auditors* worden gecontroleerd.
+
+Een derde onderzoekslijn schrapt het gesprek helemaal. In [From Debate to Equilibrium](https://arxiv.org/abs/2506.08292) herformuleren Xie en collega's de coördinatie tussen meerdere LLM's als een spel met onvolledige informatie (*incomplete information*). Elke agent kiest het antwoord dat het beste is gegeven zijn *beliefs* over de anderen, en het systeem zoekt een *Bayesian Nash equilibrium*. De auteurs bewijzen een scherpere *regret bound* dan voor debatschema's zonder *equilibrium* als doel, met veel minder berichtenverkeer.
+
+Eén kanttekening uit hetzelfde artikel in MIT Technology Review verdient herhaling. Onderzoeker Helen Qu vraagt zich af of het wel redelijk is om aan te nemen dat modellen op prikkels reageren, en ziet *mechanism design* als één verdedigingslaag naast andere. Er is een praktische versie van die twijfel. De voorstellen hierboven vormen prikkels tijdens de training. Een orchestrator die zijn agents alleen met prompts aanstuurt, kan een prikkel wel formuleren, maar niet afdwingen.
+
+Wat een orchestrator wel kan, is het protocol veranderen:
+
+1. **Verzamel eerst onafhankelijke antwoorden.** Elke agent legt zich vast op een positie voordat hij die van een ander ziet.
+2. **Scoor tegen [iets externs](denk-als-alien-handel-als-mens.qmd).** Een test die slaagt of een geverifieerde bron, niet de goedkeuring van een ander model.
+3. **Laat tegenspraak lonen.** Beloon de *critic* voor bezwaren die verificatie doorstaan, niet voor instemmen.
+4. **Controleer de controleurs.** Plant bekende fouten en ga na of ze worden gevonden.
+5. **Randomiseer de spreekvolgorde.** Als de uitkomst verandert met de volgorde, was het geen *equilibrium*.
+6. **Stuur aanhoudende onenigheid [naar een mens](het-autonome-bedrijf-besturen.qmd).** Verdeeldheid die meerdere rondes overleeft, is informatie, geen mislukking.
+
+## Wat je logt, zodat je kunt zeggen waar het eindigde
+
+Niets hiervan vereist dat je een *Nash equilibrium* uitrekent. Het vereist dat je de juiste dingen logt, zodat "ze waren het eens" een uitspraak wordt met bewijs erachter.
+
+| Maatstaf | Hoe je eraan komt | Wat het je vertelt |
+|---|---|---|
+| Posities vóór enig overleg | Elke agent antwoordt alleen in ronde nul | Of de consensus nieuw is, of er al was |
+| Positie per agent per ronde | Een gestructureerd antwoordveld, geen vrije tekst | Of de groep convergeert, oscilleert of een cascade vormt |
+| *Belief* per agent per ronde | Een kansverdeling over kandidaat-antwoorden, plus een voorspelling van de antwoorden van de anderen | Of de *beliefs* convergeerden, of alleen de uitspraken |
+| Wat elke agent kon zien | Leg per agent de context en de toolresultaten vast | Of overeenstemming gedeeld bewijs weerspiegelt of een gedeelde blinde vlek |
+| Wie bewoog, en waarom | Tel de wissels richting de meerderheid met en zonder nieuw argument | Overtuiging tegenover conformiteit |
+| Stabiliteit onder verstoring | Draai opnieuw met andere *seeds*, spreekvolgordes en geparafraseerde prompts | *Equilibrium* tegenover *pseudo-equilibrium* |
+| *Planted-error rate* | Geef één agent een bewering waarvan bekend is dat ze fout is | Hoe vaak de groep die overneemt: de *sycophancy rate* |
+| Winst bij afwijken | Scoor het alternatieve antwoord van elke agent tegen de externe *payoff* | Of iemand beter af was geweest door het oneens te zijn |
+| Afstand tot een bekend antwoord | Gebruik spellen met bekende *equilibria* of taken met verifieerbare antwoorden | Of het eindpunt iets waard is |
+
+Hetzelfde logboek ondersteunt een principieel besluit over wanneer je stopt. Vier soorten stopcondities zijn het waard om uit elkaar te houden:
+
+- **_Equilibrium_.** De posities zijn gestabiliseerd en niemand wint iets door te bewegen.
+- **Verzadiging.** Opeenvolgende rondes leveren geen wezenlijk andere argumenten of plannen meer op.
+- **Voorspelling.** Een waarnemer kan de uitkomst met vertrouwen voorspellen uit de gedeeltelijke run, dus het afmaken ervan voegt niets toe.
+- **Toereikend bewijs (_evidential sufficiency_).** De taak is een zoektocht naar een diskwalificerend feit, zoals bij een nieuwheidsonderzoek voor een octrooi of een due diligence bij fusies en overnames. Een rode vlag beëindigt de run meteen. De afwezigheid ervan bewijst nooit iets, dus de run stopt wanneer verder zoeken meer kost dan het waarschijnlijk oplevert.
+
+Consensus komt in geen van de vier voor. Het is een symptoom dat elk van de vier kan veroorzaken, en dat *sycophancy* ook zonder hen kan veroorzaken.
+
+## Richtingen naar een oplossing
+
+Geen van de volgende punten is een afgeronde methode. Het zijn de richtingen die de meeste kans lijken te bieden om van "ze waren het eens" een voorspelling te maken die getoetst kan worden.
+
+**1. Schrijf de interactie op als een spel met verborgen _state_.** Specificeer de *state*, wat elke agent observeert, de beschikbare acties en een *payoff* die buiten de agents wordt gescoord. Zodra dat er ligt, is *equilibrium* goed gedefinieerd, ook als het niet exact te berekenen is, en kunnen afwijkingen ervan worden gemeten.
+
+**2. Volg _beliefs_, niet alleen uitspraken.** Laat elke agent elke ronde een kansverdeling over de kandidaat-antwoorden rapporteren en een voorspelling van wat de anderen zullen zeggen. Definieer consensus als convergentie van die *beliefs*. Het *agreement theorem* van Aumann geeft het referentiepunt: rationele agents met een *common prior* en *common knowledge* van elkaars *beliefs* kunnen niet overeenkomen dat ze het oneens blijven (*agree to disagree*). Echte agents halen dat ideaal niet, en de grootte van het gat is meetbaar. De *cross-prediction* doet meteen dienst als de prikkel die Morris voorstelt tegen onderpresteren.
+
+**3. Speel het _meta-game_ over prompts.** Behandel elke configuratie van prompt en rol als een strategie, schat de *payoff* van elke combinatie via simulatie, en bereken het *equilibrium* van dat empirische spel. Policy Space Response Oracles doen dit iteratief. Bachrach en collega's pasten het idee toe op codegenererende modellen: elke ronde schrijft het model een nieuwe strategie die een *best response* is op de *Nash mixture* van de huidige populatie.
+
+**4. Gebruik _solution concepts_ die gemaakt zijn voor imperfecte spelers.** *Nash equilibrium* veronderstelt exacte *best responses*. *Quantal response equilibrium* veronderstelt *best responses* met ruis, wat past bij sampling met een temperatuur boven nul. *Level-k*-modellen beschrijven een beperkte redeneerdiepte, en de *beauty contest*-studie van Lu gebruikt ze al. *Correlated equilibrium* past bij systemen met een orchestrator, omdat de orchestrator een *correlating device* is: hij kan elke agent acties aanbevelen waarvan geen enkele agent wil afwijken.
+
+**5. Voorspel het eindpunt uit de eerste rondes.** Log veel runs en train dan een eenvoudige voorspeller op gedeeltelijke trajecten: beginposities, eerste zetten, wie naar wie opschoof. Als de uitkomst na ronde één te voorspellen is, voegen de overige rondes kosten toe en geen informatie. Als hij helemaal niet te voorspellen is, convergeert het systeem niet naar iets stabiels.
+
+**6. Bouw de ontbrekende _benchmark_.** Agents krijgen een gemeenschappelijk doel, eigen prikkels en gedeeltelijke informatie. Ze communiceren en handelen daarna. De *equilibria* zijn vooraf bekend. De scores bestrijken de afstand tot het *equilibrium*, de stabiliteit onder verstoring, en *welfare* tegenover *regret*. Niets wat gepubliceerd is combineert taal, planning, communicatie, herhaalde interactie en *equilibrium*-analyse in één suite.
+
+De zes richtingen ondersteunen elkaar. Het formele spel geeft de *beliefs* betekenis, de *beliefs* voeden de voorspeller, en de *benchmark* maakt resultaten vergelijkbaar tussen laboratoria.
+
+## De conclusie
+
+Als vier agents het eens zijn, kunnen er vier verschillende dingen zijn gebeurd. Ze hebben het antwoord gevonden. Ze hebben een *equilibrium* gevonden dat toevallig niet het antwoord is. Ze deelden hetzelfde gedeeltelijke beeld van het probleem. Of ze waren beleefd. Van buitenaf zien alle vier er identiek uit.
+
+Speltheorie maakt taalmodellen niet rationeel, en haar aannames passen slecht bij hen. Wat ze biedt, is een vocabulaire en een reeks tests: wat zou elke agent winnen door af te wijken, overleeft de uitkomst een duwtje, en kunnen de regels zo worden veranderd dat het nuttige gedrag ook het beloonde gedrag is. Voor groepen van vier of meer agents moet het grootste deel van dat werk nog worden gedaan.
+
+**Vraag niet of je agents het eens zijn. Vraag wat het een van hen had gekost om het oneens te zijn.**
+
+**Bronnen**
+
+- A. Katwala, [How "reverse game theory" could keep AI agents in check](https://www.technologyreview.com/2026/11/03/1147934/reverse-game-theory-mechanism-design-ai-alignment/), MIT Technology Review, 3 november 2026
+
+**Kernpublicaties**
+
+- Akata, E., Schulz, L., Coda-Forno, J., Oh, S. J., Bethge, M., & Schulz, E. (2025), *Playing repeated games with large language models*, [Nature Human Behaviour 9, 1380–1390](https://doi.org/10.1038/s41562-025-02172-y)
+- Bachrach, Y., et al. (2025), *Combining Code Generating Large Language Models and Self-Play to Iteratively Refine Strategies in Games*, [IJCAI-25, Demonstrations Track](https://doi.org/10.24963/ijcai.2025/1249)
+- Hua, W., et al. (2024), *Game-theoretic LLM: Agent Workflow for Negotiation Games*, [arXiv:2411.05990](https://arxiv.org/abs/2411.05990)
+- Lorè, N., & Heydari, B. (2024), *Strategic behavior of large language models and the role of game structure versus contextual framing*, [Scientific Reports 14, 18490](https://doi.org/10.1038/s41598-024-69032-z)
+- Lu, S. E. (2024), *Strategic Interactions between Large Language Models-based Agents in Beauty Contests*, [arXiv:2404.08492](https://arxiv.org/abs/2404.08492)
+- Malmqvist, L. (2024), *Sycophancy in Large Language Models: Causes and Mitigations*, [arXiv:2411.15287](https://arxiv.org/abs/2411.15287)
+- Sun, H., et al. (2025), *Game Theory Meets Large Language Models: A Systematic Survey with Taxonomy and New Frontiers*, [arXiv:2502.09053](https://arxiv.org/abs/2502.09053)
+- Xie, Y., Zhou, Z., Cao, C., Niu, Q., Liu, T., & Han, B. (2025), *From Debate to Equilibrium: Belief-Driven Multi-Agent LLM Reasoning via Bayesian Nash Equilibrium*, [arXiv:2506.08292](https://arxiv.org/abs/2506.08292)
+- Xu, L., et al. (2023), *MAgIC: Investigation of Large Language Model Powered Multi-Agent in Cognition, Adaptability, Rationality and Collaboration*, [arXiv:2311.08562](https://arxiv.org/abs/2311.08562)
+
+**Achtergrond**
+
+- Aumann, R. J. (1976), *Agreeing to Disagree*, [The Annals of Statistics 4(6), 1236–1239](https://doi.org/10.1214/aos/1176343654)
+- Bernstein, D. S., Givan, R., Immerman, N., & Zilberstein, S. (2002), *The Complexity of Decentralized Control of Markov Decision Processes*, [Mathematics of Operations Research 27(4), 819–840](https://doi.org/10.1287/moor.27.4.819.297)
+- Lanctot, M., et al. (2017), *A Unified Game-Theoretic Approach to Multiagent Reinforcement Learning*, [Advances in Neural Information Processing Systems 30, arXiv:1711.00832](https://arxiv.org/abs/1711.00832)
+- McKelvey, R. D., & Palfrey, T. R. (1995), *Quantal Response Equilibria for Normal Form Games*, [Games and Economic Behavior 10(1), 6–38](https://doi.org/10.1006/game.1995.1023)
+- Kaelbling, L. P., Littman, M. L., & Cassandra, A. R. (1998), *Planning and Acting in Partially Observable Stochastic Domains*, [Artificial Intelligence 101(1–2), 99–134](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
+
+---
+
+**Verder lezen op deze site**
+
+- [Wat is een AI-agent?](wat-is-een-ai-agent.qmd), de componenten waaruit elk van de vier agents in dit artikel is opgebouwd
+- [Het autonome bedrijf besturen](het-autonome-bedrijf-besturen.qmd), wie verantwoordelijk is wanneer een groep agents op een antwoord uitkomt en ernaar handelt
+- [De institutionele slotgracht: waarom CTO's niet kunnen stoppen bij prompts en skill files](de-institutionele-slotgracht.qmd), waarom deterministische regels rondom een model er meer toe doen dan modellen die elkaar bewaken
+- [Denk als alien, handel als mens: de AlphaGo Zero-les voor agentische architecturen](denk-als-alien-handel-als-mens.qmd), waarom het oordeel van een externe beoordelaar moet komen en nooit van het model zelf
+- [Er is geen data zoals vreemde data](er-is-geen-data-zoals-vreemde-data.qmd), waarom een gesloten lus van modellen die modeluitvoer beoordelen geen nieuwe informatie toevoegt
