@@ -15,6 +15,7 @@ toc: true
 - Scholtes, J.C., & van den Herik, H.J. (2021). Big Data Analytics for eDiscovery. In R. Vogl (Red.; CodeX, Stanford Law School), *Research Handbook on Big Data Law* (hoofdstuk 13). Edward Elgar Publishing. [ISBN 978-1-78897-281-9](https://www.e-elgar.com/shop/gbp/research-handbook-on-big-data-law-9781788972819.html)
 - Scholtes, J.C., & van den Herik, H.J. (2019). Big Data Analytics for Legal Fact Finding. In L.R. van den Berg et al. (Red.), *Recht en Technology, vraagstukken van de digitale revolutie*. Boom Juridisch.
 - Scholtes, J.C. (2009). *Text Mining, de volgende stap in zoektechnologie; Vinden wat er niet lijkt te zijn, of vinden wie niet gevonden wil worden*. Inaugurele rede, Universiteit Maastricht. [Download (1535 downloads)](https://cris.maastrichtuniversity.nl/en/publications/text-mining-de-volgende-stap-in-zoektechnologie-vinden-zonder-pre)
+- Moore, A., Stevens, E., Ryan, D., Klein, J., Weideman, R.A., Scholtes, J., & Liscouski, R.P. (2005). *Best Practices in Enterprise Content Management*.
 - Scholtes, J.C. (1995). *Artificial Neural Networks in Information Retrieval in a Libraries Context*. EC DG-XIII.
 - Scholtes, J.C. (1993). *Neural Networks in Natural Language Processing and Information Retrieval*. Proefschrift, Universiteit van Amsterdam. [Download](https://textminingum.wordpress.com/neural-networks-in-natural-language-processing-and-information-retrieval/)
 
@@ -31,6 +32,8 @@ toc: true
 - Scholtes, J.C. (2020). Text-Mining and eDiscovery for Big-Data Audits. *European Court of Auditors Journal, 2020*(1), 133–140.
 - Loesch, J., van Lier, I., de Boer, A., Scholtes, J., Dumontier, M., & Celebi, R. (2024). Automated identification of healthier food substitutions through a combination of graph neural networks and nutri-scores. *Journal of Food Composition and Analysis, 125*, artikel 105829. [doi.org/10.1016/j.jfca.2023.105829](https://doi.org/10.1016/j.jfca.2023.105829)
 - Sheth, S., de Kok, J., Imkamp, M., Scholtes, J., van der Horst, I., van Bussel, B., & van Rosmalen, F. (2024). Cleaning nursing notes improves the correlation between notes and SOFA score. *De Intensivist, 32*(4). [de-intensivist.nl](https://de-intensivist.nl/het-opschonen-van-verpleegkundige-notities-verbetert-de-correlatie-tussen-notities-en-sofa-score/)
+- Scholtes, J.C. (2013). From Litigation Response to Litigation Readiness. *IQ: The RIM Quarterly, 29*(4). [informit.com.au](http://search.informit.com.au/fullText;dn=865522703463863;res=IELBUS)
+- Scholtes, J.C. (2012). Text Analysis: The Next Step in Search. *IQ: The RIM Quarterly, 28*(4). [informit.com.au](http://search.informit.com.au/fullText;dn=054578528830144;res=IELBUS)
 
 ---
 
@@ -46,7 +49,7 @@ toc: true
 
 ### 2025
 
-- Kats, T., van der Putten, P., & Scholtes, J. (2025). Relevance Feedback Strategies for Reducing Review Effort in Recall-Oriented Neural Information Retrieval. In F.A. Oliehoek, M. Kok, & S. Verwer (Red.), *BNAIC/Benelearn 2023, Revised Selected Papers*. Springer, Vol. 2187 CCIS, pp. 22–39. [doi.org/10.1007/978-3-031-74650-5_2](https://doi.org/10.1007/978-3-031-74650-5_2)
+- Kats, T., van der Putten, P., & Scholtes, J. (2025). Relevance Feedback Strategies for Reducing Review Effort in Recall-Oriented Neural Information Retrieval. In F.A. Oliehoek, M. Kok, & S. Verwer (Red.), *BNAIC/Benelearn 2023, Revised Selected Papers*. Springer, Vol. 2187 CCIS, pp. 22–39. [doi.org/10.1007/978-3-031-74650-5_2](https://doi.org/10.1007/978-3-031-74650-5_2) Preprint: [arXiv:2311.15110](https://arxiv.org/abs/2311.15110)
 - Mąka, P., Semerci, Y.C., Scholtes, J., & Spanakis, G. (2025). You Are What You Train: Effects of Data Composition on Training Context-aware Machine Translation Models. *EMNLP 2025*, pp. 27414–27437. [doi.org/10.18653/v1/2025.emnlp-main.1394](https://doi.org/10.18653/v1/2025.emnlp-main.1394)
 - Mąka, P., Semerci, Y.C., Scholtes, J., & Spanakis, G. (2025). Analyzing the Attention Heads for Pronoun Disambiguation in Context-aware Machine Translation Models. *COLING 2025*, pp. 6348–6377. [doi.org/10.48550/arXiv.2412.11187](https://doi.org/10.48550/arXiv.2412.11187)
 - Issam, A., Semerci, Y.C., Scholtes, J., & Spanakis, G. (2025). A Representation Level Analysis of NMT Model Robustness to Grammatical Errors. *Findings of ACL 2025*, Wenen, pp. 8579–8601. [doi.org/10.18653/v1/2025.findings-acl.451](https://doi.org/10.18653/v1/2025.findings-acl.451)
@@ -102,8 +105,24 @@ toc: true
 
 ---
 
+## Octrooien
+
+- Scholtes, J.C. (2020). System and method for automatic document classification in eDiscovery, compliance and legacy information clean-up. US-octrooi 10,565,502 B2 (verleend 18 feb. 2020). [Google Patents](https://patents.google.com/patent/US10565502B2/en)
+- Scholtes, J.C., & Pasichnyk, Y. (2016). System and method for real-time dynamic measurement of best-estimate quality levels while reviewing classified or enriched data. US-octrooi 9,477,750 B2 (verleend 25 okt. 2016). [Google Patents](https://patents.google.com/patent/US9477750B2/en)
+- Scholtes, J.C., & Maes, F.P.E. (2016). System and method for authorship disambiguation and alias resolution in electronic data. US-octrooi 9,264,387 B2 (verleend 16 feb. 2016). [Google Patents](https://patents.google.com/patent/US9264387B2/en)
+- Scholtes, J.C. (2016). System and method for automatic document classification in eDiscovery, compliance and legacy information clean-up. US-octrooi 9,235,812 B2 (verleend 12 jan. 2016). [Google Patents](https://patents.google.com/patent/US9235812B2/en)
+- Scholtes, J.C., & Pasichnyk, Y. (2015). System and method for real-time dynamic measurement of best-estimate quality levels while reviewing classified or enriched data. US-octrooi 9,171,072 B2 (verleend 27 okt. 2015). [Google Patents](https://patents.google.com/patent/US9171072B2/en)
+- Scholtes, J.C., & Bloembergen, S. (2015). System and method for near and exact de-duplication of documents. US-octrooi 9,135,252 B2 (verleend 15 sep. 2015). [Google Patents](https://patents.google.com/patent/US9135252B2/en)
+- Scholtes, J.C., & Bloembergen, S. (2013). System and method for near and exact de-duplication of documents. US-octrooi 8,504,578 B2 (verleend 6 aug. 2013). [Google Patents](https://patents.google.com/patent/US8504578B2/en)
+- Scholtes, J.C., & Bloembergen, S. (2012). System and method for near and exact de-duplication of documents. US-octrooi 8,250,079 B2 (verleend 21 aug. 2012). [Google Patents](https://patents.google.com/patent/US8250079B2/en)
+- Scholtes, J.C., & Bloembergen, S. (2011). System and method for near and exact de-duplication of documents. US-octrooi 7,930,306 B2 (verleend 19 apr. 2011). [Google Patents](https://patents.google.com/patent/US7930306B2/en)
+
+---
+
 ## Werkpublicaties en preprints
 
+- Scholtes, J.C. (2022). A Proposed Framework for Legal Defensibility. Werkpublicatie, LegalTech Bridge.
+- Scholtes, J.C. (2021). The LegalTech Bridge: A 2022 View on LegalTech Education Involving Computer Science and Legal Professionals (English version). Werkpublicatie.
 - Sibirtsev, A., & Scholtes, J.C. (2015). Advanced Methods for Fraud Detection. Werkpublicatie.
 - Smeets, J., Scholtes, J.C., Rasterfoff, C., & Schravemaker, M. (2015). SMTP: Stedelijk Museum Text Mining Project. Werkpublicatie.
 - Trinnes, O., & Scholtes, J.C. (2014). Visualization and Interactive Navigation for Search Result Lists in Law Enforcement and Investigations Applications. Werkpublicatie.
@@ -113,15 +132,30 @@ toc: true
 
 ### 1987–1992
 
-- Scholtes, J.C. (1992). Resolving Linguistic Ambiguities with a Neural Data-Oriented Parsing (DOP) System. *Artificial Neural Networks 2*, Vol. 2, pp. 1347–1350. Elsevier.
-- Scholtes, J.C. (1992). Neural Nets versus Statistics in Information Retrieval. *SPIE Conference on Applications of Artificial Neural Networks III*, Orlando.
-- Scholtes, J.C., & Bloembergen, S. (1992). The Design of a Neural Data-Oriented Parsing (DOP) Model. *IJCNN*, Baltimore.
 - Scholtes, J.C., & Bloembergen, S. (1992). Corpus Based Parsing with a Self-Organizing Neural Net. *IJCNN*, Beijing.
+- Scholtes, J.C. (1992). Resolving Linguistic Ambiguities with a Neural Data-Oriented Parsing (DOP) System. *Artificial Neural Networks 2*, Vol. 2, pp. 1347–1350. Elsevier.
+- Scholtes, J.C., & Bloembergen, S. (1992). The Design of a Neural Data-Oriented Parsing (DOP) Model. *IJCNN*, Baltimore.
+- Scholtes, J.C. (1992). Neural Data Oriented Parsing. *3rd Twente Workshop on Language Technology*, Twente.
+- Scholtes, J.C. (1992). Neural Nets versus Statistics in Information Retrieval: a Case Study of the 1987 Pravda. *SPIE Conference on Applications of Artificial Neural Networks III*, Orlando, FL (published as *Neural Nets in Information Retrieval: a Case Study of the 1987 Pravda*, Proc. SPIE 1710). [doi.org/10.1117/12.140146](https://doi.org/10.1117/12.140146)
+- Scholtes, J.C. (1992). Neural Data Oriented Parsing. *2nd SNN Symposium*, Nijmegen, p. 86.
+- Scholtes, J.C. (1992). Filtering the Pravda with a Self-Organizing Neural Net. *Symposium on Document Analysis and Information Retrieval*, Las Vegas, NV, pp. 151–161.
+- Scholtes, J.C. (1992). Filtering the Pravda with a Self-Organizing Neural Net. *First SHOE Workshop*, Tilburg, pp. 267–277.
+- Scholtes, J.C. (1992). Resolving Linguistic Ambiguities with a Neural Data-Oriented Parsing (DOP) System. *First SHOE Workshop*, Tilburg, pp. 279–282.
+- Scholtes, J.C. (1992). Neural Nets for Free-Text Information Filtering. *3rd Australian Conference on Neural Nets*, Canberra.
+- Scholtes, J.C. (1991). Kohonen Feature Maps and Full-Text Data Bases: A Case Study of the 1987 Pravda. *Informatiewetenschap 1991*, Nijmegen, pp. 203–220. STINFON.
+- Scholtes, J.C. (1991). Unsupervised Learning and the Information Retrieval Problem. *IJCNN*, Singapore, Vol. 1, pp. 95–100. [doi.org/10.1109/IJCNN.1991.170387](https://doi.org/10.1109/IJCNN.1991.170387)
+- Scholtes, J.C. (1991). Filtering the Pravda with a Self-Organizing Neural Net. *Bellcore Workshop on High Performance Information Filtering*, Chester, NJ.
+- Scholtes, J.C. (1991). Self-Organized Language Learning. *Annual Conference on Cybernetics: Its Evolution and Its Praxis*, Amherst, MA.
 - Scholtes, J.C. (1991). Unsupervised Context Learning in Natural Language Processing. *IJCNN*, Seattle, Vol. 1, pp. 107–112.
-- Scholtes, J.C. (1991). Learning Simple Semantics by Self-Organization. *AAAI Spring Symposium on Connectionist NLP*, Palo Alto, pp. 78–83.
 - Scholtes, J.C. (1991). Recurrent Kohonen Self-Organization in Natural Language Processing. *Artificial Neural Networks* (T. Kohonen et al., Red.), pp. 1751–1754. Elsevier.
+- Scholtes, J.C. (1991). Kohonen's Self-Organizing Map Applied Towards Natural Language Processing. *CUNY 1991 Conference on Sentence Processing*, Rochester, NY, p. 10.
+- Scholtes, J.C. (1991). Kohonen's Self-Organizing Map in Natural Language Processing. *SNN Symposium*, Nijmegen, p. 64.
+- Scholtes, J.C. (1991). Learning Simple Semantics by Self-Organization. *AAAI Spring Symposium on Machine Learning of Natural Language and Ontology*, Palo Alto, pp. 146–151.
+- Scholtes, J.C. (1991). Learning Simple Semantics by Self-Organization. *AAAI Spring Symposium on Connectionist Natural Language Processing*, Palo Alto, pp. 78–83.
+- Scholtes, J.C. (1991). Using Extended Kohonen-Feature Maps in a Language Acquisition Model. *2nd Australian Conference on Neural Nets*, Sydney, pp. 38–43.
 - Scholtes, J.C. (1990). Trends in Neurolinguistics. *IEEE Symposium on Neural Networks*, Delft, pp. 69–86.
 - van den Herik, H.J., Scholtes, J.C., & Verhoest, C.R.J. (1988). The Design of a Knowledge-Based Optical-Character Recognition System. *SCS*, Nice, pp. 350–358.
 - Henseler, J., van den Herik, H.J., Kerckhoffs, E.J.H., Koppelaar, H., Scholtes, J.C., & Verhoest, C.R.J. (1988). Knowledge-Based Parallelism in Optical Character Recognition. *Summer Computer Simulation Conference*, Seattle, pp. 14–20.
+- Henseler, J., Scholtes, J.C., & Verhoest, C.R.J. (1987). The Design of a Parallel Knowledge-Based Optical Character Recognition System. MSc thesis, Delft University of Technology. [TU Delft repository](https://resolver.tudelft.nl/78fe453f-dd9b-44a1-887d-78a886fc22cf)
 
 </div>
