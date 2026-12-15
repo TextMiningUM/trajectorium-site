@@ -1,14 +1,14 @@
 ---
-title: "Think Alien, Act Human: The AlphaGo Zero Lesson for Agentic Architectures"
-description: "We train agents to reason the way people reason, then wonder why they are only as good as people. AlphaGo Zero suggests the ceiling is one we built ourselves, and points at exactly where we should keep it."
+title: "Think Alien, Act Human: The AlphaGo Zero Lesson for Agents"
+description: "We train agents to reason like people, then wonder why they are only as good as people. AlphaGo Zero suggests where the ceiling is, and where to keep it."
 date: 2026-08-22
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/AlphaGoRLversusRLHF.png"
+image: "https://trajectorium.ai/images/AlphaGoRLversusRLHF.jpg"
 categories: [text-to-action]
 lang: en
 ---
 
-![](https://trajectorium.ai/images/AlphaGoRLversusRLHF.png){fig-align="center" .blog-hero-image}
+![Two players at a Go board during the Google DeepMind Challenge Match, with screens showing the game](https://trajectorium.ai/images/AlphaGoRLversusRLHF.jpg){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 10 minutes*
 

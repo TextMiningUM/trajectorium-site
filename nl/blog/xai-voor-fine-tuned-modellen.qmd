@@ -1,16 +1,16 @@
 ---
-title: "Waarom je een model niet kunt fine-tunen, trainen of destilleren zonder XAI"
-description: "Op het moment dat je begint met fine-tunen, trainen of destilleren van je eigen modellen, neem je volledige verantwoordelijkheid voor hoe ze redeneren, niet alleen voor wat ze uitvoeren. Explainable AI is wat je in staat stelt dat werkelijk te verifiëren."
+title: "Waarom je een model niet kunt fine-tunen zonder XAI"
+description: "Wie eigen modellen fine-tunet, traint of destilleert, is verantwoordelijk voor hoe ze redeneren, niet alleen voor de uitvoer. XAI maakt dat controleerbaar."
 date: 2026-05-09
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/XAIDarpa.png"
+image: "https://trajectorium.ai/images/XAIDarpa.jpg"
 categories: [fundamenten, governance]
 lang: nl
 ---
 
 Als je de API van een basismodel aanroept, leen je iemand anders' redenering en iemand anders' verantwoordelijkheid. Op het moment dat je het *fine-tunet* op je eigen data, het destilleert in een kleiner studentmodel, of een gespecialiseerd component helemaal opnieuw traint, zoals behandeld in de eerdere artikelen op deze site over [soevereine agents bouwen](een-soevereine-ai-agent-bouwen.qmd) en [modellen comprimeren voor lokale implementatie](pruning-quantization-distillation.qmd), verdwijnt die geleende verantwoordelijkheid. Het gedrag van het model is nu *jouw* gedrag. En een model dat goed presteert op je validatieset kan nog steeds redeneren op manieren die je nooit zou goedkeuren als je ze werkelijk kon zien. Dit artikel behandelt wat XAI (*eXplainable AI*) eigenlijk is, de concrete gereedschapskist om in een model te kijken, en waarom dit niet langer optioneel is op het moment dat jij degene bent die het traint.
 
-![](https://trajectorium.ai/images/XAIDarpa.png){fig-align="center" .blog-hero-image}
+![DARPA-diagram dat machine learning-technieken relateert aan verklaarbaarheid, met deep explanation, interpretable models en model induction](https://trajectorium.ai/images/XAIDarpa.jpg){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 11 minuten*
 

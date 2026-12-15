@@ -1,16 +1,16 @@
 ---
-title: "Waarom Europa eigen AI-modellen nodig heeft op eigen AI-infrastructuur"
-description: "Wat de Stanford AI Index 2026 onthult over de vijf dimensies van AI-soevereiniteit, en waarom het draaien van modellen op binnenlandse, edge-geschikte infrastructuur voor Europa geen luxe is, maar een concurrentienoodzaak."
+title: "Waarom Europa eigen AI-modellen nodig heeft"
+description: "Wat de Stanford AI Index 2026 zegt over vijf dimensies van AI-soevereiniteit, en waarom eigen infrastructuur een noodzaak is voor Europa."
 date: 2026-06-06
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/DigitalSovereigntyEurope.png"
+image: "https://trajectorium.ai/images/DigitalSovereigntyEurope.jpg"
 categories: [soevereiniteit-edge]
 lang: nl
 ---
 
 Jarenlang was "gewoon de API aanroepen" een volkomen redelijke AI-strategie. Het *Stanford AI Index Report 2026* suggereert dat dat tijdperk ten einde loopt, niet omdat de API's slechter zijn geworden, maar omdat overheden en organisaties steeds meer inzien dat afhankelijkheid van iemand anders' model, draaiend op iemand anders' infrastructuur, een strategisch risico is. Het rapport wijdt een volledig hoofdstuk aan wat het **AI-soevereiniteit** noemt, en de data daarin maakt een ongewoon concreet geval voor waarom Europa, in het bijzonder, zijn eigen modellen op eigen infrastructuur moet draaien, tot aan de edge.
 
-![](https://trajectorium.ai/images/DigitalSovereigntyEurope.png){fig-align="center" .blog-hero-image}
+![Futuristische containerschepen in een haven met digitale netwerklagen, als symbool voor Europese digitale soevereiniteit](https://trajectorium.ai/images/DigitalSovereigntyEurope.jpg){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 7 minuten*
 

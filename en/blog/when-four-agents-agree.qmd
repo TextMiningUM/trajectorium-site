@@ -1,14 +1,14 @@
 ---
-title: "When four agents agree: consensus, equilibrium, or just politeness?"
+title: "When Four Agents Agree: Consensus or Politeness?"
 description: "Multi-agent systems stop when the agents stop disagreeing. Game theory explains why agreement is not equilibrium, and what to log to tell the two apart."
 date: 2026-12-01
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/Multi-Agent%20header.png"
+image: "https://trajectorium.ai/images/Multi-Agent%20header.jpg"
 categories: [text-to-action, fundamentals]
 lang: en
 ---
 
-![](https://trajectorium.ai/images/MultiAgent.webp){fig-align="center" .blog-hero-image}
+![Comic-style infographic titled When four agents agree: consensus, equilibrium, or just politeness](https://trajectorium.ai/images/MultiAgent.webp){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 20 minutes*
 

@@ -1,14 +1,14 @@
 ---
-title: "Denk als alien, handel als mens: de AlphaGo Zero-les voor agentische architecturen"
-description: "We trainen agenten om te redeneren zoals mensen redeneren, en vragen ons dan af waarom ze niet beter zijn dan mensen. AlphaGo Zero suggereert dat het plafond er één is dat we zelf hebben gebouwd, en wijst precies aan waar we het moeten houden."
+title: "Denk als alien, handel als mens: de AlphaGo Zero-les"
+description: "We trainen agents om te redeneren zoals mensen, en vragen ons dan af waarom ze niet beter zijn. AlphaGo Zero wijst aan waar het plafond ligt."
 date: 2026-08-22
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/AlphaGoRLversusRLHF.png"
+image: "https://trajectorium.ai/images/AlphaGoRLversusRLHF.jpg"
 categories: [text-to-action]
 lang: nl
 ---
 
-![](https://trajectorium.ai/images/AlphaGoRLversusRLHF.png){fig-align="center" .blog-hero-image}
+![Twee spelers aan een Go-bord tijdens de Google DeepMind Challenge Match, met schermen die het spel tonen](https://trajectorium.ai/images/AlphaGoRLversusRLHF.jpg){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 10 minuten*
 

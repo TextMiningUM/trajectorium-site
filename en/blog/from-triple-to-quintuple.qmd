@@ -1,6 +1,6 @@
 ---
-title: "From Triple to Quintuple: Why the Best Training Data Includes the Worst Decision You Could Have Made"
-description: "The observation-action-consequence record has been the backbone of agent training data for decades. Two missing dimensions, the reasoning behind the action and the worst alternative, are what turn a logbook entry into a model that can actually think."
+title: "From Triple to Quintuple: Better Agent Training Data"
+description: "Observation, action, consequence is the backbone of agent training data. Two missing dimensions, reasoning and the worst alternative, teach a model to think."
 date: 2026-08-08
 author: "Jan Scholtes"
 image: "https://trajectorium.ai/images/ReasoningTripletoQuintuple.png"
@@ -14,7 +14,7 @@ The idea that experience can be distilled into training data is not new. In rein
 
 But reproducing known good decisions is not the same as reasoning well in novel situations. And two dimensions that are routinely present in the head of an experienced practitioner, almost never make it into the written record.
 
-![](https://trajectorium.ai/images/ReasoningTripletoQuintuple.png){fig-align="center" .blog-hero-image}
+![Circular diagram of the scientific method: observation, question, hypothesis, experiment, analysis and conclusion](https://trajectorium.ai/images/ReasoningTripletoQuintuple.png){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 9 minutes*
 

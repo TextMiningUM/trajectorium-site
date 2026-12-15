@@ -1,16 +1,16 @@
 ---
-title: "Why Europe Needs Its Own AI Models on Its Own AI Infrastructure"
-description: "What Stanford's 2026 AI Index reveals about the five dimensions of AI sovereignty, and why running models on domestic, edge-capable infrastructure isn't a luxury for Europe, it's a competitive necessity."
+title: "Why Europe Needs Its Own AI Models and Infrastructure"
+description: "What Stanford's 2026 AI Index reveals about five dimensions of AI sovereignty, and why domestic, edge-capable infrastructure is a necessity for Europe."
 date: 2026-06-06
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/DigitalSovereigntyEurope.png"
+image: "https://trajectorium.ai/images/DigitalSovereigntyEurope.jpg"
 categories: [sovereignty-edge]
 lang: en
 ---
 
 For years, "just call the API" was a perfectly reasonable AI strategy. Stanford's *2026 AI Index Report* suggests that era is ending, not because the APIs got worse, but because governments and organizations increasingly realize that dependence on someone else's model, running on someone else's infrastructure, is a strategic liability. The report devotes an entire section to what it calls **AI sovereignty**, and the data behind it makes an unusually concrete case for why Europe, in particular, needs to run its own models on its own infrastructure, down to the edge.
 
-![](https://trajectorium.ai/images/DigitalSovereigntyEurope.png){fig-align="center" .blog-hero-image}
+![Futuristic container ships in a harbour with digital network overlays, symbolising European digital sovereignty](https://trajectorium.ai/images/DigitalSovereigntyEurope.jpg){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 7 minutes*
 

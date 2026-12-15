@@ -32,8 +32,9 @@ trajectorium-site/
 A workflow is already configured at `.github/workflows/publish.yml`. It:
 
 1. Renders `en/` and `nl/` separately with Quarto
-2. Assembles the output together with `index.html` and `images/` into a single `_publish/` folder
-3. Publishes that folder to GitHub Pages
+2. Runs `scripts/postprocess_site.py` (per-page hreflang and JSON-LD structured data; see `docs/SEO.md`)
+3. Assembles the output together with `index.html`, `404.html` and `images/` into a single `_publish/` folder
+4. Publishes that folder to GitHub Pages
 
 **Steps to activate:**
 

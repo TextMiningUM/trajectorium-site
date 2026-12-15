@@ -1,16 +1,16 @@
 ---
-title: "From Text to Action: Turning NLP Pipelines into Agentic Workflows"
-description: "How raw, unstructured text becomes the training data behind an agent's memory, tools, reasoning, and guardrails, and why that conversion is where the real competitive advantage lives."
+title: "From Text to Action: NLP Pipelines to Agentic Workflows"
+description: "How raw, unstructured text becomes the training data behind an agent's memory, tools, reasoning, and guardrails, and why that is the real competitive advantage."
 date: 2026-05-30
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/AgentSmith.png"
+image: "https://trajectorium.ai/images/AgentSmith.jpg"
 categories: [text-to-action]
 lang: en
 ---
 
 Most organizations already sit on a mountain of unstructured text: manuals, case files, log books, contracts, years of internal correspondence. The question this post answers is a very practical one: how do you turn that raw text into the actual training data that powers an agent's memory, tools, reasoning, and safety checks? And why does that conversion pipeline matter more than which foundation model you plug in behind it?
 
-![](https://trajectorium.ai/images/AgentSmith.png){fig-align="center" .blog-hero-image}
+![Agent Smith from The Matrix next to the text: Never send a human to do a machine's job](https://trajectorium.ai/images/AgentSmith.jpg){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 8 minutes*
 

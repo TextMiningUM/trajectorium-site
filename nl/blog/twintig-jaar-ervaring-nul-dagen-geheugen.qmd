@@ -1,6 +1,6 @@
 ---
-title: "Twintig jaar ervaring, nul dagen geheugen: wat een AI-agent moet onthouden"
-description: "Een taalmodel vergeet alles zodra de prompt eindigt. Een agent kan dat niet. De vijf soorten geheugen die een agent nodig heeft, en waarom de waardevolste kennis in de ranking zit."
+title: "Twintig jaar ervaring, nul dagen geheugen"
+description: "Een taalmodel vergeet alles zodra de prompt eindigt. Een agent kan dat niet. De vijf soorten geheugen die een agent nodig heeft."
 date: 2026-11-01
 author: "Jan Scholtes"
 image: "https://trajectorium.ai/images/CorporateMemory.webp"
@@ -8,7 +8,7 @@ categories: [fundamenten, tekst-naar-actie]
 lang: nl
 ---
 
-![](https://trajectorium.ai/images/CorporateMemory.webp){fig-align="center" .blog-hero-image}
+![Een ervaren medewerker die documenten leest naast een AI-robot die bedrijfsgeheugen vastlegt](https://trajectorium.ai/images/CorporateMemory.webp){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 29 minuten*
 

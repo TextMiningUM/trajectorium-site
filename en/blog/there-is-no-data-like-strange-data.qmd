@@ -1,14 +1,14 @@
 ---
-title: "There Is No Data Like Strange Data: Rethinking AI Training for Agents"
-description: "In 1993, the golden rule of AI was 'there is no data like more data.' Building agentic architectures today requires the opposite instinct: stop chasing volume, start chasing the unexpected."
+title: "There Is No Data Like Strange Data"
+description: "In 1993 the golden rule was 'there is no data like more data.' Agentic AI needs the opposite instinct: stop chasing volume, chase the unexpected."
 date: 2026-08-15
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/whatIsGoodData.png"
+image: "https://trajectorium.ai/images/whatIsGoodData.jpg"
 categories: [text-to-action]
 lang: en
 ---
 
-![](https://trajectorium.ai/images/whatIsGoodData.png){fig-align="center" .blog-hero-image}
+![A person climbing a huge stack of paper documents](https://trajectorium.ai/images/whatIsGoodData.jpg){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 7 minutes*
 

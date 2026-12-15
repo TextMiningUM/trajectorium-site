@@ -5,8 +5,10 @@ project:
 lang: nl
 
 website:
-  title: "Trajectorium: AI, Agents & Energy Efficient Sovereign Architectures"
+  title: "Trajectorium"
   site-url: "https://trajectorium.ai/nl"
+  open-graph: true
+  twitter-card: true
   navbar:
     left:
       - text: "Home"
@@ -27,29 +29,10 @@ website:
 
 format:
   html:
+    canonical-url: true
     theme:
       - cosmo
       - ../custom.scss
     toc: true
     reading-time: true
     code-fold: true
-    include-in-header:
-      text: |
-        <link rel="alternate" hreflang="en" href="https://trajectorium.ai/en/" />
-        <link rel="canonical" href="https://trajectorium.ai/nl/" />
-        <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": "Trajectorium",
-          "url": "https://trajectorium.ai",
-          "logo": "https://trajectorium.ai/images/ComponentsofAgent.png",
-          "description": "Onderzoeks- en onderwijsplatform gericht op agentic AI, energiezuinige soevereine architecturen en verantwoorde AI.",
-          "founder": {
-            "@type": "Person",
-            "name": "Jan Scholtes",
-            "jobTitle": "Endowed Chair of Text Mining",
-            "affiliation": "Maastricht University"
-          }
-        }
-        </script>

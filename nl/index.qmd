@@ -1,5 +1,8 @@
 ---
 title: ""
+pagetitle: "Agentic AI en soevereine architecturen"
+description: "Onderzoek, tutorials en praktijkcases over AI-agents en energiezuinige soevereine architecturen, door prof. dr. ir. Jan Scholtes, Universiteit Maastricht."
+image: "https://trajectorium.ai/images/ComponentsofAgent.jpg"
 page-layout: full
 toc: false
 ---
@@ -31,7 +34,7 @@ toc: false
 ::: {.diagram-section}
 ## Componenten van een AI-agent
 
-<a href="blog/wat-is-een-ai-agent.html"><img src="../images/ComponentsofAgent.png" alt="Componenten van een AI-agent" style="max-width:820px;width:100%;box-shadow:0 6px 24px rgba(0,0,0,0.14);" /></a>
+<a href="blog/wat-is-een-ai-agent.html"><img src="../images/ComponentsofAgent.jpg" alt="Componenten van een AI-agent" style="max-width:820px;width:100%;box-shadow:0 6px 24px rgba(0,0,0,0.14);" /></a>
 
 <p class="diagram-caption">Een geïntegreerd systeem voor autonoom gedrag: elke moderne AI-agent combineert een kerntaalmodel met geheugen, tools, planning en guardrails.</p>
 :::
@@ -78,6 +81,38 @@ Praktische Jupyter-notebooks: bouw agents van de grond af, koppel tools via API'
 College-slides gebruikt in het onderwijs, vrij beschikbaar voor hergebruik en aanpassing in je eigen cursus.
 
 [Bekijk slides &rarr;](slides/index.qmd)
+
+</div></div>
+</div>
+
+## Begin hier
+
+<div class="row g-4 mt-2">
+<div class="col-md-4"><div class="feature-card">
+
+### Agents begrijpen
+
+- [Wat is een AI-agent?](blog/wat-is-een-ai-agent.qmd)
+- [Van *think step by step* naar *reasoning models*](blog/van-think-step-by-step-naar-reasoning-models.qmd)
+- [Twintig jaar ervaring, nul dagen geheugen](blog/twintig-jaar-ervaring-nul-dagen-geheugen.qmd)
+
+</div></div>
+<div class="col-md-4"><div class="feature-card">
+
+### Soevereine en efficiënte AI
+
+- [Waarom Europa eigen AI-modellen nodig heeft](blog/waarom-europa-eigen-ai-modellen-nodig-heeft.qmd)
+- [Een soevereine AI-agent bouwen voor jouw organisatie](blog/een-soevereine-ai-agent-bouwen.qmd)
+- [Pruning, quantization en distillation: LLM's verkleinen](blog/pruning-quantization-distillation.qmd)
+
+</div></div>
+<div class="col-md-4"><div class="feature-card">
+
+### Besturen en inzetten
+
+- [Het autonome bedrijf besturen: wie is verantwoordelijk?](blog/het-autonome-bedrijf-besturen.qmd)
+- [De institutionele slotgracht: meer dan prompts alleen](blog/de-institutionele-slotgracht.qmd)
+- [Adoptie is geen ROI: een klein eigen model loont sneller](blog/adoptie-is-geen-roi.qmd)
 
 </div></div>
 </div>

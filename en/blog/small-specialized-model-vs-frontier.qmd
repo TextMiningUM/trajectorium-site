@@ -1,16 +1,16 @@
 ---
-title: "David vs. Goliath: A Fine-Tuned 8B Model Nearly Matches a Trillion-Parameter Giant, On One Task"
-description: "Recent research shows a small, locally-run model can get within a few points of a frontier foundation model on a specific job. The reason isn't magic, it's specialization."
+title: "David vs. Goliath: Fine-Tuned 8B Model vs Frontier Giant"
+description: "A small, locally run model can get within a few points of a frontier model on one specific job. The reason is not magic, it is specialization."
 date: 2026-07-04
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/Goliath.png"
+image: "https://trajectorium.ai/images/Goliath.jpg"
 categories: [text-to-action]
 lang: en
 ---
 
 Here's a number worth sitting with: a fine-tuned 8-billion-parameter model, small enough to run on a single consumer GPU, recently landed within **1.2 percentage points** of a frontier foundation model on step-validity, and within **6.1 points** on task completion, on a genuinely hard task: following complex, branching procedures (think SOPs, repair manuals, multi-step business workflows) reliably from start to finish. The foundation model it was compared against is estimated at **625 times its size**. This post walks through what was actually built, what the numbers show, and, most importantly, why this result isn't a fluke. It's a direct consequence of what specialization buys you.
 
-![](https://trajectorium.ai/images/Goliath.png){fig-align="center" .blog-hero-image}
+![Structured JSON output of a document extraction model with provenance, page number, confidence and extracted text](https://trajectorium.ai/images/Goliath.jpg){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 8 minutes*
 

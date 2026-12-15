@@ -1,6 +1,6 @@
 ---
-title: "From 'Think Step by Step' to Thinking Models: how LLMs learned to reason, and why an agent is something else"
-description: "A reasoning model is a language model with different weights. An agent is a language model with a world attached. How training changed the first, and what the second adds."
+title: "From Think Step by Step to Thinking Models"
+description: "A reasoning model is a language model with different weights. An agent has a world attached. How training changed the first, and what the second adds."
 date: 2026-11-15
 author: "Jan Scholtes"
 image: "https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp"
@@ -8,7 +8,7 @@ categories: [fundamentals, text-to-action]
 lang: en
 ---
 
-![](https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp){fig-align="center" .blog-hero-image}
+![Infographic titled How LLMs learned to reason: from autocomplete to deep thought](https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 28 minutes*
 
@@ -161,7 +161,7 @@ Six years, in order:
 
 The same story in four panels:
 
-![](https://trajectorium.ai/images/Reasoning.webp){fig-align="center" width="60%"}
+![Comic-style infographic on how LLMs learned to reason, from next-token prediction to chain of thought and search](https://trajectorium.ai/images/Reasoning.webp){fig-align="center" width="60%"}
 
 ## Why Some Models Can Reason and Others Cannot
 

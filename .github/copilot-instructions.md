@@ -6,7 +6,9 @@ Quarto-based bilingual website (English + Dutch) deployed to GitHub Pages at `tr
 - `nl/` — Dutch Quarto project → outputs to `_site/nl/`
 - `images/` — shared assets used by both language sites
 - `custom.scss` — shared theme (root level), referenced as `../custom.scss` in both `_quarto.yml`
-- `.github/workflows/publish.yml` — builds both sites and assembles `_publish/`
+- `.github/workflows/publish.yml` — builds both sites, runs `scripts/postprocess_site.py` and assembles `_publish/`
+- `scripts/` — SEO tooling: `check_seo.py`, `optimize_images.py`, `postprocess_site.py`
+- `docs/SEO.md` — SEO documentation (findings, setup, rules, manual actions)
 
 ## Rule: always mirror EN and NL
 Every change — content, styling, layout, navigation — must be applied to **both `en/` and `nl/` simultaneously** in a single `multi_replace_string_in_file` call. Never commit a change to one language only.
@@ -30,32 +32,34 @@ The assemble step in `.github/workflows/publish.yml` must always produce:
 ```
 _publish/
   index.html          ← root redirect
+  404.html            ← bilingual not-found page (noindex)
   robots.txt          ← allow all crawlers + sitemap references
   en/                 ← compiled EN site (includes sitemap.xml)
   nl/                 ← compiled NL site (includes sitemap.xml)
   images/             ← shared images (cp -r images _publish/images)
 ```
 If new shared asset folders are added to the repo root, add them here too.
+The step `python3 scripts/postprocess_site.py` must run after both `quarto render` steps and before the assemble step (it adds hreflang and JSON-LD to `_site/`). Do not remove it.
 
 ## Rule: blog post SEO frontmatter
 Every new blog post (EN and NL) must include the following in the YAML frontmatter, in this order:
 
 ```yaml
 ---
-title: "..."
-description: "..."          # 1-2 sentences, used as OG description and search snippet
+title: "..."                # max 60 characters (excluding * markers), main keyword first
+description: "..."          # 120-160 characters, used as meta/OG description and search snippet
 date: YYYY-MM-DD
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/<filename>"   # optional but recommended; use absolute URL
+image: "https://trajectorium.ai/images/<filename>"   # optional but recommended; use absolute URL; identical in EN and NL
 categories: [category1, category2]
 lang: en                    # or nl
 ---
 ```
 
-After the YAML frontmatter, include the image (if present) and immediately after it the reading time estimate:
+After the YAML frontmatter, include the image (if present) and immediately after it the reading time estimate. **Every image needs descriptive alt text** in the language of the page:
 
 ```markdown
-![](https://trajectorium.ai/images/<filename>){fig-align="center" .blog-hero-image}
+![Description of what the image shows](https://trajectorium.ai/images/<filename>){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: X minutes*   <!-- EN -->
 *Geschatte leestijd: X minuten*       <!-- NL -->
@@ -64,8 +68,9 @@ After the YAML frontmatter, include the image (if present) and immediately after
 Calculate reading time at 200 words per minute, rounded up to the nearest minute.
 
 - **`author`**: always `"Jan Scholtes"` — required for E-E-A-T signal and author-page aggregation.
-- **`image`**: absolute URL only (`https://trajectorium.ai/images/...`). Never relative paths — Quarto builds EN and NL as separate projects and relative paths break the listing and Open Graph previews. Omit the field if no matching image exists.
-- **`description`**: written to work as both meta description and Open Graph description. First 160 characters must be self-contained.
+- **`image`**: absolute URL only (`https://trajectorium.ai/images/...`). Never relative paths — Quarto builds EN and NL as separate projects and relative paths break the listing and Open Graph previews. Omit the field if no matching image exists. EN and NL versions of a post must use the same `date` and `image`, because `scripts/postprocess_site.py` pairs them on that combination to generate hreflang links.
+- **`description`**: written to work as both meta description and Open Graph description, 120-160 characters, self-contained.
+- **`title`**: at most 60 characters (the site title ` – Trajectorium` is appended automatically). Put the main keyword first.
 - **`categories`**: use existing categories where possible (`fundamentals`, `governance`, `text-to-action`, `sovereignty-edge`, `enterprise-strategy`, `education`, `efficiency`) to keep the taxonomy consistent.
 
 ## Rule: Key papers section
@@ -90,6 +95,19 @@ Every blog post must include a `**Key papers**` / `**Kernpublicaties**` section 
 - Papers in italics, links inline with the paper reference.
 - NL posts use `**Kernpublicaties**` with identical formatting.
 - **This section is mandatory for every new blog post, including short posts.** Use arXiv where possible; always verify paper titles before publishing.
+
+## Rule: SEO checklist for all new content
+Full background is in `docs/SEO.md`. For every new or changed page or blog post (EN and NL):
+1. **Metadata**: `title` max 60 characters, `description` 120-160 characters, absolute `image` URL (see frontmatter rule above).
+2. **Alt text**: every image has descriptive alt text in the page language. Never write `![](...)`.
+3. **Images**: store in root `images/`, then run `python scripts/optimize_images.py` (max 1600 px, converts large PNGs to JPG, rewrites references). Keep each image under 400 KB. Do not add `.heic` files.
+4. **Headings**: one H1 (the title), then H2/H3 in order without skipping levels.
+5. **Internal links**: at least 2 inline links to related posts, plus the "Further reading" section (3-6 links) and back-links from 2-4 related posts.
+6. **Never add** a manual `<link rel="canonical">`, hreflang, Open Graph tags or JSON-LD in `_quarto.yml` or in a page. Quarto generates canonical and Open Graph tags, and `scripts/postprocess_site.py` adds hreflang and JSON-LD (BlogPosting, Person, Organization, BreadcrumbList).
+7. **Homepage**: if the post is a pillar post, add it to the "Start here" / "Begin hier" section of both `index.qmd` files.
+8. **Validate before every commit**: run `python scripts/check_seo.py`. Fix all errors; fix warnings or justify them.
+9. **After publishing**: check the rendered page (title, canonical, hreflang, og tags) when the build changed, and refresh the LinkedIn Post Inspector for the new URL.
+10. When the SEO setup itself changes (new script, new rule, new schema type), update `docs/SEO.md` in the same commit.
 
 ## Rule: styling
 - Theme file: `custom.scss` at repo root.

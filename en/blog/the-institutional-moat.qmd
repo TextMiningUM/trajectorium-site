@@ -1,16 +1,16 @@
 ---
-title: "The Institutional Moat: Why CTOs Can't Stop at Prompts and Skill Files"
-description: "Prompts and Markdown skill files on top of Claude, GPT, or Gemini are a starting point, not a strategy. What CTOs and CIOs actually need to build, and why the EU has an extra reason not to wait."
+title: "The Institutional Moat: Why CTOs Can't Stop at Prompts"
+description: "Prompts and skill files on top of Claude, GPT, or Gemini are a start, not a strategy. What CTOs must build, and why the EU has an extra reason to act."
 date: 2026-06-13
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/BraininaJar.png"
+image: "https://trajectorium.ai/images/BraininaJar.jpg"
 categories: [enterprise-strategy]
 lang: en
 ---
 
 Most enterprise "AI strategies" today look the same: pick a foundation model, Claude, GPT, Gemini, write a system prompt, wrap it in a few skill files, wire up some function calling, and call it an agent. It works, it demos well, and it ships fast. It is also, on its own, not a moat. If your CTO briefing stops there, this post is for you.
 
-![](https://trajectorium.ai/images/BraininaJar.png){fig-align="center" .blog-hero-image}
+![Infographic showing how agentic architectures improve a stand-alone LLM, the brain in a jar, with memory, tools and orchestration](https://trajectorium.ai/images/BraininaJar.jpg){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 9 minutes*
 

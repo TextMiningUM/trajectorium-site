@@ -1,16 +1,16 @@
 ---
-title: "Why NLP Finally Works: What Transformers Got Right That Fifty Years of Grammars, Statistics, and RNNs Didn't"
-description: "From hand-written grammars to statistical models to LSTMs, each generation of NLP solved one problem and hit a new wall. Transformers are the first architecture to take on every layer of language at once, and derive it all from data."
+title: "Why NLP Finally Works: What Transformers Got Right"
+description: "From grammars to statistics to LSTMs, each generation of NLP hit a new wall. Transformers are the first architecture to take on every layer of language at once."
 date: 2026-07-11
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/NLPFinallyWorks.png"
+image: "https://trajectorium.ai/images/NLPFinallyWorks.jpg"
 categories: [fundamentals]
 lang: en
 ---
 
 Natural language processing has been "almost working" for roughly fifty years. Every generation of researchers solved a real problem and ran headlong into a new one. Transformers are the first architecture that doesn't just solve the next problem in line, they finally take on every layer of language at once, and derive all of it from exposure to data rather than from a human writing it down. Understanding why requires walking through what came before, because the contrast is the whole story.
 
-![](https://trajectorium.ai/images/NLPFinallyWorks.png){fig-align="center" .blog-hero-image}
+![Timeline from 1950 to 2020 of natural language processing, from logic and grammars to statistics, neural networks and deep learning](https://trajectorium.ai/images/NLPFinallyWorks.jpg){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 8 minutes*
 

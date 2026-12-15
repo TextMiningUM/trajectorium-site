@@ -1,16 +1,16 @@
 ---
-title: "David tegen Goliath: een *fine-tuned* 8B-model evenaart bijna een triljoen-parameter-gigant, op één taak"
-description: "Recent onderzoek toont aan dat een klein, lokaal draaiend model binnen een paar procentpunten van een frontier-basismodel kan komen op een specifieke taak. De reden is geen magie, het is specialisatie."
+title: "David tegen Goliath: *fine-tuned* 8B-model vs frontier-gigant"
+description: "Een klein, lokaal draaiend model komt op één specifieke taak binnen een paar procentpunten van een frontier-model. De reden is geen magie, maar specialisatie."
 date: 2026-07-04
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/Goliath.png"
+image: "https://trajectorium.ai/images/Goliath.jpg"
 categories: [tekst-naar-actie]
 lang: nl
 ---
 
 Hier is een getal om even bij stil te staan: een *fine-tuned* 8-miljard-parameter-model, klein genoeg om op een enkele consument-GPU te draaien, behaalde onlangs een resultaat binnen **1,2 procentpunt** van een frontier-basismodel op stap-validiteit, en binnen **6,1 punten** op taakvoltooiing, op een werkelijk moeilijke taak: het betrouwbaar van begin tot einde volgen van complexe, vertakkende procedures (denk aan standaard operationele procedures, reparatiehandleidingen, meerstaps-bedrijfsworkflows). Het basismodel waarmee het werd vergeleken, heeft een geschatte omvang van **625 keer groter**. Dit artikel loopt door wat er werkelijk werd gebouwd, wat de cijfers laten zien, en, het meest belangrijk, waarom dit resultaat geen toeval is. Het is een direct gevolg van wat specialisatie oplevert.
 
-![](https://trajectorium.ai/images/Goliath.png){fig-align="center" .blog-hero-image}
+![Gestructureerde JSON-uitvoer van een documentextractiemodel met herkomst, paginanummer, betrouwbaarheid en geextraheerde tekst](https://trajectorium.ai/images/Goliath.jpg){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 8 minuten*
 

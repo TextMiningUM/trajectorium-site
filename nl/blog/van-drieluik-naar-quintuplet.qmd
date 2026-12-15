@@ -1,6 +1,6 @@
 ---
-title: "Van drieluik naar quintuplet: waarom de beste trainingsdata ook de slechtste beslissing bevat die je had kunnen nemen"
-description: "Het observatie-actie-gevolg-record is al decennia de ruggengraat van agent-trainingsdata. Twee ontbrekende dimensies, de redenering achter de actie en het slechtste alternatief, zijn wat een logboekregel omzet in een model dat werkelijk kan redeneren."
+title: "Van drieluik naar quintuplet: betere agent-trainingsdata"
+description: "Observatie, actie en gevolg zijn de basis van agent-trainingsdata. Twee ontbrekende dimensies, redenering en slechtste alternatief, maken het compleet."
 date: 2026-08-08
 author: "Jan Scholtes"
 image: "https://trajectorium.ai/images/ReasoningTripletoQuintuple.png"
@@ -14,7 +14,7 @@ Het idee dat ervaring kan worden gedestilleerd tot trainingsdata is niet nieuw. 
 
 Maar bekende goede beslissingen reproduceren is niet hetzelfde als goed redeneren in nieuwe situaties. En twee dimensies die routinematig aanwezig zijn in het hoofd van een ervaren beoefenaar komen bijna nooit in het schriftelijke verslag terecht.
 
-![](https://trajectorium.ai/images/ReasoningTripletoQuintuple.png){fig-align="center" .blog-hero-image}
+![Cirkeldiagram van de wetenschappelijke methode: observatie, vraag, hypothese, experiment, analyse en conclusie](https://trajectorium.ai/images/ReasoningTripletoQuintuple.png){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 9 minuten*
 

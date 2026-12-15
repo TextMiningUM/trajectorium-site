@@ -1,14 +1,14 @@
 ---
-title: "Er is geen data zoals vreemde data: AI-training voor agents herdenken"
-description: "In 1993 luidde de gulden regel van AI: 'er is geen data zoals meer data.' Voor het bouwen van agentische architecturen vereist dit vandaag het tegenovergestelde instinct: stop met het najagen van volume, begin met het najagen van het onverwachte."
+title: "Er is geen data zoals vreemde data"
+description: "In 1993 was de gulden regel: er is geen data zoals meer data. Agentische AI vraagt het tegenovergestelde: jaag niet op volume, maar op het onverwachte."
 date: 2026-08-15
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/whatIsGoodData.png"
+image: "https://trajectorium.ai/images/whatIsGoodData.jpg"
 categories: [tekst-naar-actie]
 lang: nl
 ---
 
-![](https://trajectorium.ai/images/whatIsGoodData.png){fig-align="center" .blog-hero-image}
+![Een persoon die een enorme stapel papieren documenten beklimt](https://trajectorium.ai/images/whatIsGoodData.jpg){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 7 minuten*
 

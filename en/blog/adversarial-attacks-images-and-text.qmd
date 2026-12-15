@@ -1,16 +1,16 @@
 ---
-title: "Adversarial Attacks: How a Few Invisible Pixels or One Swapped Word Can Fool an AI"
-description: "Adversarial examples exploit the exact mathematical boundaries a model draws to make decisions. Here's what these attacks actually look like in images and text, and the concrete defenses that address each one."
+title: "Adversarial Attacks: How Invisible Pixels Fool an AI"
+description: "Adversarial examples exploit the decision boundaries a model draws. What these attacks look like in images and text, and the defenses that work."
 date: 2026-05-16
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/Adversarial.png"
+image: "https://trajectorium.ai/images/Adversarial.jpg"
 categories: [fundamentals, efficiency]
 lang: en
 ---
 
 A picture of a panda, correctly classified by a neural network with 57% confidence, gets a tiny amount of carefully calculated noise added to it, invisible to a human eye, the image still looks exactly like a panda, and the same network now classifies it as a gibbon with over 99% confidence. This isn't a hypothetical; it's one of the founding demonstrations of what's called an **adversarial attack**, and the underlying vulnerability turns out to affect text models just as much as image models, if you know where to push. This post covers what these attacks actually look like in both domains, and what genuinely works as a defense, following on from the [previous post on model compression](pruning-quantization-distillation.qmd), which turns out to be part of the answer, but far from all of it.
 
-![](https://trajectorium.ai/images/Adversarial.png){fig-align="center" .blog-hero-image}
+![Adversarial example: a panda image plus imperceptible noise is classified as a gibbon with 99.3% confidence](https://trajectorium.ai/images/Adversarial.jpg){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 8 minutes*
 

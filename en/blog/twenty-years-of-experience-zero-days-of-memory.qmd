@@ -1,6 +1,6 @@
 ---
-title: "Twenty years of experience, zero days of memory: what an AI agent needs to remember"
-description: "A language model forgets everything when the prompt ends. An agent cannot. The five kinds of memory an agent needs, and why the most valuable knowledge ends up in the ranking."
+title: "Twenty Years of Experience, Zero Days of Memory"
+description: "A language model forgets everything when the prompt ends. An agent cannot. The five kinds of memory an agent needs, and why the best knowledge is ranked."
 date: 2026-11-01
 author: "Jan Scholtes"
 image: "https://trajectorium.ai/images/CorporateMemory.webp"
@@ -8,7 +8,7 @@ categories: [fundamentals, text-to-action]
 lang: en
 ---
 
-![](https://trajectorium.ai/images/CorporateMemory.webp){fig-align="center" .blog-hero-image}
+![An experienced employee reading documents next to an AI robot that captures corporate memory](https://trajectorium.ai/images/CorporateMemory.webp){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 29 minutes*
 

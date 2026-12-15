@@ -1,6 +1,6 @@
 ---
-title: "Van *think step by step* naar *reasoning models*: hoe LLM's leerden redeneren, en waarom een agent iets anders is"
-description: "Een reasoning model is een taalmodel met andere weights. Een agent is een taalmodel met een wereld eraan vast. Wat training veranderde, en wat een agent toevoegt."
+title: "Van *think step by step* naar *reasoning models*"
+description: "Een reasoning model is een taalmodel met andere weights. Een agent heeft een wereld eraan vast. Wat training veranderde en wat een agent toevoegt."
 date: 2026-11-15
 author: "Jan Scholtes"
 image: "https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp"
@@ -8,7 +8,7 @@ categories: [fundamenten, tekst-naar-actie]
 lang: nl
 ---
 
-![](https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp){fig-align="center" .blog-hero-image}
+![Infographic getiteld How LLMs learned to reason: van autocomplete naar diep nadenken](https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 28 minuten*
 
@@ -161,7 +161,7 @@ Zes jaar, op volgorde:
 
 Hetzelfde verhaal in vier panelen:
 
-![](https://trajectorium.ai/images/Reasoning.webp){fig-align="center" width="60%"}
+![Stripverhaal-infographic over hoe taalmodellen leerden redeneren, van next-token prediction naar chain of thought en search](https://trajectorium.ai/images/Reasoning.webp){fig-align="center" width="60%"}
 
 ## Waarom sommige modellen kunnen redeneren en andere niet
 

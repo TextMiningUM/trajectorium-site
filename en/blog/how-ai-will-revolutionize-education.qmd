@@ -1,16 +1,16 @@
 ---
-title: "How AI Will Revolutionize Education, And Where It Genuinely Shouldn't"
-description: "24/7 tutors, instant readers generated from slides, Socratic dialogues on demand, generative AI is already reshaping higher education. But the same technology has triggered a cheating arms race, and the honest picture is more nuanced than either the hype or the panic suggests."
+title: "How AI Will Revolutionize Education, and Where It Shouldn't"
+description: "24/7 tutors, Socratic dialogues on demand, instant readers from slides: generative AI is reshaping higher education, but the picture is more nuanced."
 date: 2026-06-27
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/EducationHomeWorkMachine.png"
+image: "https://trajectorium.ai/images/EducationHomeWorkMachine.jpg"
 categories: [education]
 lang: en
 ---
 
 "Since 1985 I have been wondering how we can teach computers to use human language. And now, after all these years, it finally works." That's a fair summary of where higher education finds itself with generative AI, the technology finally works, and the harder question has shifted to how we responsibly fold it into teaching and learning. This post walks through both sides honestly: what's genuinely transformative, and where the same technology creates problems education hasn't fully solved yet.
 
-![](https://trajectorium.ai/images/EducationHomeWorkMachine.png){fig-align="center" .blog-hero-image}
+![Book cover of The Homework Machine by Dan Gutman](https://trajectorium.ai/images/EducationHomeWorkMachine.jpg){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 9 minutes*
 

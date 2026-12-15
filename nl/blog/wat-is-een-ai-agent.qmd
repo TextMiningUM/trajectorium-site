@@ -1,16 +1,16 @@
 ---
 title: "Wat is een AI-agent? Van chatbot naar autonoom systeem"
-description: "Een praktische introductie in agentic AI: wat er verandert als een taalmodel geheugen, tools en handelingsvermogen krijgt, en waarom die verschuiving ertoe doet."
+description: "Een praktische introductie in agentic AI: wat er verandert als een taalmodel geheugen, tools en handelingsvermogen krijgt, en waarom dat ertoe doet."
 date: 2026-05-23
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/Brain_in_a_jar_LLM_to_Agents.png"
+image: "https://trajectorium.ai/images/Brain_in_a_jar_LLM_to_Agents.jpg"
 categories: [fundamenten]
 lang: nl
 ---
 
 Vraag tien mensen wat een "AI-agent" is en je krijgt tien verschillende antwoorden, sommige zelfverzekerd onjuist. Een deel van de verwarring is dat het woord niet nieuw is. Een ander deel is dat "agent" stilletjes een marketinglabel is geworden dat op alles met een chatinterface wordt geplakt. Dit artikel snijdt daar doorheen: wat een agent feitelijk is, waarom het idee in de jaren negentig mislukte, waarom het nu werkt, en wat er eigenlijk in zo’n systeem zit.
 
-![](https://trajectorium.ai/images/Brain_in_a_jar_LLM_to_Agents.png){fig-align="center" .blog-hero-image}
+![Infographic die laat zien hoe agentische architecturen een losstaand taalmodel, het brein in een pot, verbeteren met geheugen, tools en orkestratie](https://trajectorium.ai/images/Brain_in_a_jar_LLM_to_Agents.jpg){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 8 minuten*
 

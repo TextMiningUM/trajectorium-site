@@ -1,16 +1,16 @@
 ---
-title: "Hoe AI het onderwijs zal revolutioneren, en waar het dat echt niet zou moeten doen"
-description: "24/7 tutors, instant readers gegenereerd uit slides, sokratische dialogen op aanvraag, generatieve AI herschrijft het hoger onderwijs al. Maar dezelfde technologie heeft een vals-speelwapenwedloop veroorzaakt, en het eerlijke beeld is genuanceerder dan zowel de hype als de paniek doet vermoeden."
+title: "Hoe AI het onderwijs zal revolutioneren, en waar niet"
+description: "24/7 tutors, sokratische dialogen op aanvraag, instant readers uit slides: generatieve AI verandert het hoger onderwijs, maar het beeld is genuanceerder."
 date: 2026-06-27
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/EducationHomeWorkMachine.png"
+image: "https://trajectorium.ai/images/EducationHomeWorkMachine.jpg"
 categories: [onderwijs]
 lang: nl
 ---
 
 "Sinds 1985 vraag ik me af hoe we computers kunnen leren menselijke taal te gebruiken. En nu, na al die jaren, werkt het eindelijk." Dat is een eerlijke samenvatting van waar het hoger onderwijs zich bevindt met generatieve AI, de technologie werkt eindelijk, en de moeilijkere vraag is verschoven naar hoe we die verantwoord in onderwijs en leren integreren. Dit artikel loopt door beide kanten eerlijk: wat werkelijk transformatief is, en waar dezelfde technologie problemen schept die het onderwijs nog niet volledig heeft opgelost.
 
-![](https://trajectorium.ai/images/EducationHomeWorkMachine.png){fig-align="center" .blog-hero-image}
+![Boekomslag van The Homework Machine van Dan Gutman](https://trajectorium.ai/images/EducationHomeWorkMachine.jpg){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 9 minuten*
 

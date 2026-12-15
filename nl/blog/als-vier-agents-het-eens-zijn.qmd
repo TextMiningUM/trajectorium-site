@@ -1,14 +1,14 @@
 ---
-title: "Als vier agents het eens zijn: consensus, *equilibrium* of gewoon beleefdheid?"
+title: "Als vier agents het eens zijn: consensus of beleefdheid?"
 description: "Multi-agent-systemen stoppen zodra de agents het eens zijn. Speltheorie laat zien waarom overeenstemming geen equilibrium is, en wat je moet loggen."
 date: 2026-12-01
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/Multi-Agent%20header.png"
+image: "https://trajectorium.ai/images/Multi-Agent%20header.jpg"
 categories: [tekst-naar-actie, fundamenten]
 lang: nl
 ---
 
-![](https://trajectorium.ai/images/MultiAgent.webp){fig-align="center" .blog-hero-image}
+![Stripverhaal-infographic getiteld When four agents agree: consensus, evenwicht of gewoon beleefdheid](https://trajectorium.ai/images/MultiAgent.webp){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 21 minuten*
 

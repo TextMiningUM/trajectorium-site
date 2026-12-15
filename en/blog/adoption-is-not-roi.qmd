@@ -1,14 +1,14 @@
 ---
-title: "Adoption is not ROI: why a small model you own pays back sooner"
+title: "Adoption Is Not ROI: Why a Small Model You Own Pays Back"
 description: "AI adoption is solved, return is not. Why a small model trained for one task and run on your own infrastructure pays back sooner than a frontier subscription."
 date: 2026-12-14
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/AdoptionIsNotROI.png"
+image: "https://trajectorium.ai/images/AdoptionIsNotROI.jpg"
 categories: [enterprise-strategy, governance]
 lang: en
 ---
 
-![](https://trajectorium.ai/images/AdoptionIsNotROI.png){fig-align="center" .blog-hero-image}
+![Comic-style infographic titled Adoption is not ROI: why a small model you own pays back sooner](https://trajectorium.ai/images/AdoptionIsNotROI.jpg){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 11 minutes*
 

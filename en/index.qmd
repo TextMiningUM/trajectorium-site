@@ -1,5 +1,8 @@
 ---
 title: ""
+pagetitle: "Agentic AI and Sovereign Architectures"
+description: "Research, tutorials, and applied cases on AI agents and energy-efficient sovereign architectures, by Prof. dr. ir. Jan Scholtes, Maastricht University."
+image: "https://trajectorium.ai/images/ComponentsofAgent.jpg"
 page-layout: full
 toc: false
 ---
@@ -31,7 +34,7 @@ toc: false
 ::: {.diagram-section}
 ## Components of an AI Agent
 
-<a href="blog/what-is-an-ai-agent.html"><img src="../images/ComponentsofAgent.png" alt="Components of an AI Agent" style="max-width:820px;width:100%;box-shadow:0 6px 24px rgba(0,0,0,0.14);" /></a>
+<a href="blog/what-is-an-ai-agent.html"><img src="../images/ComponentsofAgent.jpg" alt="Components of an AI Agent" style="max-width:820px;width:100%;box-shadow:0 6px 24px rgba(0,0,0,0.14);" /></a>
 
 <p class="diagram-caption">An integrated system for autonomous behavior: every modern AI agent combines a core language model with memory, tools, planning, and guardrails.</p>
 :::
@@ -78,6 +81,38 @@ Hands-on Jupyter notebooks: build agents from scratch, connect tools via APIs, a
 Lecture slides used in teaching, openly available for reuse and adaptation in your own courses.
 
 [View slides &rarr;](slides/index.qmd)
+
+</div></div>
+</div>
+
+## Start here
+
+<div class="row g-4 mt-2">
+<div class="col-md-4"><div class="feature-card">
+
+### Understand agents
+
+- [What Is an AI Agent?](blog/what-is-an-ai-agent.qmd)
+- [From Think Step by Step to Thinking Models](blog/from-think-step-by-step-to-thinking-models.qmd)
+- [Twenty Years of Experience, Zero Days of Memory](blog/twenty-years-of-experience-zero-days-of-memory.qmd)
+
+</div></div>
+<div class="col-md-4"><div class="feature-card">
+
+### Sovereign and efficient AI
+
+- [Why Europe Needs Its Own AI Models and Infrastructure](blog/why-europe-needs-sovereign-ai.qmd)
+- [How to Build a Sovereign AI Agent for Your Organization](blog/building-sovereign-ai-agents.qmd)
+- [Pruning, Quantization, and Distillation: Shrinking LLMs](blog/pruning-quantization-distillation.qmd)
+
+</div></div>
+<div class="col-md-4"><div class="feature-card">
+
+### Govern and deploy
+
+- [Governing the Autonomous Organization: Who Is Accountable?](blog/governing-the-autonomous-organization.qmd)
+- [The Institutional Moat: Why CTOs Can't Stop at Prompts](blog/the-institutional-moat.qmd)
+- [Adoption Is Not ROI: Why a Small Model You Own Pays Back](blog/adoption-is-not-roi.qmd)
 
 </div></div>
 </div>

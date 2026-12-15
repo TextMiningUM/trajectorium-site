@@ -1,16 +1,16 @@
 ---
-title: "Adversariale aanvallen: hoe een paar onzichtbare pixels of één omgewisseld woord een AI kan misleiden"
-description: "Adversariale voorbeelden benutten de wiskundige grenzen die een model trekt om beslissingen te nemen. Hier zien deze aanvallen er daadwerkelijk uit in afbeeldingen en tekst, en de concrete verdedigingen die elk adresseren."
+title: "Adversariale aanvallen: onzichtbare pixels misleiden een AI"
+description: "Adversariale voorbeelden benutten de wiskundige beslisgrenzen van een model. Hoe ze eruitzien in afbeeldingen en tekst, en welke verdedigingen werken."
 date: 2026-05-16
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/Adversarial.png"
+image: "https://trajectorium.ai/images/Adversarial.jpg"
 categories: [fundamenten, efficiëntie]
 lang: nl
 ---
 
 Een afbeelding van een panda, correct geclassificeerd door een neuraal netwerk met 57% zekerheid, krijgt een kleine hoeveelheid zorgvuldig berekend ruis toegevoegd, onzichtbaar voor het menselijk oog, de afbeelding ziet er nog precies uit als een panda, en hetzelfde netwerk classificeert het nu als een gibbon met meer dan 99% zekerheid. Dit is geen hypothetisch scenario; het is een van de grondleggende demonstraties van wat een ***adversarial attack*** wordt genoemd, en de onderliggende kwetsbaarheid blijkt tekstmodellen net zo goed te treffen als beeldmodellen, als je weet waar je moet duwen. Dit artikel behandelt hoe deze aanvallen er daadwerkelijk uitzien in beide domeinen, en wat werkelijk werkt als verdediging, voortbouwend op het [eerdere artikel over modelcompressie](pruning-quantization-distillation.qmd), dat deel van het antwoord blijkt te zijn, maar lang niet alles.
 
-![](https://trajectorium.ai/images/Adversarial.png){fig-align="center" .blog-hero-image}
+![Adversarial voorbeeld: een afbeelding van een panda plus onzichtbare ruis wordt met 99,3% zekerheid als gibbon geclassificeerd](https://trajectorium.ai/images/Adversarial.jpg){fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 8 minuten*
 

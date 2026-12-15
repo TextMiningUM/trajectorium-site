@@ -1,9 +1,9 @@
 ---
-title: "Governing the Autonomous Organization: Who's Accountable When AI Decides?"
-description: "AI finally works. Now comes the harder question: how do you govern an organization where AI analyzes, advises, and acts, while final accountability stays with a human?"
+title: "Governing the Autonomous Organization: Who Is Accountable?"
+description: "AI finally works. The harder question: how do you govern an organization where AI analyzes, advises, and acts, but a human stays accountable?"
 date: 2026-06-20
 author: "Jan Scholtes"
-image: "https://trajectorium.ai/images/GovernanceAIOrganization.png"
+image: "https://trajectorium.ai/images/GovernanceAIOrganization.jpg"
 categories: [governance]
 lang: en
 ---
@@ -12,7 +12,7 @@ After roughly forty years of "AI is almost there," it's finally there. Chess in 
 
 This isn't a hypothetical for a future board meeting. It's already the operating reality in places that have gone furthest with agentic AI, including, perhaps surprisingly, the US Navy.
 
-![](https://trajectorium.ai/images/GovernanceAIOrganization.png){fig-align="center" .blog-hero-image}
+![Boardroom with a large conference table and a central AI display overlooking a harbour](https://trajectorium.ai/images/GovernanceAIOrganization.jpg){fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 9 minutes*
 
