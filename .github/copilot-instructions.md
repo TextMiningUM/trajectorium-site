@@ -131,6 +131,9 @@ Never use em-dashes (`—`, U+2014) or their HTML entity (`&mdash;`) anywhere in
 ## Rule: consistent styling
 All new pages must follow the same layout patterns as the homepage: use CSS classes from `custom.scss` (`.feature-card`, `.hero-banner`, `.diagram-section`, etc.). Never add page-specific inline `<style>` blocks or override styles outside `custom.scss`.
 
+## Rule: blog listing thumbnails
+The blog overview (`en/blog/index.qmd`, `nl/blog/index.qmd`) is a 2-column grid with a fixed thumbnail height (`image-height`), styled in `custom.scss` (`.quarto-listing .card`). Keep both languages identical. Thumbnails are cropped from the top (`object-fit: cover`). If a new post image is a diagram or text-heavy graphic that must not be cropped, add its filename to the `object-fit: contain` selector list in `custom.scss`. Check the overview after adding a post.
+
 ## Rule: blog cross-linking
 Every new blog post must be cross-linked with existing posts at publication time. Never publish a post in isolation.
 

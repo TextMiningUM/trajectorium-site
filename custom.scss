@@ -139,6 +139,40 @@ a {
 
   .card-text { color: $um-gray-600; }
 
+  // Uniform thumbnails: same box for every post, cropped from the top
+  .card-img-top {
+    margin: 0;
+    background-color: $um-blue-pale;
+    border-bottom: 1px solid $um-border;
+  }
+
+  img.thumbnail-image {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  // Diagrams and text-heavy images must not be cropped: show them whole
+  img.thumbnail-image[src*="Adversarial."],
+  img.thumbnail-image[src*="Bias."],
+  img.thumbnail-image[src*="Distillation."],
+  img.thumbnail-image[src*="Multi-Agent%20header."],
+  img.thumbnail-image[src*="NLPFinallyWorks."],
+  img.thumbnail-image[src*="ReasoningTripletoQuintuple."],
+  img.thumbnail-image[src*="SovereignAgent."],
+  img.thumbnail-image[src*="XAIDarpa."] {
+    object-fit: contain;
+    object-position: center;
+    background-color: #fff;
+    padding: 0.5rem;
+  }
+
+  .card-title { min-height: 2.6em; line-height: 1.3; }
+
+  // Tall photo where the subject sits in the middle
+  img.thumbnail-image[src*="whatIsGoodData."] { object-position: center 55%; }
+
   .listing-category {
     background-color: $um-blue;
     color: #fff;
