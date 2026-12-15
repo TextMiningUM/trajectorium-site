@@ -10,7 +10,7 @@ website:
   open-graph: true
   twitter-card: true
   page-footer:
-    left: "© 2026 Trajectorium. Prof. dr. ir. Jan Scholtes, Maastricht University."
+    left: "© 2026 Trajectorium. Jan Scholtes, Maastricht University."
     center:
       - text: "Blog"
         href: blog/index.qmd
