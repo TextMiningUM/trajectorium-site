@@ -8,7 +8,7 @@ categories: [fundamentals, text-to-action]
 lang: en
 ---
 
-![An experienced employee reading documents next to an AI robot that captures corporate memory](https://trajectorium.ai/images/CorporateMemory.webp){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/CorporateMemory.webp){fig-alt="An experienced employee reading documents next to an AI robot that captures corporate memory" fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 29 minutes*
 

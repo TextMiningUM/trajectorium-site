@@ -11,8 +11,8 @@ toc: false
 
 <p class="section-intro">The tutorials below are hosted as public GitHub repositories. Clone the repo to work through the materials at your own pace, no sign-in required.</p>
 
-<div class="row g-4">
-<div class="col-md-6"><div class="course-card">
+<div class="card-grid cols-2">
+<div class="course-card">
 
 ### Agentic Conversational Search
 
@@ -24,8 +24,8 @@ Thirteen hands-on tutorials covering the full text-to-retrieval pipeline: from t
 
 [Open on GitHub &rarr;](https://github.com/TextMiningUM/IRTM-Student){.btn .btn-primary target="_blank"}
 
-</div></div>
-<div class="col-md-6"><div class="course-card">
+</div>
+<div class="course-card">
 
 ### Advanced Natural Language Processing
 
@@ -37,7 +37,7 @@ Advanced NLP course covering modern transformer-based approaches: sequence model
 
 [Open on GitHub &rarr;](https://github.com/TextMiningUM/ANLP-Student){.btn .btn-primary target="_blank"}
 
-</div></div>
+</div>
 </div>
 
 </div>

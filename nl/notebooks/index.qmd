@@ -11,8 +11,8 @@ toc: false
 
 <p class="section-intro">De onderstaande tutorials zijn beschikbaar als publieke GitHub-repositories. Kloon de repo om de materialen in je eigen tempo door te werken, geen account vereist.</p>
 
-<div class="row g-4">
-<div class="col-md-6"><div class="course-card">
+<div class="card-grid cols-2">
+<div class="course-card">
 
 ### Agentic Conversational Search
 
@@ -24,8 +24,8 @@ Dertien praktische tutorials die de volledige pipeline van ruwe tekst naar geran
 
 [Bekijk op GitHub &rarr;](https://github.com/TextMiningUM/IRTM-Student){.btn .btn-primary target="_blank"}
 
-</div></div>
-<div class="col-md-6"><div class="course-card">
+</div>
+<div class="course-card">
 
 ### Advanced Natural Language Processing
 
@@ -37,7 +37,7 @@ Geavanceerde NLP-cursus over moderne transformer-gebaseerde methoden: sequentiem
 
 [Bekijk op GitHub &rarr;](https://github.com/TextMiningUM/ANLP-Student){.btn .btn-primary target="_blank"}
 
-</div></div>
+</div>
 </div>
 
 </div>

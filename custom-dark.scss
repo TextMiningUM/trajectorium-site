@@ -1,0 +1,18 @@
+/*-- scss:defaults --*/
+
+// Dark theme overrides. Listed after custom.scss in the `theme.dark` list of
+// both _quarto.yml files, so these assignments win.
+
+$body-bg:            #0f1722;
+$body-color:         #dde5ee;
+$link-color:         #6db3f2;
+$link-hover-color:   #a3cdf6;
+
+$heading-color: #f1f5f9;
+$surface:       #172231;
+$surface-alt:   #121b27;
+$surface-pale:  #1a2a3d;
+$line:          #2b3a4c;
+$text-muted:    #a6b3c3;
+$text-body-alt: #c9d4e0;
+$code-bg:       #0c141d;

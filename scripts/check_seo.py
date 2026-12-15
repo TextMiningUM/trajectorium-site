@@ -88,9 +88,10 @@ def check_common(path, text, body):
         err(path, "contains an em-dash")
     if EMOJI.search(text):
         err(path, "contains an emoji")
-    for match in re.finditer(r"!\[([^\]]*)\]\(([^)\s]+)", body):
-        alt, target = match.groups()
-        if not alt.strip():
+    for match in re.finditer(r"!\[([^\]]*)\]\(([^)\s]+)\)(\{[^}]*\})?", body):
+        alt, target, attrs = match.groups()
+        has_fig_alt = bool(attrs and re.search(r'fig-alt="[^"]+"', attrs))
+        if not alt.strip() and not has_fig_alt:
             err(path, f"image without alt text: {target}")
         name = re.match(r"https://trajectorium\.ai/images/(.+)|\.\./images/(.+)", target)
         if name:

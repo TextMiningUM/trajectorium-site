@@ -8,7 +8,7 @@ categories: [text-to-action]
 lang: en
 ---
 
-![A person climbing a huge stack of paper documents](https://trajectorium.ai/images/whatIsGoodData.jpg){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/whatIsGoodData.jpg){fig-alt="A person climbing a huge stack of paper documents" fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 7 minutes*
 

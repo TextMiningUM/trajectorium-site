@@ -8,7 +8,7 @@ categories: [text-to-action]
 lang: en
 ---
 
-![Two players at a Go board during the Google DeepMind Challenge Match, with screens showing the game](https://trajectorium.ai/images/AlphaGoRLversusRLHF.jpg){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/AlphaGoRLversusRLHF.jpg){fig-alt="Two players at a Go board during the Google DeepMind Challenge Match, with screens showing the game" fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 10 minutes*
 

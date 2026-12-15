@@ -7,8 +7,15 @@ toc: false
 
 <div class="container py-5">
 
-<div class="row g-5">
-<div class="col-md-8">
+<div class="stat-row">
+<div class="stat"><span class="stat-value">40+</span><span class="stat-label">years at the intersection of AI and human language</span></div>
+<div class="stat"><span class="stat-value">50+</span><span class="stat-label">peer-reviewed papers and book chapters</span></div>
+<div class="stat"><span class="stat-value">2008</span><span class="stat-label">Endowed Chair of Text Mining, Maastricht University</span></div>
+</div>
+
+<div class="split-layout">
+
+<div>
 
 ## Jan Scholtes
 
@@ -29,28 +36,13 @@ The posts on this site draw on that accumulated record: forty years of building 
 
 </div>
 
----
-
-<div class="col-md-10 mx-auto mt-4">
-
-## The Name "Trajectorium"
-
-The Latin name for Maastricht is *Trajectum ad Mosam*, "the crossing at the Meuse." From *Traject*, add *-orium* as in *auditorium* or *laboratorium*, and you get *Trajectorium*: an institute for trajectories.
-
-The double meaning is intentional. A trajectory is a path through space and time, the route an object follows, the course a system traces, the chain of decisions an AI agent works through from observation to action. The word bridges classical Latin and contemporary AI in a single name, grounded in the city where the work happens.
-
-The metaphors run deeper than the etymology. The posts on this site argue that the most valuable trajectory in modern AI is the one from unstructured text, written by one generation of practitioners, for the benefit of the next, to training data for agents that carry that knowledge forward. A farming logbook written to train the next farmhand. A legal SOP written to train the next caseworker. A clinical note written for the next doctor on the ward. The knowledge was always meant to travel forward in time. What changed is who receives it at the other end.
-
-That trajectory, from human-readable to machine-learnable, from institutional memory to sovereign, energy-efficient AI that runs on infrastructure an organization actually controls, is the practical and intellectual concern this site exists to map.
-
-</div>
-<div class="col-md-4">
+<div class="about-aside">
 
 <div class="slide-block">
 
 ### Positions
 
-**Extraordinary Chair of Text Mining**
+**Endowed Chair of Text Mining**
 Department of Advanced Computing Sciences, Maastricht University
 
 **Fellow**
@@ -76,21 +68,39 @@ Mathematics and Computer Science
 
 ### Selected topics
 
-AI agents and autonomous architectures
-, Legal AI and eDiscovery
-, Clinical NLP
-, Fraud and anomaly detection
-, AI governance and sovereignty
-, AI in education
+- AI agents and autonomous architectures
+- Legal AI and eDiscovery
+- Clinical NLP
+- Fraud and anomaly detection
+- AI governance and sovereignty
+- AI in education
 
 </div>
 
 </div>
+
 </div>
 
 ---
 
-<div class="col-md-10 mx-auto mt-4">
+<div class="prose-block">
+
+## The Name "Trajectorium"
+
+The Latin name for Maastricht is *Trajectum ad Mosam*, "the crossing at the Meuse." From *Traject*, add *-orium* as in *auditorium* or *laboratorium*, and you get *Trajectorium*: an institute for trajectories.
+
+The double meaning is intentional. A trajectory is a path through space and time, the route an object follows, the course a system traces, the chain of decisions an AI agent works through from observation to action. The word bridges classical Latin and contemporary AI in a single name, grounded in the city where the work happens.
+
+The metaphors run deeper than the etymology. The posts on this site argue that the most valuable trajectory in modern AI is the one from unstructured text, written by one generation of practitioners, for the benefit of the next, to training data for agents that carry that knowledge forward. A farming logbook written to train the next farmhand. A legal SOP written to train the next caseworker. A clinical note written for the next doctor on the ward. The knowledge was always meant to travel forward in time. What changed is who receives it at the other end.
+
+That trajectory, from human-readable to machine-learnable, from institutional memory to sovereign, energy-efficient AI that runs on infrastructure an organization actually controls, is the practical and intellectual concern this site exists to map.
+
+
+</div>
+
+---
+
+<div class="prose-block">
 
 ## AI in This Platform
 
@@ -110,5 +120,7 @@ This site is dedicated to the applications and possibilities of AI, and responsi
 - All texts were read and checked by a human for completeness, accuracy, and substance.
 - All academic references and external links were verified for correctness.
 - All claims, arguments, and scientific positions reflect the author's own knowledge and judgment.
+
+</div>
 
 </div>

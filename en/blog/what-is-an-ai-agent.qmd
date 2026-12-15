@@ -10,7 +10,7 @@ lang: en
 
 Ask ten people what an "AI agent" is and you'll get ten different answers, some confidently wrong. Part of the confusion is that the word isn't new. Part of it is that "agent" has quietly become a marketing label slapped on anything with a chat interface. This post cuts through that: what an agent actually is, why the idea failed in the 1990s, why it's working now, and what's actually inside one.
 
-![Infographic showing how agentic architectures improve a stand-alone LLM, the brain in a jar, with memory, tools and orchestration](https://trajectorium.ai/images/Brain_in_a_jar_LLM_to_Agents.jpg){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/Brain_in_a_jar_LLM_to_Agents.jpg){fig-alt="Infographic showing how agentic architectures improve a stand-alone LLM, the brain in a jar, with memory, tools and orchestration" fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 8 minutes*
 

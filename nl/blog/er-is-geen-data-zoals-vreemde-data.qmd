@@ -8,7 +8,7 @@ categories: [tekst-naar-actie]
 lang: nl
 ---
 
-![Een persoon die een enorme stapel papieren documenten beklimt](https://trajectorium.ai/images/whatIsGoodData.jpg){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/whatIsGoodData.jpg){fig-alt="Een persoon die een enorme stapel papieren documenten beklimt" fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 7 minuten*
 

@@ -11,11 +11,12 @@ toc: false
 
 <p class="section-intro">Slides are hosted on GitHub alongside the course tutorials. All PDFs open directly in your browser or can be downloaded.</p>
 
-<div class="slide-block">
+<input type="search" id="slide-filter" class="slide-filter" placeholder="Filter lectures, e.g. BERT or agents" aria-label="Filter lectures, e.g. BERT or agents">
 
-### Agentic Conversational Search
 
-<p class="course-meta">IRTM, DACS, Maastricht University, 2025&ndash;2026</p>
+<details class="slide-block">
+<summary><div class="slide-summary-text"><h3 class="slide-title">Agentic Conversational Search</h3><p class="course-meta">IRTM, DACS, Maastricht University, 2025&ndash;2026</p></div><span class="slide-count">11 PDFs</span></summary>
+<div class="slide-body">
 
 <table class="lecture-table">
 <tr><td class="lec-num">01</td><td class="lec-title">Introduction</td><td class="lec-link"><a href="https://github.com/TextMiningUM/IRTM-Student/blob/main/Course%20Materials/IRTM%2001%20Introduction%202025-2026.pdf" target="_blank">View PDF &rarr;</a></td></tr>
@@ -36,12 +37,11 @@ toc: false
 [Browse all files &rarr;](https://github.com/TextMiningUM/IRTM-Student/tree/main/Course%20Materials){target="_blank"}
 
 </div>
+</details>
 
-<div class="slide-block">
-
-### Advanced Natural Language Processing
-
-<p class="course-meta">ANLP, DACS, Maastricht University, 2026&ndash;2027</p>
+<details class="slide-block">
+<summary><div class="slide-summary-text"><h3 class="slide-title">Advanced Natural Language Processing</h3><p class="course-meta">ANLP, DACS, Maastricht University, 2026&ndash;2027</p></div><span class="slide-count">19 PDFs</span></summary>
+<div class="slide-body">
 
 <table class="lecture-table">
 <tr><td class="lec-num">01</td><td class="lec-title">The Problem with NLP</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Virtual%20Lecture%2001%20The%20Problems%20with%20NLP/ANLP_Lecture_01_The_Problem_with_NLP_2026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
@@ -68,5 +68,53 @@ toc: false
 [Browse all files &rarr;](https://github.com/TextMiningUM/ANLP-Student/tree/main/Course%20Materials){target="_blank"}
 
 </div>
+</details>
+
+<details class="slide-block">
+<summary><div class="slide-summary-text"><h3 class="slide-title">ANLP Discussion Sessions</h3><p class="course-meta">ANLP, DACS, Maastricht University, 2026&ndash;2027</p></div><span class="slide-count">13 PDFs</span></summary>
+<div class="slide-body">
+
+<table class="lecture-table">
+<tr><td class="lec-num">01</td><td class="lec-title">Introduction Tokenization</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2001%20Introduction%20Tokenization/ANLP%20Discussion%2001%20Introduction%20Lecture%2001%2002%20Tutorial%2001%202026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+<tr><td class="lec-num">02</td><td class="lec-title">Text and Document Representation</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2002%20Text%20and%20Document%20Representation/ANLP_Discussion_02_Text_RepresentationTutorial_02_2026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+<tr><td class="lec-num">03</td><td class="lec-title">Quantitative Measurements</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2003%20Quantitative%20Measurements/ANLP%20Discussion%2003%20Quantitative%20Measurements%20Tutorial%2003%202026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+<tr><td class="lec-num">04</td><td class="lec-title">Syntax Semantics Statistics</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2004%20Syntax%20Semantics%20Statistics/ANLP%20Discussion%2004%20Syntax%20Semantics%20Statistics%202026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+<tr><td class="lec-num">05</td><td class="lec-title">Transformers, Part 1a MHSA Architecture</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2005%20Transformers%20-%20Part%201a%20MHSA%20Architecture/ANLP%20Discussion%2005%20Transformers%20-%20Part%201a%20MHSA%20Architecture%202026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+<tr><td class="lec-num">06</td><td class="lec-title">Transformers, Part 1b MHSA Architecture</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2006%20Transformers%20-%20Part%201b%20MHSA%20Architecture/ANLP%20Discussion%2006%20Transformers%20-%20Part%201b%20MHSA%20Architecture%202026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+<tr><td class="lec-num">07</td><td class="lec-title">Transformers, Part 2 BERT GPT</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2007%20Transformers%20-%20Part%202%20BERT%20GPT/ANLP%20Discussion%2007%20Transformers%20BERT%20GPT%202026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+<tr><td class="lec-num">08</td><td class="lec-title">Transformers, Part 3 XAI Extra for Tutorials</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2008%20Transformers%20-%20Part%203%20XAI%20Extra%20for%20Tutorials/ANLP%20Discussion%2008%20XAI%20for%20NLP%20and%20Tutorials%202026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+<tr><td class="lec-num">09</td><td class="lec-title">Transformers, Part 4 Fine Tuning SFT RLHF Reasoning</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2009%20Transformers%20-%20Part%204%20Fine%20Tuning%20SFT%20RLHF%20Reasoning/ANLP%20Discussion%2009%20Fine-Tuning%20SFT%20RLHF%20Reasoning%202026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+<tr><td class="lec-num">10</td><td class="lec-title">Transformers, Part 5 Distillation Compression Pruning</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2010%20Transformers%20-%20Part%205%20Distillation%20Compression%20Pruning/ANLP%20Discussion%2010%20Distillation%20Compression%20Pruning%202026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+<tr><td class="lec-num">11</td><td class="lec-title">Speech and Multi-Modality</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2011%20Speech%20and%20Multi-Modality/ANLP%20Discussion%2011%20Speech%20and%20Multi-Modality%202026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+<tr><td class="lec-num">12</td><td class="lec-title">Agentic Models</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2012%20Agentic%20Models/ANLP%20Discussion%2012%20Agentic%20Models%202026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+<tr><td class="lec-num">13</td><td class="lec-title">Reflection Applications Exam Preparation</td><td class="lec-link"><a href="https://github.com/TextMiningUM/ANLP-Student/blob/main/Course%20Materials/Discussion%2013%20Refection%20Applications%20Exam%20Preparation/ANLP%20Discussion%2013%20Reflection%20Applications%20Exam%20Preparation%202026-2027.pdf" target="_blank">View PDF &rarr;</a></td></tr>
+</table>
+
+[Browse all files &rarr;](https://github.com/TextMiningUM/ANLP-Student/tree/main/Course%20Materials){target="_blank"}
 
 </div>
+</details>
+
+</div>
+
+```{=html}
+<script>
+(function () {
+  var input = document.getElementById('slide-filter');
+  if (!input) return;
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    document.querySelectorAll('details.slide-block').forEach(function (block) {
+      var any = false;
+      block.querySelectorAll('.lecture-table tr').forEach(function (row) {
+        var match = !q || row.textContent.toLowerCase().indexOf(q) > -1;
+        row.hidden = !match;
+        if (match) any = true;
+      });
+      block.hidden = q !== '' && !any;
+      if (q) block.open = any;
+    });
+  });
+})();
+</script>
+```

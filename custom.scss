@@ -15,19 +15,29 @@ $um-gray-600:   #4a5568;
 $um-gray-400:   #8a94a6;
 
 $primary:            $um-blue;
-$link-color:         $um-blue;
-$link-hover-color:   #003d78;
+$link-color:         $um-blue !default;
+$link-hover-color:   #003d78 !default;
 
 $font-family-sans-serif: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
 $font-size-base:     1rem;
 $headings-font-weight: 700;
 $line-height-base:   1.65;
 
-$body-bg:            #ffffff;
-$body-color:         #1a1a2e;
+$body-bg:            #ffffff !default;
+$body-color:         #1a1a2e !default;
 
 $navbar-bg:          $um-navy;
 $navbar-fg:          #ffffff;
+
+// Semantic colours: overridden in custom-dark.scss for the dark theme
+$heading-color: $um-navy        !default;
+$surface:       #ffffff         !default;
+$surface-alt:   $um-light       !default;
+$surface-pale:  $um-blue-pale   !default;
+$line:          $um-border      !default;
+$text-muted:    $um-gray-600    !default;
+$text-body-alt: #2d3748         !default;
+$code-bg:       #f7f9fc         !default;
 
 $border-radius:      10px;
 $card-border-radius: 12px;
@@ -73,45 +83,76 @@ $card-border-radius: 12px;
 
 #quarto-content .quarto-title-block,
 #title-block-header {
-  background: linear-gradient(135deg, $um-blue-pale 0%, $um-light 100%);
-  border-left: 5px solid $um-blue;
-  border-radius: 0 $card-border-radius $card-border-radius 0;
-  padding: 2rem 2rem 1.5rem;
-  margin-bottom: 2rem;
+  background: linear-gradient(135deg, $surface-pale 0%, rgba(0,0,0,0) 100%);
+  border: 1px solid $line;
+  border-radius: 16px;
+  padding: 2rem 2.25rem 1.75rem;
+  margin: 0.5rem 0 2rem;
+
+  // The homepage has no title: do not render an empty box
+  &:empty { display: none; }
 
   .title {
-    font-size: 2rem;
-    color: $um-navy;
-    margin-bottom: 0.4rem;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: $heading-color;
+    margin-bottom: 0.5rem;
   }
 
   .description {
-    color: $um-gray-600;
-    font-size: 1.05rem;
+    color: $text-muted;
+    font-size: 1.1rem;
+    max-width: 46rem;
+  }
+}
+
+// Author, date and reading time on one line (selectors match Quarto's own specificity)
+#title-block-header.quarto-title-block.default {
+  .quarto-title-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
+
+    // Only blog posts have meta items; other pages get no empty rule
+    &:has(> div) {
+      margin-top: 1.1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid $line;
+    }
+  }
+
+  .quarto-title-meta-heading {
+    margin-top: 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: $text-muted;
   }
 }
 
 // ── Headings ─────────────────────────────────────────────────────────────────
 
 h1, h2, h3, h4 {
-  color: $um-navy;
+  color: $heading-color;
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 h2 {
-  border-bottom: 2px solid $um-border;
-  padding-bottom: 0.4rem;
-  margin-top: 2rem;
+  border-bottom: 1px solid $line;
+  padding-bottom: 0.45rem;
+  margin-top: 2.75rem;
 }
 
 // ── Links ────────────────────────────────────────────────────────────────────
 
 a {
-  color: $um-blue;
+  color: $link-color;
   text-decoration: none;
 
   &:hover {
-    color: #003d78;
+    color: $link-hover-color;
     text-decoration: underline;
   }
 }
@@ -119,7 +160,7 @@ a {
 // ── Listing cards (blog / notebooks / slides) ─────────────────────────────
 
 .quarto-listing .card {
-  border: 1px solid $um-border;
+  border: 1px solid $line;
   border-top: 3px solid $um-blue;
   border-radius: $card-border-radius;
   overflow: hidden;
@@ -133,17 +174,17 @@ a {
   }
 
   .card-title a {
-    color: $um-navy;
+    color: $heading-color;
     font-weight: 700;
   }
 
-  .card-text { color: $um-gray-600; }
+  .card-text { color: $text-muted; }
 
   // Uniform thumbnails: same box for every post, cropped from the top
   .card-img-top {
     margin: 0;
-    background-color: $um-blue-pale;
-    border-bottom: 1px solid $um-border;
+    background-color: $surface-pale;
+    border-bottom: 1px solid $line;
   }
 
   img.thumbnail-image {
@@ -189,13 +230,13 @@ a {
   padding-left: 1rem;
 
   .sidebar-item-text, .nav-link {
-    color: #2d3748;
+    color: $text-body-alt;
     font-size: 0.9rem;
     border-radius: 6px;
     transition: color 0.2s, background 0.2s;
 
-    &:hover { color: $um-blue; background: $um-blue-pale; }
-    &.active { color: $um-blue; font-weight: 600; }
+    &:hover { color: $link-color; background: $surface-pale; }
+    &.active { color: $link-color; font-weight: 600; }
   }
 }
 
@@ -203,7 +244,7 @@ a {
 
 pre.sourceCode {
   border-left: 4px solid $um-blue;
-  background-color: #f7f9fc;
+  background-color: $code-bg;
   border-radius: 0 8px 8px 0;
 }
 
@@ -225,7 +266,7 @@ footer.footer {
 
 .btn-primary {
   background-color: $um-blue;
-  border-color: $um-blue;
+  border-color: $link-color;
   border-radius: 999px;
   padding: 0.55rem 1.4rem;
   font-weight: 600;
@@ -241,12 +282,22 @@ footer.footer {
 
 // ── Body max-width ────────────────────────────────────────────────────────
 
+// Full-bleed sections use 100vw, which includes the scrollbar: prevent sideways scrolling
+html, body { overflow-x: clip; }
+
 #quarto-content {
   max-width: 1100px;
   margin: 0 auto;
 }
 
 // ── Homepage hero ─────────────────────────────────────────────────────────
+
+// No gap between the navbar and the quote ticker
+#quarto-content:has(.quote-ticker),
+main.content:has(.quote-ticker) {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
 
 .hero-banner {
   position: relative;
@@ -296,14 +347,14 @@ footer.footer {
 // ── Diagram section ───────────────────────────────────────────────────────
 
 .diagram-section {
-  background: linear-gradient(180deg, $um-blue-pale 0%, $um-light 100%);
+  background: linear-gradient(180deg, $surface-pale 0%, $surface-alt 100%);
   padding: 2.25rem 2rem 2rem;
   text-align: center;
   margin-bottom: 2rem;
   width: 100vw;
   margin-left: calc(-50vw + 50%);
 
-  h2 { border: none; color: $um-navy; margin-bottom: 1rem; font-size: 1.15rem; }
+  h2 { border: none; color: $heading-color; margin-bottom: 1rem; font-size: 1.15rem; }
 
   img {
     max-width: 820px;
@@ -319,7 +370,7 @@ footer.footer {
   }
 
   .diagram-caption {
-    color: $um-gray-600;
+    color: $text-muted;
     font-style: italic;
     margin-top: 0.9rem;
     font-size: 0.88rem;
@@ -332,30 +383,84 @@ footer.footer {
 // ── Slide / lecture list ──────────────────────────────────────────────────────
 
 .slide-block {
-  border: 1px solid $um-border;
-  border-top: 4px solid $um-navy;
+  border: 1px solid $line;
+  border-top: 3px solid $um-blue;
   border-radius: $card-border-radius;
   padding: 2rem;
-  background: #fff;
-  margin-bottom: 2.5rem;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  background: $surface;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
 
   h3 {
-    color: $um-navy;
+    color: $heading-color;
     font-size: 1.2rem;
     border: none;
     margin-bottom: 0.25rem;
   }
 
   .course-meta {
-    color: $um-blue;
+    color: $link-color;
     font-size: 0.85rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0;
   }
 }
+
+// Collapsible course blocks on the slides page (native <details>, no script needed)
+details.slide-block {
+  padding: 0;
+
+  > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.75rem;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    &::after {
+      content: '\25BE';
+      font-size: 1.2rem;
+      color: $link-color;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &[open] > summary::after { transform: rotate(180deg); }
+
+  .slide-count {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: $text-muted;
+    white-space: nowrap;
+  }
+
+  .slide-body { padding: 0 1.75rem 1.5rem; }
+
+  .lecture-table { margin-top: 0.5rem; }
+}
+
+.slide-filter {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 0 1.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid $line;
+  border-radius: 999px;
+  background: $surface;
+  color: inherit;
+  font-size: 0.95rem;
+
+  &:focus-visible { outline: 3px solid $um-teal; outline-offset: 2px; }
+}
+
+.lecture-table tr[hidden] { display: none; }
 
 .lecture-table {
   width: 100%;
@@ -364,10 +469,10 @@ footer.footer {
   font-size: 0.95rem;
 
   tr {
-    border-bottom: 1px solid $um-border;
+    border-bottom: 1px solid $line;
 
     &:last-child { border-bottom: none; }
-    &:hover { background: $um-light; }
+    &:hover { background: $surface-alt; }
   }
 
   td {
@@ -376,12 +481,12 @@ footer.footer {
 
     &.lec-num {
       width: 2.5rem;
-      color: $um-blue;
+      color: $link-color;
       font-weight: 700;
       font-size: 0.85rem;
     }
 
-    &.lec-title { color: $um-navy; }
+    &.lec-title { color: $heading-color; }
 
     &.lec-link {
       width: 6rem;
@@ -398,12 +503,12 @@ footer.footer {
 }
 
 .coming-soon-block {
-  border: 1px dashed $um-border;
-  border-left: 5px solid $um-border;
+  border: 1px dashed $line;
+  border-left: 5px solid $line;
   border-radius: $card-border-radius;
   padding: 1.75rem 2rem;
-  background: $um-light;
-  color: $um-gray-600;
+  background: $surface-alt;
+  color: $text-muted;
   font-style: italic;
 }
 // ── Quote ticker (between navbar and hero) ────────────────────────────────
@@ -424,15 +529,15 @@ footer.footer {
 
 .quote-ticker-track {
   display: inline-block;
-  animation: ticker-scroll 90s linear infinite;
+  animation: ticker-scroll 120s linear infinite;
 
   span {
     margin: 0 2.5rem;
     opacity: 0.92;
 
     &::before {
-      content: '\2014\00A0';  /* em dash + space */
-      opacity: 0.5;
+      content: '\00B7\00A0';  /* middle dot + space */
+      opacity: 0.6;
     }
   }
   a {
@@ -444,7 +549,14 @@ footer.footer {
       text-decoration-color: rgba(255,255,255,0.5);
       opacity: 1;
     }
-  }}
+  }
+}
+
+// Stop the ticker while the visitor reads or tabs to a quote
+.quote-ticker:hover .quote-ticker-track,
+.quote-ticker:focus-within .quote-ticker-track {
+  animation-play-state: paused;
+}
 
 @keyframes ticker-scroll {
   0%   { transform: translateX(0); }
@@ -506,12 +618,12 @@ footer.footer {
 // ── Course cards (notebooks / tutorials section) ────────────────────────
 
 .course-card {
-  border: 1px solid $um-border;
+  border: 1px solid $line;
   border-left: 5px solid $um-blue;
   border-radius: 0 $card-border-radius $card-border-radius 0;
   padding: 2rem;
   height: 100%;
-  background: #fff;
+  background: $surface;
   transition: box-shadow 0.25s, transform 0.25s, border-left-color 0.25s;
 
   &:hover {
@@ -521,14 +633,14 @@ footer.footer {
   }
 
   h3 {
-    color: $um-navy;
+    color: $heading-color;
     font-size: 1.25rem;
     margin-bottom: 0.25rem;
     border: none;
   }
 
   .course-meta {
-    color: $um-blue;
+    color: $link-color;
     font-size: 0.85rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -536,14 +648,14 @@ footer.footer {
     margin-bottom: 1rem;
   }
 
-  p { color: $um-gray-600; line-height: 1.7; }
+  p { color: $text-muted; line-height: 1.7; }
 
   .course-tags {
     margin: 1rem 0;
     font-size: 0.85rem;
-    color: $um-gray-600;
+    color: $text-muted;
 
-    strong { color: $um-navy; }
+    strong { color: $heading-color; }
   }
 
   .btn-primary { margin-top: 0.5rem; }
@@ -551,7 +663,7 @@ footer.footer {
 
 .section-intro {
   max-width: 720px;
-  color: $um-gray-600;
+  color: $text-muted;
   font-size: 1.05rem;
   margin-bottom: 2rem;
 }
@@ -559,12 +671,12 @@ footer.footer {
 // ── Feature cards grid ────────────────────────────────────────────────────
 
 .feature-card {
-  border: 1px solid $um-border;
-  border-top: 4px solid $um-blue;
+  border: 1px solid $line;
+  border-top: 3px solid $um-blue;
   border-radius: $card-border-radius;
   padding: 1.75rem;
   height: 100%;
-  background: #fff;
+  background: $surface;
   transition: box-shadow 0.25s, transform 0.25s, border-top-color 0.25s;
 
   &:hover {
@@ -580,8 +692,8 @@ footer.footer {
     width: 44px;
     height: 44px;
     border-radius: 999px;
-    background: $um-blue-pale;
-    color: $um-blue;
+    background: $surface-pale;
+    color: $link-color;
     font-size: 1.3rem;
     margin-bottom: 1rem;
     transition: background 0.25s, color 0.25s;
@@ -593,13 +705,13 @@ footer.footer {
   }
 
   h3 {
-    color: $um-navy;
+    color: $heading-color;
     font-size: 1.15rem;
     margin-bottom: 0.75rem;
     border: none;
   }
 
-  p { color: $um-gray-600; font-size: 0.95rem; }
+  p { color: $text-muted; font-size: 0.95rem; }
 
   a {
     font-weight: 600;
@@ -607,16 +719,208 @@ footer.footer {
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
+
+  // Link lists ("Start here") read better in normal case
+  ul {
+    padding-left: 1.1rem;
+    margin-bottom: 0;
+
+    li { margin-bottom: 0.55rem; }
+
+    a {
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.95rem;
+    }
+  }
 }
 
 // ── Blog hero image ─────────────────────────────────────────────────────
 
+// Full column width; tall or square images are shown whole inside a tinted frame
 .blog-hero-image {
-  max-width: 720px;
+  display: block;
   width: 100%;
-  margin: 1.5rem 0;
+  max-width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  margin: 0 auto;
+  background-color: $surface-alt;
+  border: 1px solid $line;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(29,45,62,0.08);
+}
+
+.quarto-figure:has(.blog-hero-image) { margin: 0 0 2rem; }
+
+// ── Layout helpers (Quarto's Bootstrap build has no .row / .col-md-* classes) ─
+
+.card-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.5rem 0 2.5rem;
+  grid-template-columns: 1fr;
+
+  &.cols-2 { @media (min-width: 768px) { grid-template-columns: repeat(2, 1fr); } }
+  &.cols-3 { @media (min-width: 768px) { grid-template-columns: repeat(3, 1fr); } }
+
+  > * { min-width: 0; }
+}
+
+.split-layout {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+
+  @media (min-width: 992px) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+}
+
+.stat-row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  margin: 0.5rem 0 2rem;
+
+  @media (min-width: 576px) { grid-template-columns: repeat(3, 1fr); }
+
+  .stat {
+    border: 1px solid $line;
+    border-radius: $card-border-radius;
+    padding: 1rem 1.25rem;
+    background: $surface;
+
+    .stat-value {
+      display: block;
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: $link-color;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.85rem;
+      color: $text-muted;
+      margin-top: 0.25rem;
+    }
+  }
+}
+
+.section-heading {
+  margin-top: 3rem;
+  margin-bottom: 0.25rem;
+}
+
+.prose-block { max-width: 52rem; }
+
+.about-aside .slide-block {
+  padding: 1.5rem;
+
+  h3 { font-size: 1.05rem; margin-top: 0.5rem; }
+
+  p, li { font-size: 0.95rem; color: $text-body-alt; }
+}
+
+.btn-outline-primary {
+  border-radius: 999px;
+  padding: 0.5rem 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: $link-color;
+  border-color: $link-color;
+
+  &:hover {
+    background-color: $um-blue;
+    border-color: $um-blue;
+    color: #fff;
+  }
+}
+
+.hero-banner .hero-audience {
+  color: rgba(255,255,255,0.62);
+  font-size: 0.95rem;
+  margin: -0.9rem auto 1.5rem;
+}
+
+// ── Post cards (generated by scripts/postprocess_site.py: Latest articles, Read next) ──
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid $line;
+  border-top: 3px solid $um-blue;
   border-radius: $card-border-radius;
-  box-shadow: 0 10px 28px rgba(29,45,62,0.12);
+  overflow: hidden;
+  background: $surface;
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-top-color 0.25s ease;
+
+  &:hover {
+    box-shadow: 0 10px 28px rgba(0,91,172,0.14);
+    transform: translateY(-3px);
+    border-top-color: $um-teal;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    object-position: center top;
+    background: $surface-alt;
+  }
+
+  .post-card-body { padding: 1rem 1.25rem 1.25rem; }
+
+  .post-card-cat {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $link-color;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 0.25rem 0 0.4rem;
+    border: none;
+    color: $heading-color;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: $text-muted;
+  }
+
+  // Diagrams and text-heavy graphics are shown whole, not cropped
+  img[src*="Adversarial."],
+  img[src*="Bias."],
+  img[src*="Distillation."],
+  img[src*="Multi-Agent%20header."],
+  img[src*="NLPFinallyWorks."],
+  img[src*="ReasoningTripletoQuintuple."],
+  img[src*="SovereignAgent."],
+  img[src*="XAIDarpa."] {
+    object-fit: contain;
+    object-position: center;
+    background-color: #fff;
+    padding: 0.5rem;
+  }
+
+  img[src*="whatIsGoodData."] { object-position: center 55%; }
+}
+
+.read-next {
+  margin: 3.5rem 0 1rem;
+  padding-top: 0.5rem;
+
+  h2 { margin-top: 0; }
 }
 
 // Wide display formulas scroll inside their own box instead of widening the page on small screens.

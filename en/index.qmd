@@ -27,9 +27,53 @@ toc: false
 
 <p class="hero-subtitle">Research, tutorials, and applied cases on AI agents and energy-efficient sovereign architectures.</p>
 
+<p class="hero-audience">For CTOs, researchers, and students who want AI agents they can own, explain, and afford.</p>
+
 [Explore the Blog &rarr;](blog/index.qmd){.btn .btn-primary .me-2}
 [Tutorials &amp; Notebooks](notebooks/index.qmd){.btn .btn-outline-light}
 :::
+
+<div class="container py-3">
+
+## Latest articles
+
+<div id="latest-posts"></div>
+
+[All articles &rarr;](blog/index.qmd){.btn .btn-outline-primary}
+
+## Start here
+
+<div class="card-grid cols-3">
+<div class="feature-card">
+
+### Understand agents
+
+- [What Is an AI Agent?](blog/what-is-an-ai-agent.qmd)
+- [From Think Step by Step to Thinking Models](blog/from-think-step-by-step-to-thinking-models.qmd)
+- [Twenty Years of Experience, Zero Days of Memory](blog/twenty-years-of-experience-zero-days-of-memory.qmd)
+
+</div>
+<div class="feature-card">
+
+### Sovereign and efficient AI
+
+- [Why Europe Needs Its Own AI Models and Infrastructure](blog/why-europe-needs-sovereign-ai.qmd)
+- [How to Build a Sovereign AI Agent for Your Organization](blog/building-sovereign-ai-agents.qmd)
+- [Pruning, Quantization, and Distillation: Shrinking LLMs](blog/pruning-quantization-distillation.qmd)
+
+</div>
+<div class="feature-card">
+
+### Govern and deploy
+
+- [Governing the Autonomous Organization: Who Is Accountable?](blog/governing-the-autonomous-organization.qmd)
+- [The Institutional Moat: Why CTOs Can't Stop at Prompts](blog/the-institutional-moat.qmd)
+- [Adoption Is Not ROI: Why a Small Model You Own Pays Back](blog/adoption-is-not-roi.qmd)
+
+</div>
+</div>
+
+</div>
 
 ::: {.diagram-section}
 ## Components of an AI Agent
@@ -49,8 +93,8 @@ The central conviction is that the most important problems in agentic AI are not
 
 We publish accessible deep-dives, hands-on tutorials, and annotated lecture slides grounded in current research.
 
-<div class="row g-4 mt-2">
-<div class="col-md-4"><div class="feature-card">
+<div class="card-grid cols-3">
+<div class="feature-card">
 
 <i class="bi bi-journal-text card-icon"></i>
 
@@ -60,19 +104,19 @@ In-depth articles on AI architectures, agent frameworks, reasoning patterns, and
 
 [Read articles &rarr;](blog/index.qmd)
 
-</div></div>
-<div class="col-md-4"><div class="feature-card">
+</div>
+<div class="feature-card">
 
 <i class="bi bi-code-slash card-icon"></i>
 
-### Tutorials & Notebooks
+### Tutorials &amp; Notebooks
 
 Hands-on Jupyter notebooks: build agents from scratch, connect tools via APIs, and explore retrieval-augmented generation.
 
 [Open notebooks &rarr;](notebooks/index.qmd)
 
-</div></div>
-<div class="col-md-4"><div class="feature-card">
+</div>
+<div class="feature-card">
 
 <i class="bi bi-easel2 card-icon"></i>
 
@@ -82,39 +126,7 @@ Lecture slides used in teaching, openly available for reuse and adaptation in yo
 
 [View slides &rarr;](slides/index.qmd)
 
-</div></div>
 </div>
-
-## Start here
-
-<div class="row g-4 mt-2">
-<div class="col-md-4"><div class="feature-card">
-
-### Understand agents
-
-- [What Is an AI Agent?](blog/what-is-an-ai-agent.qmd)
-- [From Think Step by Step to Thinking Models](blog/from-think-step-by-step-to-thinking-models.qmd)
-- [Twenty Years of Experience, Zero Days of Memory](blog/twenty-years-of-experience-zero-days-of-memory.qmd)
-
-</div></div>
-<div class="col-md-4"><div class="feature-card">
-
-### Sovereign and efficient AI
-
-- [Why Europe Needs Its Own AI Models and Infrastructure](blog/why-europe-needs-sovereign-ai.qmd)
-- [How to Build a Sovereign AI Agent for Your Organization](blog/building-sovereign-ai-agents.qmd)
-- [Pruning, Quantization, and Distillation: Shrinking LLMs](blog/pruning-quantization-distillation.qmd)
-
-</div></div>
-<div class="col-md-4"><div class="feature-card">
-
-### Govern and deploy
-
-- [Governing the Autonomous Organization: Who Is Accountable?](blog/governing-the-autonomous-organization.qmd)
-- [The Institutional Moat: Why CTOs Can't Stop at Prompts](blog/the-institutional-moat.qmd)
-- [Adoption Is Not ROI: Why a Small Model You Own Pays Back](blog/adoption-is-not-roi.qmd)
-
-</div></div>
 </div>
 
 </div>

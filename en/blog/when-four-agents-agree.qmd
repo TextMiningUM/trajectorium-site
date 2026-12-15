@@ -8,7 +8,7 @@ categories: [text-to-action, fundamentals]
 lang: en
 ---
 
-![Comic-style infographic titled When four agents agree: consensus, equilibrium, or just politeness](https://trajectorium.ai/images/MultiAgent.webp){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/MultiAgent.webp){fig-alt="Comic-style infographic titled When four agents agree: consensus, equilibrium, or just politeness" fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 20 minutes*
 

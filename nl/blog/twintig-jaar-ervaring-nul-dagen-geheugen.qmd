@@ -8,7 +8,7 @@ categories: [fundamenten, tekst-naar-actie]
 lang: nl
 ---
 
-![Een ervaren medewerker die documenten leest naast een AI-robot die bedrijfsgeheugen vastlegt](https://trajectorium.ai/images/CorporateMemory.webp){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/CorporateMemory.webp){fig-alt="Een ervaren medewerker die documenten leest naast een AI-robot die bedrijfsgeheugen vastlegt" fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 29 minuten*
 

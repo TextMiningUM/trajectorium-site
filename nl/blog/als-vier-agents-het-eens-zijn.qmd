@@ -8,7 +8,7 @@ categories: [tekst-naar-actie, fundamenten]
 lang: nl
 ---
 
-![Stripverhaal-infographic getiteld When four agents agree: consensus, evenwicht of gewoon beleefdheid](https://trajectorium.ai/images/MultiAgent.webp){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/MultiAgent.webp){fig-alt="Stripverhaal-infographic getiteld When four agents agree: consensus, evenwicht of gewoon beleefdheid" fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 21 minuten*
 

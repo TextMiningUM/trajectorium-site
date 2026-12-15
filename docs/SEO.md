@@ -40,6 +40,22 @@ Runs in the GitHub Action after both `quarto render` steps. It adds to every ren
 
 The script is idempotent (it can be run twice) and uses only the Python standard library.
 
+It also changes the page layout (not only SEO):
+
+- **Blog posts**: the hero image is moved directly under the title block, the "Estimated reading time" line is moved into the title block meta (author, date, reading time on one line), and a "Read next" / "Lees verder" block with the two most related posts (shared categories, newest first) is added at the end.
+- **Homepage**: the empty `<div id="latest-posts"></div>` placeholder in both `index.qmd` files is replaced by the three newest posts.
+- **Language switch**: the EN/NL link in the navbar points to the translated page instead of the other homepage.
+
+Keep the "Estimated reading time" line and the `<div id="latest-posts">` placeholder in the sources; the script depends on them.
+
+### Layout and theme
+
+- `custom.scss` uses semantic colour variables (`$surface`, `$line`, `$heading-color`, ...). `custom-dark.scss` overrides them for the dark theme (`theme.light` / `theme.dark` in both `_quarto.yml` files). Use these variables, never hard-coded colours, in new rules.
+- Quarto's Bootstrap build has no `.row` / `.col-md-*` classes. Use `.card-grid cols-2|cols-3`, `.split-layout` and `.stat-row` from `custom.scss`.
+- Do not use `<aside>` in content: Quarto moves it to the margin column.
+- Blog images use `{fig-alt="..."}` in the attributes (an empty `![]()` with `fig-alt`), so the alt text is not rendered as a visible caption.
+- The slides page uses `<details class="slide-block">` blocks and a small filter script; new courses follow the same pattern.
+
 ### Other pieces
 
 - `404.html` (repo root) is copied to `_publish/` by the workflow. It has `noindex`.
@@ -63,7 +79,7 @@ These rules are also in `.github/copilot-instructions.md`.
 ### Images
 
 - Stored in the root `images/` folder only.
-- **Alt text is mandatory** for every image: `![Description of what is shown](https://trajectorium.ai/images/file.jpg){...}`. Describe the content, not "image of". Write the alt text in the language of the page (EN and NL).
+- **Alt text is mandatory** for every image. For blog images use `![](https://trajectorium.ai/images/file.jpg){fig-alt="Description of what is shown" fig-align="center" .blog-hero-image}` (a caption-free alt text). Describe the content, not "image of". Write the alt text in the language of the page (EN and NL).
 - Run `python scripts/optimize_images.py` after adding images. It caps the longest side at 1600 px, converts large opaque PNGs to JPG (quality 88) and rewrites all references. Target: under 400 KB per image.
 - Do not add `.heic` or other non-web formats to `images/`.
 

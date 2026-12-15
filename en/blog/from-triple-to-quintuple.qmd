@@ -8,15 +8,13 @@ categories: [text-to-action, fundamentals]
 lang: en
 ---
 
+![](https://trajectorium.ai/images/ReasoningTripletoQuintuple.png){fig-alt="Circular diagram of the scientific method: observation, question, hypothesis, experiment, analysis and conclusion" fig-align="center" .blog-hero-image}
+
 *Estimated reading time: 9 minutes*
 
 The idea that experience can be distilled into training data is not new. In reinforcement learning, the canonical unit is the **triple**: a state the agent observed, an action it took, and the reward it received. In the logbook posts on this site, that maps cleanly onto a farmhand's notation: weather conditions, intervention applied, outcome recorded. The triple is honest, minimal, and captures enough to teach a model to reproduce a known good decision.
 
 But reproducing known good decisions is not the same as reasoning well in novel situations. And two dimensions that are routinely present in the head of an experienced practitioner, almost never make it into the written record.
-
-![Circular diagram of the scientific method: observation, question, hypothesis, experiment, analysis and conclusion](https://trajectorium.ai/images/ReasoningTripletoQuintuple.png){fig-align="center" .blog-hero-image}
-
-*Estimated reading time: 9 minutes*
 
 ## What the Triple Gets Right, and What It Leaves Out
 

@@ -8,7 +8,7 @@ categories: [enterprise-strategie, governance]
 lang: nl
 ---
 
-![Stripverhaal-infographic over waarom adoptie geen ROI is en een klein model dat je zelf bezit zich sneller terugverdient](https://trajectorium.ai/images/AdoptionIsNotROI.jpg){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/AdoptionIsNotROI.jpg){fig-alt="Stripverhaal-infographic over waarom adoptie geen ROI is en een klein model dat je zelf bezit zich sneller terugverdient" fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 12 minuten*
 

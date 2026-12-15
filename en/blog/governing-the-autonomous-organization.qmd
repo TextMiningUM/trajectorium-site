@@ -12,7 +12,7 @@ After roughly forty years of "AI is almost there," it's finally there. Chess in 
 
 This isn't a hypothetical for a future board meeting. It's already the operating reality in places that have gone furthest with agentic AI, including, perhaps surprisingly, the US Navy.
 
-![Boardroom with a large conference table and a central AI display overlooking a harbour](https://trajectorium.ai/images/GovernanceAIOrganization.jpg){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/GovernanceAIOrganization.jpg){fig-alt="Boardroom with a large conference table and a central AI display overlooking a harbour" fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 9 minutes*
 

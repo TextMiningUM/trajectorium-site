@@ -10,7 +10,7 @@ lang: en
 
 Natural language processing has been "almost working" for roughly fifty years. Every generation of researchers solved a real problem and ran headlong into a new one. Transformers are the first architecture that doesn't just solve the next problem in line, they finally take on every layer of language at once, and derive all of it from exposure to data rather than from a human writing it down. Understanding why requires walking through what came before, because the contrast is the whole story.
 
-![Timeline from 1950 to 2020 of natural language processing, from logic and grammars to statistics, neural networks and deep learning](https://trajectorium.ai/images/NLPFinallyWorks.jpg){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/NLPFinallyWorks.jpg){fig-alt="Timeline from 1950 to 2020 of natural language processing, from logic and grammars to statistics, neural networks and deep learning" fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 8 minutes*
 

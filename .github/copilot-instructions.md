@@ -59,7 +59,7 @@ lang: en                    # or nl
 After the YAML frontmatter, include the image (if present) and immediately after it the reading time estimate. **Every image needs descriptive alt text** in the language of the page:
 
 ```markdown
-![Description of what the image shows](https://trajectorium.ai/images/<filename>){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/<filename>){fig-alt="Description of what the image shows" fig-align="center" .blog-hero-image}
 
 *Estimated reading time: X minutes*   <!-- EN -->
 *Geschatte leestijd: X minuten*       <!-- NL -->
@@ -99,7 +99,7 @@ Every blog post must include a `**Key papers**` / `**Kernpublicaties**` section 
 ## Rule: SEO checklist for all new content
 Full background is in `docs/SEO.md`. For every new or changed page or blog post (EN and NL):
 1. **Metadata**: `title` max 60 characters, `description` 120-160 characters, absolute `image` URL (see frontmatter rule above).
-2. **Alt text**: every image has descriptive alt text in the page language. Never write `![](...)`.
+2. **Alt text**: every image has descriptive alt text in the page language, written as `fig-alt="..."` for blog images (this avoids a visible caption). Never leave an image without alt text.
 3. **Images**: store in root `images/`, then run `python scripts/optimize_images.py` (max 1600 px, converts large PNGs to JPG, rewrites references). Keep each image under 400 KB. Do not add `.heic` files.
 4. **Headings**: one H1 (the title), then H2/H3 in order without skipping levels.
 5. **Internal links**: at least 2 inline links to related posts, plus the "Further reading" section (3-6 links) and back-links from 2-4 related posts.
@@ -110,9 +110,12 @@ Full background is in `docs/SEO.md`. For every new or changed page or blog post 
 10. When the SEO setup itself changes (new script, new rule, new schema type), update `docs/SEO.md` in the same commit.
 
 ## Rule: styling
-- Theme file: `custom.scss` at repo root.
-- Both `_quarto.yml` files reference it as `../custom.scss` under `format.html.theme`.
-- Always update `custom.scss` for visual changes; never add inline `<style>` blocks.
+- Theme files: `custom.scss` (light, plus all rules) and `custom-dark.scss` (dark colour overrides) at repo root.
+- Both `_quarto.yml` files reference them under `format.html.theme` (`light` and `dark`).
+- Always update `custom.scss` for visual changes; never add inline `<style>` blocks. Use the semantic colour variables (`$surface`, `$line`, `$heading-color`, `$text-muted`, ...), not hard-coded colours, so dark mode keeps working.
+- Quarto's Bootstrap build has no `.row` / `.col-md-*`: use `.card-grid cols-2|cols-3`, `.split-layout` and `.stat-row`. Never use `<aside>` in content.
+- `scripts/postprocess_site.py` also restructures blog posts (hero under the title, reading time in the title meta, "Read next" block) and fills the homepage `<div id="latest-posts">`. Keep the reading-time line and that placeholder in the sources.
+- Check layout changes in a local build (`quarto render` in `en/` and `nl/`, then `python scripts/postprocess_site.py`) in both light and dark mode.
 
 ## Rule: no emoji
 Never use emoji or emoticons in any `.qmd` content file, page titles, navigation labels, card headings, or button text. Plain text and Unicode symbols (→) are allowed.

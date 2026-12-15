@@ -9,6 +9,22 @@ website:
   site-url: "https://trajectorium.ai/nl"
   open-graph: true
   twitter-card: true
+  page-footer:
+    left: "© 2026 Trajectorium. Prof. dr. ir. Jan Scholtes, Universiteit Maastricht."
+    center:
+      - text: "Blog"
+        href: blog/index.qmd
+      - text: "Slides"
+        href: slides/index.qmd
+      - text: "Over"
+        href: about.qmd
+    right:
+      - icon: linkedin
+        href: "https://www.linkedin.com/in/jscholtes/"
+        aria-label: "LinkedIn"
+      - icon: rss
+        href: blog/index.xml
+        aria-label: "RSS-feed"
   navbar:
     left:
       - text: "Home"
@@ -30,9 +46,15 @@ website:
 format:
   html:
     canonical-url: true
+    respect-user-color-scheme: true
     theme:
-      - cosmo
-      - ../custom.scss
+      light:
+        - cosmo
+        - ../custom.scss
+      dark:
+        - cosmo
+        - ../custom.scss
+        - ../custom-dark.scss
     toc: true
     reading-time: true
     code-fold: true

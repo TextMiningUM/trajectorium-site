@@ -27,9 +27,53 @@ toc: false
 
 <p class="hero-subtitle">Onderzoek, tutorials en toepassingen rondom AI-agents en energiezuinige soevereine architecturen.</p>
 
+<p class="hero-audience">Voor CTO's, onderzoekers en studenten die AI-agents willen bezitten, kunnen uitleggen en kunnen betalen.</p>
+
 [Lees de blog &rarr;](blog/index.qmd){.btn .btn-primary .me-2}
 [Tutorials &amp; Notebooks](notebooks/index.qmd){.btn .btn-outline-light}
 :::
+
+<div class="container py-3">
+
+## Nieuwste artikelen
+
+<div id="latest-posts"></div>
+
+[Alle artikelen &rarr;](blog/index.qmd){.btn .btn-outline-primary}
+
+## Begin hier
+
+<div class="card-grid cols-3">
+<div class="feature-card">
+
+### Agents begrijpen
+
+- [Wat is een AI-agent?](blog/wat-is-een-ai-agent.qmd)
+- [Van *think step by step* naar *reasoning models*](blog/van-think-step-by-step-naar-reasoning-models.qmd)
+- [Twintig jaar ervaring, nul dagen geheugen](blog/twintig-jaar-ervaring-nul-dagen-geheugen.qmd)
+
+</div>
+<div class="feature-card">
+
+### Soevereine en efficiënte AI
+
+- [Waarom Europa eigen AI-modellen nodig heeft](blog/waarom-europa-eigen-ai-modellen-nodig-heeft.qmd)
+- [Een soevereine AI-agent bouwen voor jouw organisatie](blog/een-soevereine-ai-agent-bouwen.qmd)
+- [Pruning, quantization en distillation: LLM's verkleinen](blog/pruning-quantization-distillation.qmd)
+
+</div>
+<div class="feature-card">
+
+### Besturen en inzetten
+
+- [Het autonome bedrijf besturen: wie is verantwoordelijk?](blog/het-autonome-bedrijf-besturen.qmd)
+- [De institutionele slotgracht: meer dan prompts alleen](blog/de-institutionele-slotgracht.qmd)
+- [Adoptie is geen ROI: een klein eigen model loont sneller](blog/adoptie-is-geen-roi.qmd)
+
+</div>
+</div>
+
+</div>
 
 ::: {.diagram-section}
 ## Componenten van een AI-agent
@@ -49,8 +93,8 @@ De centrale overtuiging is dat de belangrijkste problemen in agentic AI niet tec
 
 We publiceren toegankelijke verdiepingsartikelen, praktische tutorials en geannoteerde collegeslides op basis van actueel onderzoek.
 
-<div class="row g-4 mt-2">
-<div class="col-md-4"><div class="feature-card">
+<div class="card-grid cols-3">
+<div class="feature-card">
 
 <i class="bi bi-journal-text card-icon"></i>
 
@@ -60,19 +104,19 @@ Uitgebreide artikelen over AI-architecturen, agent-frameworks, redeneerpatronen 
 
 [Lees artikelen &rarr;](blog/index.qmd)
 
-</div></div>
-<div class="col-md-4"><div class="feature-card">
+</div>
+<div class="feature-card">
 
 <i class="bi bi-code-slash card-icon"></i>
 
-### Tutorials & Notebooks
+### Tutorials &amp; Notebooks
 
 Praktische Jupyter-notebooks: bouw agents van de grond af, koppel tools via API's en verken retrieval-augmented generation.
 
 [Open notebooks &rarr;](notebooks/index.qmd)
 
-</div></div>
-<div class="col-md-4"><div class="feature-card">
+</div>
+<div class="feature-card">
 
 <i class="bi bi-easel2 card-icon"></i>
 
@@ -82,39 +126,7 @@ College-slides gebruikt in het onderwijs, vrij beschikbaar voor hergebruik en aa
 
 [Bekijk slides &rarr;](slides/index.qmd)
 
-</div></div>
 </div>
-
-## Begin hier
-
-<div class="row g-4 mt-2">
-<div class="col-md-4"><div class="feature-card">
-
-### Agents begrijpen
-
-- [Wat is een AI-agent?](blog/wat-is-een-ai-agent.qmd)
-- [Van *think step by step* naar *reasoning models*](blog/van-think-step-by-step-naar-reasoning-models.qmd)
-- [Twintig jaar ervaring, nul dagen geheugen](blog/twintig-jaar-ervaring-nul-dagen-geheugen.qmd)
-
-</div></div>
-<div class="col-md-4"><div class="feature-card">
-
-### Soevereine en efficiënte AI
-
-- [Waarom Europa eigen AI-modellen nodig heeft](blog/waarom-europa-eigen-ai-modellen-nodig-heeft.qmd)
-- [Een soevereine AI-agent bouwen voor jouw organisatie](blog/een-soevereine-ai-agent-bouwen.qmd)
-- [Pruning, quantization en distillation: LLM's verkleinen](blog/pruning-quantization-distillation.qmd)
-
-</div></div>
-<div class="col-md-4"><div class="feature-card">
-
-### Besturen en inzetten
-
-- [Het autonome bedrijf besturen: wie is verantwoordelijk?](blog/het-autonome-bedrijf-besturen.qmd)
-- [De institutionele slotgracht: meer dan prompts alleen](blog/de-institutionele-slotgracht.qmd)
-- [Adoptie is geen ROI: een klein eigen model loont sneller](blog/adoptie-is-geen-roi.qmd)
-
-</div></div>
 </div>
 
 </div>

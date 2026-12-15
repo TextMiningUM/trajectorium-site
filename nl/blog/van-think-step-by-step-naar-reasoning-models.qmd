@@ -8,7 +8,7 @@ categories: [fundamenten, tekst-naar-actie]
 lang: nl
 ---
 
-![Infographic getiteld How LLMs learned to reason: van autocomplete naar diep nadenken](https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp){fig-alt="Infographic getiteld How LLMs learned to reason: van autocomplete naar diep nadenken" fig-align="center" .blog-hero-image}
 
 *Geschatte leestijd: 28 minuten*
 
@@ -161,7 +161,7 @@ Zes jaar, op volgorde:
 
 Hetzelfde verhaal in vier panelen:
 
-![Stripverhaal-infographic over hoe taalmodellen leerden redeneren, van next-token prediction naar chain of thought en search](https://trajectorium.ai/images/Reasoning.webp){fig-align="center" width="60%"}
+![](https://trajectorium.ai/images/Reasoning.webp){fig-alt="Stripverhaal-infographic over hoe taalmodellen leerden redeneren, van next-token prediction naar chain of thought en search" fig-align="center" width="60%"}
 
 ## Waarom sommige modellen kunnen redeneren en andere niet
 

@@ -8,7 +8,7 @@ categories: [fundamentals, text-to-action]
 lang: en
 ---
 
-![Infographic titled How LLMs learned to reason: from autocomplete to deep thought](https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp){fig-align="center" .blog-hero-image}
+![](https://trajectorium.ai/images/Reasoning%20LLMs%20Blog%20Header.webp){fig-alt="Infographic titled How LLMs learned to reason: from autocomplete to deep thought" fig-align="center" .blog-hero-image}
 
 *Estimated reading time: 28 minutes*
 
@@ -161,7 +161,7 @@ Six years, in order:
 
 The same story in four panels:
 
-![Comic-style infographic on how LLMs learned to reason, from next-token prediction to chain of thought and search](https://trajectorium.ai/images/Reasoning.webp){fig-align="center" width="60%"}
+![](https://trajectorium.ai/images/Reasoning.webp){fig-alt="Comic-style infographic on how LLMs learned to reason, from next-token prediction to chain of thought and search" fig-align="center" width="60%"}
 
 ## Why Some Models Can Reason and Others Cannot
 
