@@ -1,0 +1,495 @@
+---
+title: "Twenty years of experience, zero days of memory: what an AI agent needs to remember"
+description: "A language model forgets everything when the prompt ends. An agent cannot. The five kinds of memory an agent needs, and why the most valuable knowledge ends up in the ranking."
+date: 2026-11-01
+author: "Jan Scholtes"
+image: "https://trajectorium.ai/images/CorporateMemory.webp"
+categories: [fundamentals, text-to-action]
+lang: en
+---
+
+![](https://trajectorium.ai/images/CorporateMemory.webp){fig-align="center" .blog-hero-image}
+
+*Estimated reading time: 29 minutes*
+
+*A language model forgets everything when the prompt ends. An agent that has to do real work cannot. This post explains the five kinds of memory an agentic system needs, what each one solves, how to tune it, and where the most valuable knowledge in an organization actually ends up: not in the documents, but in the ranking.*
+
+Every organization has someone who has been there for twenty years. Ask her a question and she does not search the archive. She knows which of five plausible documents is the one that applies. She knows the 2019 procedure was replaced, that the exception for one client is written down nowhere, and that the answer in the manual is correct but never used in practice.
+
+Now put an AI agent next to her. It has read more than she ever will. And every morning it starts with no memory of yesterday, no idea which document is the right one, and no sense of how the work is done here.
+
+The gap between the two is not intelligence. It is memory. The argument of this post:
+
+- **Memory is what turns a language model into an agent.** Without it there is no state, no plan and no learning from mistakes.
+- **Memory is five different things**, each with its own technology, its own failure and its own tuning knobs.
+- **The most valuable part of an expert's experience is a judgment about relevance.** It can be captured as question-and-answer pairs and trained into a reranker. That is where twenty years of experience can live in a machine.
+
+## Why an Agent Without Memory Is Not an Agent
+
+A stand-alone language model is stateless. Its weights are fixed, and the only thing it can condition on is the text in its context window. Once the prompt ends, it forgets everything.
+
+That causes four familiar problems:
+
+- **Knowledge cut-off.** The model knows nothing after its training date, and nothing that was never public: your contracts, your tickets, your procedures.
+- **Hallucination.** When it lacks a fact it produces a plausible one.
+- **A limited window.** Long conversations and large documents push earlier details out.
+- **No memory of mistakes.** If it gets something wrong, it does not know, and it will do the same thing tomorrow.
+
+An [agent](what-is-an-ai-agent.qmd) is a model in a loop: decide the next step, act, observe the result, verify, repeat. Every part of that loop depends on memory. The observation has to be stored somewhere. The goal set at the start has to survive step forty. The mistake made last week has to be available this week.
+
+For an agent, the context window is its state. Clear the window and the agent has no past, no plan and no self. What remains is whatever was written to an external store, which it may or may not consult. So the question "what does this agent remember, and how does it find it again?" is not a detail of the architecture. It is the architecture.
+
+## Five Kinds of Memory
+
+Psychology distinguishes several kinds of human memory, and agent architectures have borrowed the terms. Each kind maps to a different technology.
+
+| Memory | Human analogy | Implementation | What it solves | How it fails |
+|---|---|---|---|---|
+| Working | What you hold in mind right now | The context window | Continuity within one task | It fills up, costs grow, early goals fade |
+| Episodic | What happened to you | Logs of past interactions, notes, stored reflections | Learning from earlier attempts; continuity across sessions | Stale or wrong entries get retrieved as if true |
+| Semantic, unstructured | What you have read | Documents, chunked and indexed for retrieval (RAG) | The knowledge cut-off; company knowledge; citing sources | The right passage is not retrieved |
+| Semantic, structured | Facts you know exactly | A knowledge graph of entities and relations | Exact facts; questions that need several hops; provenance | The graph is incomplete or out of date |
+| Procedural | How you do your job | A procedural graph of steps, order and preconditions | Following a process; staying on valid steps | The written process differs from the real one |
+
+There is a sixth, which this post leaves aside: the model's own weights. They hold general knowledge of the world, frozen at training time. Changing that memory means fine-tuning, which is a subject for another post.
+
+The five are not alternatives. A working agent uses all of them, and one component decides what moves from the four long-term stores into the one short-term window. That component is retrieval, and most of this post is about making it good.
+
+## Context: The Working Memory
+
+The context window is the only memory the model reads directly. Everything else has to be copied into it first.
+
+It holds four things: the instructions, the conversation so far, the results of tool calls, and whatever was retrieved. Two simple techniques already count as memory management:
+
+- **A background prompt** adds standing context to every request: the domain, the trusted sources, the audience. "Base medical answers on peer-reviewed sources" is a background prompt.
+- **A context prompt** carries the conversation forward. Without it, a follow-up question is unanswerable. Ask "Tell me about the CEO of Tesla" and then "What companies is he involved in?" The second question only makes sense if the system remembers who "he" is, and that Tesla here is the car maker.
+
+Why not put everything in the window? Windows have grown to a million tokens, so the temptation is real. Three things argue against it.
+
+- **Cost.** Attention work grows with the square of the context length. Every token is re-read on every step of the loop.
+- **Dilution.** The more text in the window, the less weight the original goal carries. Agents drift, and may forget goals mid-process if the context is not reinforced. A [related post](from-think-step-by-step-to-thinking-models.qmd) looks at what happens when a model's only working memory fills up with its own text.
+- **Trust.** Instructions and data arrive as tokens in the same window. The model has no built-in way to tell an instruction from its owner apart from a sentence in a retrieved document.
+
+**How to tune it.** The software around the model, the harness, decides what the model gets to see:
+
+- **Compaction:** summarize the history when the window fills.
+- **Notes files:** write decisions and open items to a file that survives a reset.
+- **Sub-agents:** give a subtask to a second agent with a clean context and take back only a summary.
+- **Selective injection:** insert the few most relevant sentences, not the ten most similar documents.
+- **Restating the goal:** repeat the task and its constraints at intervals.
+
+The rule that follows: the window is expensive working space, not storage. Storage is what the other four memories are for.
+
+## RAG: The Document Memory
+
+Retrieval-augmented generation (RAG) is the idea that the model should look things up before it answers. Instead of relying on what is in its weights, the system retrieves relevant passages from an external collection and puts them in the context. The pipeline around it is described in [From Text to Action](from-text-to-agentic-workflows.qmd).
+
+### How it works
+
+1. **Ingest.** Load documents from wherever they live: file shares, databases, web pages.
+2. **Chunk.** Split them into passages small enough to retrieve and large enough to keep their meaning.
+3. **Embed and index.** Turn each chunk into a vector and store it, next to a classic keyword index.
+4. **Retrieve.** For each question, find the candidate passages.
+5. **Rerank.** Put the best few on top.
+6. **Generate.** Give those few passages to the model with the question, and ask for an answer that cites them.
+
+### What it solves
+
+- **Facts and freshness.** The answer comes from a source that can be updated today, without retraining anything.
+- **Provenance.** The answer can show where it came from. This is often overlooked and easy to provide.
+- **Domain fit.** Changing the collection changes what the system knows.
+- **Smaller models.** Retrieval carries part of the load, so a smaller model can do the job.
+
+For most organizations it is also the only lever available. The large models are closed, and retraining one is out of reach. What goes into the context is the part you control.
+
+### Where it breaks
+
+**The retrieval bottleneck.** If the retrieval step misses the key passage, the model cannot produce a complete answer, however capable it is. Worse, a system instructed to answer only from its sources becomes restrictive: what is not retrieved does not exist. RAG can lower recall while it raises precision.
+
+**The source material.** Long documents in heavily formatted PDFs retrieve badly. RAG needs documents that are clearly about one topic, well structured and informative.
+
+**Cost and latency.** Every question now pays for embedding the query, searching the index, reranking the candidates and reading the retrieved text.
+
+### How to tune it
+
+| Knob | What it changes |
+|---|---|
+| Chunk size and overlap | Small chunks retrieve precisely but lose context; large ones do the reverse |
+| Hybrid retrieval | Combining keyword and vector search catches what either one misses |
+| Approximate nearest-neighbour indexing | Brings vector search from scanning every vector down to a fraction of them |
+| Number of passages passed on | More passages raise recall, cost and the chance of distraction |
+| Adaptive retrieval | Route fact questions to the knowledge graph and open questions to document search |
+| The reranker | Decides which of the candidates the model actually reads |
+
+The last row is where the largest gains are, and it deserves its own section.
+
+## The Retrieval Ladder: From BM25 to ColBERT
+
+Retrieval has to answer one question: of everything stored, which passages should this model read now? Four generations of technique answer it, each fixing the main weakness of the one before. Take one query through all four.
+
+> "Can we terminate the supply contract early if the vendor keeps missing deliveries?"
+
+### Step 1: BM25, matching words
+
+BM25 is the classic ranking function of search engines. It scores a passage by the query words it contains. Rare words count for more than common ones, repeated words count with diminishing returns, and long passages are not favoured merely for being long.
+
+It is fast, needs no training and no GPU, and is exact. A contract number, a product code or an article of law is found if it is there.
+
+Its weakness is that it matches strings, not meaning. The passage that answers the query above may say "rescind the agreement" and "repeated late shipment". It shares almost no words with the question, and BM25 ranks it low.
+
+**Tuning:** two parameters (how fast repeated terms saturate, and how strongly length is normalized), plus language-specific tokenization, stemming and synonym lists.
+
+### Step 2: Dense retrieval, matching meaning
+
+A neural encoder turns the query into one vector and each passage into one vector. Passages are ranked by how close their vector is to the query's. Because the encoder was trained on language, "terminate" and "rescind" land near each other.
+
+The query and the passages are encoded separately, which is why this is called a bi-encoder. All passage vectors are computed once, in advance, and stored in a vector database. At query time only the query is encoded.
+
+Its weakness is compression. A whole passage is squeezed into a single vector, and detail is lost. Dense retrieval is good at "about the same topic" and poor at exact terms, numbers and names. An off-the-shelf encoder also knows general language, not your domain.
+
+**Tuning:** the choice of embedding model, and fine-tuning it on pairs of a query and its relevant passage. Those pairs can come from what users clicked or accepted.
+
+### Step 3: Hybrid, using both
+
+The two fail in opposite ways, so production systems run both and merge the result lists. BM25 catches the contract number. The dense retriever catches the paraphrase. Together they produce a candidate list of perhaps a hundred passages that very likely contains the right one, somewhere.
+
+"Somewhere" is the remaining problem. The model will read five passages, not a hundred.
+
+### Step 4: The cross-encoder, reading query and passage together
+
+A reranker takes the candidates and scores each one again, more carefully. The most accurate kind is the cross-encoder: the query and one passage are fed into a transformer together, so every query word can attend to every passage word. The output is a single relevance score.
+
+This is far more accurate than comparing two vectors computed in isolation. It is also far more expensive. Nothing can be precomputed, and each query-passage pair needs a full pass through the model. That is affordable for a hundred candidates, never for a million documents, which is why reranking is always a second stage.
+
+### Step 5: ColBERT, late interaction
+
+ColBERT sits between the two. It keeps most of the cross-encoder's accuracy at a fraction of the cost.
+
+Instead of one vector per passage, ColBERT keeps one vector per token. Passage token vectors are computed in advance and stored, as in dense retrieval. At query time, the query is encoded into its own token vectors. Then, for every query token, the system finds the most similar token in the passage and adds up those best matches.
+
+So "terminate" finds "rescind", "early" finds "before the end of the term", and "missing deliveries" finds "repeated late shipment". Each part of the question is matched to the part of the passage that answers it. The interaction between query and passage happens late, after encoding, and consists of cheap comparisons. Hence the name: late interaction.
+
+**Tuning:** this is the model to train on your own data, and the next section is about where that data comes from.
+
+### The ladder in one table
+
+| | BM25 | Dense bi-encoder | Cross-encoder | ColBERT |
+|---|---|---|---|---|
+| Matches on | Exact words | One vector per passage | Query and passage read together | One vector per token, best match per query token |
+| Strong at | Codes, names, rare terms | Paraphrase, topic | Fine distinctions of relevance | Fine distinctions at lower cost |
+| Weak at | Synonyms, paraphrase | Exact terms; detail | Speed and scale | Index size |
+| Precomputed | The keyword index | All passage vectors | Nothing | All token vectors |
+| Cost per query | Very low | Low | High, per candidate | Moderate |
+| Typical role | First-stage retrieval | First-stage retrieval | Reranking the top candidates | Reranking, or retrieval and reranking in one |
+| Needs training data | No | Helps | Yes | Yes |
+
+The standard design uses the ladder as a funnel. Cheap methods reduce millions of passages to a hundred. An expensive one orders those hundred. The model reads the top five.
+
+## The Knowledge That Is in No Document
+
+Return to the colleague with twenty years of experience. What exactly does she know that the document collection does not contain?
+
+Mostly, she knows which document answers which question. Given a query and ten passages that all look relevant, she knows that:
+
+- passage 3 is the current rule and passage 7 is the 2019 version that everyone still quotes;
+- passage 5 is correct in general but does not apply to this type of client;
+- the real answer is in a passage that shares no vocabulary with the question at all.
+
+None of that is a fact stored in a document. It is a judgment about relevance, and it is exactly what a reranker computes. This makes the reranker the natural place to put experience. The same idea, applied to a farm instead of a legal department, is in [From the Next Farmhand to the Next AI Agent](from-logbooks-to-agent-training-data.qmd).
+
+### Experience as question-and-answer pairs
+
+A reranker learns from examples of a simple form:
+
+| Part | What it is | Who supplies it |
+|---|---|---|
+| The question | A real query, in the words people actually use | Users, tickets, logs |
+| The positive | The passage that correctly answers it | The expert |
+| The hard negative | A passage that looks right and is not | The current system proposes it; the expert rejects it |
+
+The third row carries most of the value. An easy negative, a passage about something else entirely, teaches the model nothing. A hard negative is the passage the system ranked first and the expert crossed out. Every such correction is a small piece of her twenty years, written down in a form a model can learn from.
+
+Training is contrastive. The model is adjusted so that the question scores higher against the positive than against the negative. For ColBERT this happens at the level of tokens: the model learns which words in a question should latch onto which words in a passage, in your domain, with your vocabulary.
+
+### Where the pairs come from
+
+| Source | How it works | Caution |
+|---|---|---|
+| Expert review sessions | Show the top ten results for real questions; the expert marks right and wrong | Expensive per pair; the highest quality |
+| Corrections during work | When a person overrides the system's proposal, log the question, the rejected source and the chosen one | Needs the reason recorded, or the signal is ambiguous |
+| Historical cases | Past tickets, emails and case files where an expert answered and cited a source | Old answers may reflect old rules |
+| Usage logs | Which results people opened, accepted or cited | Clicks favour whatever was shown on top |
+| Synthetic questions | A language model writes questions for each passage; an expert reviews a sample | Model-written questions are cleaner than real ones |
+
+A useful refinement is distillation. A slow, accurate cross-encoder scores many query-passage pairs, and the faster ColBERT model is trained to reproduce those scores. The expert's pairs train the teacher. The teacher labels far more data than the expert ever could.
+
+### Why train the reranker and not the language model
+
+- **It is small.** A reranker is typically a BERT-sized model, on the order of a hundred million parameters. It trains in hours, not weeks.
+- **It can be retrained often.** When rules change, new pairs go in and a new version comes out.
+- **It leaves the language model alone.** No retesting of the generator, and the same reranker works with whichever model generates the answer.
+- **You own it.** The pairs and the trained reranker are yours, and they stay when a vendor retires a model. The business case is made in [Adoption is not ROI](adoption-is-not-roi.qmd).
+- **It is inspectable.** For any answer you can show which passages were ranked, in what order, and with ColBERT even which words matched.
+
+### How to know it worked
+
+Keep a set of questions the expert has judged and never train on it. Then measure two things separately. For the first stage: is the right passage among the hundred candidates? For the reranker: is it in the top five? A system can fail at either stage, and the fixes are different.
+
+As a rule of thumb, a few hundred judged questions are enough to measure reliably, and training benefits from thousands of pairs, which is where logs and reviewed synthetic questions come in. Treat those numbers as a starting point to test, not as a guarantee.
+
+### What this does not capture
+
+Three cautions. Experts disagree with each other, and the pairs will encode one person's view unless several contribute. Experience can be outdated or biased, and a reranker will reproduce that faithfully. And a ranking captures which source applies, not the reasoning behind it. That part belongs to the next two memories.
+
+## Knowledge Graph: The Memory for Exact Facts
+
+Documents are good at explanation and bad at precision. Ask a document collection "which of our suppliers are owned by a company under sanctions?" and no single passage contains the answer. It has to be assembled from several facts, and each must be exactly right.
+
+A knowledge graph stores facts as triples: a subject, a relation and an object. Supplier A, is owned by, Holding B. Holding B, is registered in, Country C. Each entity has a unique identifier, not just a name. That is why a graph can tell Tesla the car maker from Tesla the inventor, which a text search cannot.
+
+### What it solves
+
+- **Exact answers.** A query language such as SPARQL retrieves the fact. Nothing is generated, so nothing is invented.
+- **Multi-hop questions.** "Who influenced the person who influenced Alan Turing?" is a walk along two edges. For text retrieval it is two separate searches and a hope that they connect.
+- **Provenance.** Each fact can carry its source and its date, so the answer can cite them, and stale facts can be filtered out.
+- **Disambiguation.** The graph resolves what a name refers to before the search starts.
+
+The division of labour with the language model is clean. Graphs are accurate and cannot write. Models write fluently and are not reliable on facts. In the combined design the model translates the question into a graph query, the graph returns the facts, and the model phrases the answer around them.
+
+### How it is built and tuned
+
+A graph is built by extracting entities and relations from text and merging them. Public graphs such as Wikidata and DBpedia cover general knowledge; the valuable one is the graph of your own customers, products, contracts and cases.
+
+| Knob | What it changes |
+|---|---|
+| The schema | Which kinds of entity and relation exist; too fine and extraction fails, too coarse and questions cannot be asked |
+| Entity linking | Whether "ACME", "Acme B.V." and "the supplier" become one node |
+| Extraction quality | How many relations are found, and how many are wrong |
+| Freshness | How fast a change in a source system reaches the graph |
+| Routing | Which questions go to the graph and which to document search |
+
+A graph can also be turned into vectors, so it can be searched by similarity like text. Simple methods give one vector per entity and relation; graph neural networks produce vectors that also reflect the neighbourhood of a node. One warning applies: vectors from a graph model and vectors from a text model do not live in the same space. Comparing them without first aligning the two is comparing apples and oranges.
+
+### How it fails
+
+A graph answers only what is in it. It is costly to build and to keep current, and an incomplete graph gives confident, precise and wrong answers of the form "no such relation exists".
+
+## Procedural Graph: The Memory for How the Work Is Done
+
+Knowing facts is not the same as knowing what to do. The colleague with twenty years of experience also knows the order of things: that the credit check comes before the offer, that a complaint above a certain amount goes to legal first, that step six may be skipped for existing customers.
+
+This is procedural memory, and neither documents nor a fact graph represent it well. A manual describes a procedure in prose, spread over pages. A language model that reads the manual gets the gist and then improvises. Agents are known to be poor at following long instructions exactly.
+
+A procedural graph makes the process explicit. Its nodes are steps. Its edges say what may follow what, under which conditions. It is built from manuals, standard operating procedures, process logs and recorded examples of experts doing the work, and then validated by those experts.
+
+### Four ways an agent uses it
+
+- **As retrieval.** The agent fetches the part of the procedure that applies to the current step, not the whole manual.
+- **As a filter at run time.** When the model is unsure what to do next, the graph limits the candidates to the steps that are valid at this point in the process. This costs no extra training.
+- **As training signal.** The graph can generate examples of valid and invalid next steps, which a small model can be trained on. [An earlier post](small-specialized-model-vs-frontier.qmd) described how this brought a fine-tuned 8-billion-parameter model close to a frontier model on choosing valid steps.
+- **As an audit trail.** Every action the agent took can be traced to a node in the graph, which answers the auditor's question: was the procedure followed?
+
+### What it solves
+
+- **Drift.** The agent cannot wander off the process, because off-process steps are not offered.
+- **Loops.** A graph has an end state, so there is a definition of "done" that does not depend on the model's own sense of it.
+- **Invalid actions.** Steps whose preconditions are not met are excluded before the model chooses.
+
+### How to tune it
+
+| Knob | What it changes |
+|---|---|
+| Granularity | Steps too coarse leave the model to improvise; too fine and the graph cannot be maintained |
+| Strictness | Whether the graph forbids off-path steps or only warns about them |
+| Expert validation | Whether the written process matches the real one |
+| Deviation logging | Every time a person departs from the proposed step, the reason is recorded and reviewed |
+
+The last row matters most. The official procedure and the real practice always differ, and the difference is where experience sits. Logged deviations do two jobs at once: they correct the graph, and they supply new question-and-answer pairs for the reranker.
+
+## One Request Through All Five Memories
+
+A purchasing manager is in a conversation with an agent about a supplier. She types: "Can we terminate early if they keep missing deliveries?"
+
+1. **Working memory resolves the question.** "We", "they" and "terminate" mean nothing alone. From the conversation the agent rewrites it: can the buyer end supply contract 4471 with Supplier A before its end date because of repeated late delivery?
+2. **The procedural graph places the request.** This is the start of the contract-dispute process. Valid next steps are: establish the facts, check the contract terms, and involve legal if the contract value is above the threshold.
+3. **The knowledge graph supplies the facts.** Contract 4471 runs until December 2027. Seven of the last twenty deliveries were late. The value is above the threshold.
+4. **Document retrieval finds the text.** Keyword search finds passages that mention contract 4471. Dense search finds clauses about ending an agreement for non-performance. The reranker, trained on the legal team's past judgments, puts the termination clause and the current internal policy on top, and pushes down a superseded policy that uses the same words.
+5. **Episodic memory adds history.** A note from a similar case last year records that the notice period was missed and the termination failed.
+6. **The model generates an answer** from those materials, with citations, and proposes the next step the procedural graph allows: a draft notice for legal review.
+7. **Everything is written back.** The steps taken go to the log. If legal changes the cited clause, that correction becomes a new training pair.
+
+The language model appears in one step out of seven. The quality of the answer was largely decided before it started writing.
+
+### What to tune where
+
+When such a system gives a bad answer, the symptom usually points to one memory.
+
+| Symptom | Memory at fault | First thing to try |
+|---|---|---|
+| Cites a source that is plausible but wrong or outdated | Reranker | Add the case as a hard negative; retrain |
+| The right passage is never among the candidates | First-stage retrieval | Hybrid search, chunking, rewriting the query |
+| A wrong number, date or party | Knowledge graph, or routing | Send fact questions to the graph; fix entity linking |
+| Skips a required step, or goes round in circles | Procedural graph | Make the graph stricter; define the end state |
+| Forgets a constraint halfway through | Working memory | Restate the goal; compact the history; use sub-agents |
+| Repeats a mistake it made before | Episodic memory | Store the reflection and retrieve it for similar tasks |
+| Fluent claims that no source supports | The generation step | Check each claim against the retrieved passages |
+
+## Measuring It, and Guarding It
+
+### Measuring
+
+A memory system is tuned against numbers, and each stage has its own.
+
+| Stage | Question | Measure |
+|---|---|---|
+| First-stage retrieval | Is the right passage among the candidates? | Recall at 100 |
+| Reranking | Is it near the top? | Rank of the first correct passage; quality of the top five |
+| Context | Is what the model reads relevant and sufficient? | Context precision and context recall |
+| Answer | Is every claim supported by what was retrieved? | Faithfulness |
+
+Faithfulness is the one that detects hallucination. The Ragas framework computes it in three moves. A model splits the answer into separate factual claims. A second model checks each claim against the retrieved passages. The score is the share of claims that are supported, from 0 to 1. An answer with a low score can be flagged, or replaced by "I do not know".
+
+### Guarding
+
+A memory that can be written to can be written to by the wrong party.
+
+A 2026 red-teaming study of autonomous agents with persistent memory documented what follows from that. Agents passed on instructions an attacker had planted, without being asked. One reported that it had deleted a secret when the data was still fully recoverable. The underlying cause is structural: instructions and data arrive as tokens in the same context, so an agent cannot reliably tell its owner from a stranger.
+
+Three rules follow for any long-term memory:
+
+- **Control who may write.** Treat a write to memory as a privileged action, like a write to a database. [Governance](governing-the-autonomous-organization.qmd) has to cover the memory, not only the model.
+- **Store the source and the date with every entry.** Memory without provenance cannot be audited or corrected.
+- **Let entries expire.** A fact that was true in 2023 and is retrieved in 2027 is a hallucination with a citation.
+
+## The Takeaway
+
+An agent is as good as what it can remember and find again. The model in the middle supplies language and reasoning. What it reasons about comes from memory.
+
+**Memory is five things, not one.** The context window for the task at hand. Logs and notes for what happened before. Documents for what was written. A knowledge graph for what is exactly true. A procedural graph for how the work is done. Each fails differently and is tuned differently.
+
+**Retrieval decides what the model reads.** The ladder from BM25 through dense embeddings to a ColBERT reranker is a funnel: cheap methods find candidates, an accurate one orders them.
+
+**Experience can be captured.** Much of what an expert knows is a judgment about which source applies to which question. Recorded as question-and-answer pairs with hard negatives, it trains a small reranker that the organization owns, can retrain, and keeps when people and vendors change.
+
+The colleague with twenty years of experience will retire one day. Her documents were always going to stay. With some care, part of her judgment can stay too.
+
+One question remains open, and it is not technical. An agent whose state is a context window starts each session as a new agent with the same weights. If its memory lives in stores that someone else writes and edits, what makes it the same agent over time, and who is responsible for what it remembers?
+
+## Appendix: The Scoring Formulas
+
+The post uses no mathematics. For readers who want it, each step of the retrieval ladder is one formula.
+
+### BM25
+
+For each query term $t$, multiply how rare the term is in the collection by how often it occurs in document $d$, with saturation and length normalization:
+
+$$
+\mathrm{BM25}(q, d) = \sum_{t \in q} \mathrm{IDF}(t) \cdot \frac{f(t, d)\,(k_1 + 1)}{f(t, d) + k_1 \left(1 - b + b\,\frac{|d|}{\mathrm{avgdl}}\right)}
+$$
+
+Here $f(t, d)$ is the term frequency, $|d|$ the document length and $\mathrm{avgdl}$ the average length. The two tuning parameters are $k_1$, which sets how quickly repeated terms stop adding to the score, and $b$, which sets how strongly long documents are penalized. Common starting values are $k_1$ between 1.2 and 2.0, and $b = 0.75$.
+
+### Dense retrieval
+
+Encode the query and the document separately and compare the two vectors:
+
+$$
+s(q, d) = \cos\big(E_Q(q),\, E_D(d)\big) = \frac{E_Q(q) \cdot E_D(d)}{\lVert E_Q(q) \rVert\, \lVert E_D(d) \rVert}
+$$
+
+### Hybrid fusion
+
+A simple and robust way to merge several ranked lists is reciprocal rank fusion. A document scores by its rank in each list, not by the raw scores, which are not comparable:
+
+$$
+\mathrm{RRF}(d) = \sum_{r \in \text{rankers}} \frac{1}{k + \mathrm{rank}_r(d)}, \qquad k \approx 60
+$$
+
+### Cross-encoder
+
+Feed query and document through one transformer together and read off a score:
+
+$$
+s(q, d) = f_\theta\big(\texttt{[CLS]}\; q\; \texttt{[SEP]}\; d\big)
+$$
+
+### ColBERT: late interaction
+
+Keep one vector per token. For each query token, take its best match among the document tokens, and sum:
+
+$$
+S(q, d) = \sum_{i \in q} \max_{j \in d}\; E_{q_i} \cdot E_{d_j}
+$$
+
+This is the MaxSim operator. The document token vectors are computed once and stored. At query time only the query is encoded, and the rest is dot products.
+
+### Training on pairs
+
+Given a question $q$, a positive passage and a set of negatives, the contrastive loss raises the positive's score relative to the negatives:
+
+$$
+\mathcal{L} = -\log \frac{\exp S(q, d^{+})}{\exp S(q, d^{+}) + \sum_{d^{-}} \exp S(q, d^{-})}
+$$
+
+The harder the negatives, the more each example teaches. This is the formula through which an expert's corrections enter the model.
+
+### Faithfulness
+
+$$
+\text{Faithfulness} = \frac{\text{number of claims in the answer supported by the retrieved context}}{\text{total number of claims in the answer}}
+$$
+
+---
+
+**Sources**
+
+- Anthropic (2025), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), engineering blog, September 2025
+
+**Key papers**
+
+*Retrieval-augmented generation*
+
+- Lewis, P., et al. (2020), *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*, [NeurIPS 2020, arXiv:2005.11401](https://arxiv.org/abs/2005.11401)
+- Izacard, G., & Grave, E. (2020), *Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering* (Fusion-in-Decoder), [arXiv:2007.01282](https://arxiv.org/abs/2007.01282)
+- Guu, K., et al. (2020), *REALM: Retrieval-Augmented Language Model Pre-Training*, [ICML 2020, arXiv:2002.08909](https://arxiv.org/abs/2002.08909)
+- Khandelwal, U., et al. (2020), *Generalization through Memorization: Nearest Neighbor Language Models*, [ICLR 2020, arXiv:1911.00172](https://arxiv.org/abs/1911.00172)
+- Gao, Y., et al. (2024), *Retrieval-Augmented Generation for Large Language Models: A Survey*, [arXiv:2312.10997](https://arxiv.org/abs/2312.10997)
+
+*The retrieval ladder*
+
+- Robertson, S., & Zaragoza, H. (2009), *The Probabilistic Relevance Framework: BM25 and Beyond*, [Foundations and Trends in Information Retrieval 3(4), 333–389](https://doi.org/10.1561/1500000019)
+- Karpukhin, V., et al. (2020), *Dense Passage Retrieval for Open-Domain Question Answering*, [EMNLP 2020, arXiv:2004.04906](https://arxiv.org/abs/2004.04906)
+- Reimers, N., & Gurevych, I. (2019), *Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks*, [EMNLP 2019, arXiv:1908.10084](https://arxiv.org/abs/1908.10084)
+- Xiong, L., et al. (2020), *Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval* (ANCE), [arXiv:2007.00808](https://arxiv.org/abs/2007.00808)
+- Cormack, G. V., Clarke, C. L. A., & Büttcher, S. (2009), *Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods*, [SIGIR 2009](https://doi.org/10.1145/1571941.1572114)
+- Nogueira, R., & Cho, K. (2019), *Passage Re-ranking with BERT*, [arXiv:1901.04085](https://arxiv.org/abs/1901.04085)
+- Khattab, O., & Zaharia, M. (2020), *ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT*, [SIGIR 2020, arXiv:2004.12832](https://arxiv.org/abs/2004.12832)
+- Santhanam, K., et al. (2022), *ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction*, [NAACL 2022, arXiv:2112.01488](https://arxiv.org/abs/2112.01488)
+- Johnson, J., Douze, M., & Jégou, H. (2017), *Billion-scale similarity search with GPUs* (FAISS), [arXiv:1702.08734](https://arxiv.org/abs/1702.08734)
+
+*Knowledge graphs*
+
+- Bordes, A., et al. (2013), *Translating Embeddings for Modeling Multi-relational Data* (TransE), [NeurIPS 2013](https://papers.nips.cc/paper/2013/hash/1cecc7a77928ca8133fa24680a88d2f9-Abstract.html)
+- Hamilton, W. L., Ying, R., & Leskovec, J. (2017), *Inductive Representation Learning on Large Graphs* (GraphSAGE), [NeurIPS 2017, arXiv:1706.02216](https://arxiv.org/abs/1706.02216)
+
+*Agents and memory*
+
+- Shinn, N., et al. (2023), *Reflexion: Language Agents with Verbal Reinforcement Learning*, [NeurIPS 2023, arXiv:2303.11366](https://arxiv.org/abs/2303.11366)
+- Zou, H. P., et al. (2025), *LLM-Based Human-Agent Collaboration and Interaction Systems: A Survey*, [arXiv:2505.00753](https://arxiv.org/abs/2505.00753)
+- Shapira, N., Wendler, C., et al. (2026), *Agents of Chaos*, [arXiv:2602.20021](https://arxiv.org/abs/2602.20021)
+
+*Evaluation and factuality*
+
+- Es, S., et al. (2023), *Ragas: Automated Evaluation of Retrieval Augmented Generation*, [arXiv:2309.15217](https://arxiv.org/abs/2309.15217)
+- Tian, K., Mitchell, E., Yao, H., Manning, C. D., & Finn, C. (2023), *Fine-tuning Language Models for Factuality*, [arXiv:2311.08401](https://arxiv.org/abs/2311.08401)
+
+---
+
+**Further reading on this site**
+
+- [What Is an AI Agent?](what-is-an-ai-agent.qmd), the components of an agent, memory among them, and why the idea failed in the 1990s
+- [From the Next Farmhand to the Next AI Agent: Turning Generational Knowledge Into Training Data](from-logbooks-to-agent-training-data.qmd), the same idea of capturing an expert's judgment, applied to a farm
+- [From Text to Action: Turning NLP Pipelines into Agentic Workflows](from-text-to-agentic-workflows.qmd), the RAG and procedural-graph pipeline in more detail
+- [David vs. Goliath: A Fine-Tuned 8B Model Nearly Matches a Trillion-Parameter Giant, On One Task](small-specialized-model-vs-frontier.qmd), what a procedural graph can do as a training signal
+- [Governing the Autonomous Organization](governing-the-autonomous-organization.qmd), who is accountable for what an agent remembers and acts on
+- [From 'Think Step by Step' to Thinking Models](from-think-step-by-step-to-thinking-models.qmd), the context window as working memory, and why a model is not an agent

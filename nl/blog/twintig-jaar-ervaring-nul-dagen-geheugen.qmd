@@ -1,0 +1,495 @@
+---
+title: "Twintig jaar ervaring, nul dagen geheugen: wat een AI-agent moet onthouden"
+description: "Een taalmodel vergeet alles zodra de prompt eindigt. Een agent kan dat niet. De vijf soorten geheugen die een agent nodig heeft, en waarom de waardevolste kennis in de ranking zit."
+date: 2026-11-01
+author: "Jan Scholtes"
+image: "https://trajectorium.ai/images/CorporateMemory.webp"
+categories: [fundamenten, tekst-naar-actie]
+lang: nl
+---
+
+![](https://trajectorium.ai/images/CorporateMemory.webp){fig-align="center" .blog-hero-image}
+
+*Geschatte leestijd: 29 minuten*
+
+*Een taalmodel vergeet alles zodra de prompt eindigt. Een agent die echt werk moet doen, kan dat niet. Dit artikel legt de vijf soorten geheugen uit die een agentisch systeem nodig heeft, wat elk ervan oplost, hoe je het afstelt, en waar de waardevolste kennis in een organisatie werkelijk terechtkomt: niet in de documenten, maar in de ranking.*
+
+Elke organisatie heeft iemand die er al twintig jaar werkt. Stel haar een vraag en ze zoekt niet in het archief. Ze weet welk van vijf plausibele documenten het document is dat geldt. Ze weet dat de procedure uit 2019 is vervangen, dat de uitzondering voor één klant nergens is opgeschreven, en dat het antwoord in de handleiding klopt maar in de praktijk nooit wordt gebruikt.
+
+Zet er nu een AI-agent naast. Die heeft meer gelezen dan zij ooit zal doen. En elke ochtend begint hij zonder herinnering aan gisteren, zonder idee welk document het juiste is, en zonder gevoel voor hoe het werk hier wordt gedaan.
+
+Het verschil tussen de twee is niet intelligentie. Het is geheugen. De stelling van dit artikel:
+
+- **Geheugen is wat een taalmodel tot agent maakt.** Zonder geheugen is er geen *state*, geen plan en geen leren van fouten.
+- **Geheugen is vijf verschillende dingen**, elk met een eigen technologie, een eigen manier van falen en eigen afstelknoppen.
+- **Het waardevolste deel van de ervaring van een expert is een oordeel over relevantie.** Dat is vast te leggen als vraag-en-antwoordparen en te trainen in een *reranker*. Daar kunnen twintig jaar ervaring in een machine wonen.
+
+## Waarom een agent zonder geheugen geen agent is
+
+Een op zichzelf staand taalmodel heeft geen *state*. De *weights* staan vast, en het enige waarop het kan conditioneren is de tekst in zijn *context window*. Zodra de prompt eindigt, vergeet het alles.
+
+Dat veroorzaakt vier bekende problemen:
+
+- **_Knowledge cut-off_.** Het model weet niets van na zijn trainingsdatum, en niets van wat nooit openbaar was: je contracten, je tickets, je procedures.
+- **_Hallucination_.** Als het een feit mist, produceert het een plausibel feit.
+- **Een beperkt *window*.** Lange gesprekken en grote documenten duwen eerdere details eruit.
+- **Geen geheugen van fouten.** Als het iets fout doet, weet het dat niet, en het doet morgen hetzelfde.
+
+Een [agent](wat-is-een-ai-agent.qmd) is een model in een lus: beslis de volgende stap, handel, observeer het resultaat, verifieer, herhaal. Elk onderdeel van die lus hangt van geheugen af. De observatie moet ergens worden opgeslagen. Het doel dat aan het begin is gesteld moet stap veertig overleven. De fout van vorige week moet deze week beschikbaar zijn.
+
+Voor een agent is het *context window* zijn *state*. Maak het *window* leeg en de agent heeft geen verleden, geen plan en geen zelf. Wat overblijft is wat naar een extern geheugen is geschreven, dat hij al dan niet raadpleegt. De vraag "wat onthoudt deze agent, en hoe vindt hij het terug?" is dus geen detail van de architectuur. Ze is de architectuur.
+
+## Vijf soorten geheugen
+
+De psychologie onderscheidt verschillende soorten menselijk geheugen, en agent-architecturen hebben de termen geleend. Elke soort verwijst naar een andere technologie.
+
+| Geheugen | Menselijke analogie | Implementatie | Wat het oplost | Hoe het faalt |
+|---|---|---|---|---|
+| Werkgeheugen | Wat je nu in gedachten houdt | Het *context window* | Continuïteit binnen één taak | Het loopt vol, de kosten groeien, vroege doelen vervagen |
+| Episodisch | Wat jou is overkomen | *Logs* van eerdere interacties, notities, opgeslagen reflecties | Leren van eerdere pogingen; continuïteit over sessies heen | Verouderde of foute vermeldingen worden opgehaald alsof ze waar zijn |
+| Semantisch, ongestructureerd | Wat je hebt gelezen | Documenten, in *chunks* verdeeld en geïndexeerd voor *retrieval* (*RAG*) | De *knowledge cut-off*; bedrijfskennis; bronnen citeren | De juiste passage wordt niet opgehaald |
+| Semantisch, gestructureerd | Feiten die je precies weet | Een *knowledge graph* van entiteiten en relaties | Exacte feiten; vragen met meerdere stappen; herkomst | De *graph* is incompleet of verouderd |
+| Procedureel | Hoe je je werk doet | Een *procedural graph* van stappen, volgorde en voorwaarden | Een proces volgen; op geldige stappen blijven | Het opgeschreven proces wijkt af van het echte |
+
+Er is een zesde, dat dit artikel buiten beschouwing laat: de eigen *weights* van het model. Ze bevatten algemene wereldkennis, bevroren op het moment van training. Dat geheugen veranderen betekent *fine-tuning*, een onderwerp voor een ander artikel.
+
+De vijf zijn geen alternatieven. Een werkende agent gebruikt ze allemaal, en één component beslist wat van de vier langetermijngeheugens naar het ene kortetermijn-*window* gaat. Die component is *retrieval*, en het grootste deel van dit artikel gaat over hoe je die goed maakt.
+
+## Context: het werkgeheugen
+
+Het *context window* is het enige geheugen dat het model direct leest. Al het andere moet er eerst naartoe worden gekopieerd.
+
+Het bevat vier dingen: de instructies, het gesprek tot nu toe, de resultaten van *tool calls* en wat er is opgehaald. Twee eenvoudige technieken tellen al als geheugenbeheer:
+
+- **Een achtergrondprompt** voegt vaste context toe aan elk verzoek: het domein, de vertrouwde bronnen, het publiek. "Baseer medische antwoorden op peer-reviewed bronnen" is een achtergrondprompt.
+- **Een contextprompt** neemt het gesprek mee. Zonder die prompt is een vervolgvraag niet te beantwoorden. Vraag "Vertel me over de CEO van Tesla" en dan "Bij welke bedrijven is hij betrokken?" De tweede vraag is alleen zinvol als het systeem onthoudt wie "hij" is, en dat Tesla hier de autofabrikant is.
+
+Waarom niet alles in het *window* stoppen? *Windows* zijn gegroeid tot een miljoen *tokens*, dus de verleiding is reëel. Drie dingen pleiten ertegen.
+
+- **Kosten.** Het *attention*-werk groeit met het kwadraat van de contextlengte. Elk *token* wordt bij elke stap van de lus opnieuw gelezen.
+- **Verdunning.** Hoe meer tekst in het *window*, hoe minder gewicht het oorspronkelijke doel draagt. Agents drijven af, en kunnen doelen midden in een proces vergeten als de context niet wordt versterkt. Een [verwant artikel](van-think-step-by-step-naar-reasoning-models.qmd) kijkt naar wat er gebeurt wanneer het enige werkgeheugen van een model volloopt met zijn eigen tekst.
+- **Vertrouwen.** Instructies en data komen als *tokens* in hetzelfde *window* binnen. Het model heeft geen ingebouwde manier om een instructie van zijn eigenaar te onderscheiden van een zin in een opgehaald document.
+
+**Hoe je het afstelt.** De software rond het model, de *harness*, bepaalt wat het model te zien krijgt:
+
+- **_Compaction_:** vat de geschiedenis samen wanneer het *window* vol raakt.
+- **Notitiebestanden:** schrijf beslissingen en open punten naar een bestand dat een *reset* overleeft.
+- **_Sub-agents_:** geef een deeltaak aan een tweede agent met een schone context en neem alleen een samenvatting terug.
+- **Selectieve injectie:** voeg de paar meest relevante zinnen in, niet de tien meest vergelijkbare documenten.
+- **Het doel herhalen:** herhaal de taak en haar randvoorwaarden met tussenpozen.
+
+De regel die volgt: het *window* is dure werkruimte, geen opslag. Opslag is waar de andere vier geheugens voor dienen.
+
+## RAG: het documentgeheugen
+
+*Retrieval-augmented generation* (*RAG*) is het idee dat het model dingen moet opzoeken voordat het antwoordt. In plaats van te vertrouwen op wat in zijn *weights* zit, haalt het systeem relevante passages op uit een externe collectie en zet ze in de context. De *pipeline* eromheen wordt beschreven in [Van tekst naar actie](van-tekst-naar-agentische-workflows.qmd).
+
+### Hoe het werkt
+
+1. **_Ingest_.** Laad documenten van waar ze ook staan: bestandsshares, databases, webpagina's.
+2. **_Chunk_.** Splits ze in passages die klein genoeg zijn om op te halen en groot genoeg om hun betekenis te behouden.
+3. **_Embed_ en indexeer.** Zet elke *chunk* om in een vector en sla die op, naast een klassieke trefwoordindex.
+4. **_Retrieve_.** Zoek per vraag de kandidaat-passages.
+5. **_Rerank_.** Zet de beste paar bovenaan.
+6. **_Generate_.** Geef die paar passages met de vraag aan het model, en vraag om een antwoord dat ze citeert.
+
+### Wat het oplost
+
+- **Feiten en actualiteit.** Het antwoord komt uit een bron die vandaag kan worden bijgewerkt, zonder iets opnieuw te trainen.
+- **Herkomst (*provenance*).** Het antwoord kan laten zien waar het vandaan komt. Dit wordt vaak over het hoofd gezien en is makkelijk te leveren.
+- **Domeinfit.** Als je de collectie verandert, verandert wat het systeem weet.
+- **Kleinere modellen.** *Retrieval* draagt een deel van de last, dus een kleiner model kan het werk doen.
+
+Voor de meeste organisaties is het ook de enige beschikbare hefboom. De grote modellen zijn gesloten, en een ervan opnieuw trainen is onbereikbaar. Wat in de context terechtkomt, is het deel dat je zelf in de hand hebt.
+
+### Waar het misgaat
+
+**De *retrieval bottleneck*.** Als de *retrieval*-stap de sleutelpassage mist, kan het model geen volledig antwoord produceren, hoe capabel het ook is. Erger nog, een systeem dat opdracht heeft alleen uit zijn bronnen te antwoorden wordt restrictief: wat niet wordt opgehaald, bestaat niet. *RAG* kan de *recall* verlagen terwijl het de *precision* verhoogt.
+
+**Het bronmateriaal.** Lange documenten in zwaar opgemaakte pdf's worden slecht opgehaald. *RAG* heeft documenten nodig die duidelijk over één onderwerp gaan, goed gestructureerd en informatief zijn.
+
+**Kosten en *latency*.** Elke vraag betaalt nu voor het *embedden* van de query, het doorzoeken van de index, het *rerank*en van de kandidaten en het lezen van de opgehaalde tekst.
+
+### Hoe je het afstelt
+
+| Knop | Wat het verandert |
+|---|---|
+| *Chunk*-grootte en overlap | Kleine *chunks* halen precies op maar verliezen context; grote doen het omgekeerde |
+| *Hybrid retrieval* | Trefwoord- en vectorzoeken combineren vangt wat elk van beide mist |
+| *Approximate nearest-neighbour indexing* | Brengt vectorzoeken terug van het doorlopen van elke vector tot een fractie ervan |
+| Aantal doorgegeven passages | Meer passages verhogen de *recall*, de kosten en de kans op afleiding |
+| *Adaptive retrieval* | Stuur feitvragen naar de *knowledge graph* en open vragen naar documentzoeken |
+| De *reranker* | Bepaalt welke van de kandidaten het model daadwerkelijk leest |
+
+De laatste rij is waar de grootste winst zit, en verdient een eigen sectie.
+
+## De *retrieval*-ladder: van BM25 tot ColBERT
+
+*Retrieval* moet één vraag beantwoorden: welke passages van alles wat is opgeslagen moet dit model nu lezen? Vier generaties technieken beantwoorden die, elk een oplossing voor de grootste zwakte van de vorige. Neem één query door alle vier heen.
+
+> "Kunnen we het leveringscontract vroegtijdig beëindigen als de leverancier steeds leveringen mist?"
+
+### Stap 1: BM25, woorden matchen
+
+BM25 is de klassieke *ranking*-functie van zoekmachines. Het scoort een passage op de queryworden die ze bevat. Zeldzame woorden tellen zwaarder dan gewone, herhaalde woorden tellen mee met afnemende meeropbrengst, en lange passages worden niet bevoordeeld enkel omdat ze lang zijn.
+
+Het is snel, heeft geen training en geen GPU nodig, en is exact. Een contractnummer, een productcode of een wetsartikel wordt gevonden als het er staat.
+
+De zwakte is dat het strings matcht, geen betekenis. De passage die de bovenstaande vraag beantwoordt, zegt misschien "de overeenkomst ontbinden" en "herhaalde late levering". Ze deelt bijna geen woorden met de vraag, en BM25 rangschikt haar laag.
+
+**Afstellen:** twee parameters (hoe snel herhaalde termen verzadigen, en hoe sterk lengte wordt genormaliseerd), plus taalspecifieke *tokenization*, *stemming* en synoniemenlijsten.
+
+### Stap 2: *Dense retrieval*, betekenis matchen
+
+Een neurale *encoder* zet de query om in één vector en elke passage in één vector. Passages worden gerangschikt op hoe dicht hun vector bij die van de query ligt. Omdat de *encoder* op taal is getraind, komen "beëindigen" en "ontbinden" dicht bij elkaar te liggen.
+
+De query en de passages worden apart gecodeerd, daarom heet dit een *bi-encoder*. Alle passagevectoren worden eenmalig vooraf berekend en opgeslagen in een vectordatabase. Tijdens de query wordt alleen de query gecodeerd.
+
+De zwakte is compressie. Een hele passage wordt in één vector geperst, en detail gaat verloren. *Dense retrieval* is goed in "over hetzelfde onderwerp" en slecht in exacte termen, getallen en namen. Een kant-en-klare *encoder* kent bovendien algemene taal, niet jouw domein.
+
+**Afstellen:** de keuze van het *embedding*-model, en het *fine-tunen* ervan op paren van een query en haar relevante passage. Die paren kunnen komen uit wat gebruikers aanklikten of accepteerden.
+
+### Stap 3: *Hybrid*, beide gebruiken
+
+De twee falen op tegengestelde manieren, dus productiesystemen draaien beide en voegen de resultaatlijsten samen. BM25 vangt het contractnummer. De *dense retriever* vangt de parafrase. Samen leveren ze een kandidatenlijst van misschien honderd passages op die zeer waarschijnlijk de juiste bevat, ergens.
+
+"Ergens" is het resterende probleem. Het model leest vijf passages, geen honderd.
+
+### Stap 4: de *cross-encoder*, query en passage samen lezen
+
+Een *reranker* neemt de kandidaten en scoort elk opnieuw, zorgvuldiger. De nauwkeurigste soort is de *cross-encoder*: de query en één passage gaan samen in een *transformer*, zodat elk queryword naar elk passageword kan kijken (*attention*). De uitvoer is één relevantiescore.
+
+Dit is veel nauwkeuriger dan het vergelijken van twee afzonderlijk berekende vectoren. Het is ook veel duurder. Niets kan vooraf worden berekend, en elk query-passagepaar vraagt een volledige *pass* door het model. Dat is betaalbaar voor honderd kandidaten, nooit voor een miljoen documenten, en daarom is *reranking* altijd een tweede fase.
+
+### Stap 5: ColBERT, *late interaction*
+
+ColBERT zit er tussenin. Het behoudt het grootste deel van de nauwkeurigheid van de *cross-encoder* tegen een fractie van de kosten.
+
+In plaats van één vector per passage bewaart ColBERT één vector per *token*. De *token*vectoren van passages worden vooraf berekend en opgeslagen, zoals bij *dense retrieval*. Tijdens de query wordt de query gecodeerd in zijn eigen *token*vectoren. Dan zoekt het systeem voor elk query-*token* het meest vergelijkbare *token* in de passage en telt die beste matches op.
+
+Zo vindt "beëindigen" het woord "ontbinden", vindt "vroegtijdig" de woorden "vóór het einde van de looptijd", en vindt "leveringen mist" de woorden "herhaalde late levering". Elk deel van de vraag wordt gekoppeld aan het deel van de passage dat het beantwoordt. De interactie tussen query en passage vindt laat plaats, na het coderen, en bestaat uit goedkope vergelijkingen. Vandaar de naam: *late interaction*.
+
+**Afstellen:** dit is het model om op je eigen data te trainen, en de volgende sectie gaat over waar die data vandaan komt.
+
+### De ladder in één tabel
+
+| | BM25 | *Dense bi-encoder* | *Cross-encoder* | ColBERT |
+|---|---|---|---|---|
+| Matcht op | Exacte woorden | Eén vector per passage | Query en passage samen gelezen | Eén vector per *token*, beste match per query-*token* |
+| Sterk in | Codes, namen, zeldzame termen | Parafrase, onderwerp | Fijne verschillen in relevantie | Fijne verschillen tegen lagere kosten |
+| Zwak in | Synoniemen, parafrase | Exacte termen; detail | Snelheid en schaal | Indexgrootte |
+| Vooraf berekend | De trefwoordindex | Alle passagevectoren | Niets | Alle *token*vectoren |
+| Kosten per query | Zeer laag | Laag | Hoog, per kandidaat | Gemiddeld |
+| Typische rol | *First-stage retrieval* | *First-stage retrieval* | Top-kandidaten *rerank*en | *Reranking*, of *retrieval* en *reranking* in één |
+| Heeft trainingsdata nodig | Nee | Helpt | Ja | Ja |
+
+Het standaardontwerp gebruikt de ladder als trechter. Goedkope methoden brengen miljoenen passages terug tot honderd. Een dure methode ordent die honderd. Het model leest de top vijf.
+
+## De kennis die in geen enkel document staat
+
+Terug naar de collega met twintig jaar ervaring. Wat weet zij precies dat de documentcollectie niet bevat?
+
+Vooral weet ze welk document welke vraag beantwoordt. Gegeven een query en tien passages die er allemaal relevant uitzien, weet ze dat:
+
+- passage 3 de huidige regel is en passage 7 de versie uit 2019 die iedereen nog steeds aanhaalt;
+- passage 5 in het algemeen klopt maar niet geldt voor dit type klant;
+- het echte antwoord staat in een passage die helemaal geen woorden deelt met de vraag.
+
+Niets daarvan is een feit dat in een document is opgeslagen. Het is een oordeel over relevantie, en het is precies wat een *reranker* berekent. Dat maakt de *reranker* de natuurlijke plek om ervaring in te leggen. Hetzelfde idee, toegepast op een boerderij in plaats van een juridische afdeling, staat in [Van de volgende boerenknecht naar de volgende AI-agent](van-logboeken-naar-agent-trainingsdata.qmd).
+
+### Ervaring als vraag-en-antwoordparen
+
+Een *reranker* leert van voorbeelden in een eenvoudige vorm:
+
+| Onderdeel | Wat het is | Wie het levert |
+|---|---|---|
+| De vraag | Een echte query, in de woorden die mensen werkelijk gebruiken | Gebruikers, tickets, *logs* |
+| De *positive* | De passage die haar correct beantwoordt | De expert |
+| De *hard negative* | Een passage die goed lijkt en het niet is | Het huidige systeem stelt haar voor; de expert wijst haar af |
+
+De derde rij draagt de meeste waarde. Een makkelijke *negative*, een passage over iets heel anders, leert het model niets. Een *hard negative* is de passage die het systeem als eerste rangschikte en die de expert doorstreepte. Elke zo'n correctie is een klein stukje van haar twintig jaar, opgeschreven in een vorm waar een model van kan leren.
+
+Training is *contrastive*. Het model wordt zo bijgesteld dat de vraag hoger scoort tegen de *positive* dan tegen de *negative*. Bij ColBERT gebeurt dit op het niveau van *tokens*: het model leert welke woorden in een vraag moeten aanhaken op welke woorden in een passage, in jouw domein, met jouw vocabulaire.
+
+### Waar de paren vandaan komen
+
+| Bron | Hoe het werkt | Let op |
+|---|---|---|
+| Expert-reviewsessies | Toon de top tien resultaten voor echte vragen; de expert markeert goed en fout | Duur per paar; de hoogste kwaliteit |
+| Correcties tijdens het werk | Wanneer iemand het voorstel van het systeem overschrijft, log de vraag, de afgewezen bron en de gekozen bron | Vereist dat de reden wordt vastgelegd, anders is het signaal dubbelzinnig |
+| Historische zaken | Eerdere tickets, e-mails en dossiers waarin een expert antwoordde en een bron citeerde | Oude antwoorden kunnen oude regels weerspiegelen |
+| Gebruikslogs | Welke resultaten mensen openden, accepteerden of citeerden | Klikken bevoordelen wat bovenaan stond |
+| Synthetische vragen | Een taalmodel schrijft vragen bij elke passage; een expert beoordeelt een steekproef | Door het model geschreven vragen zijn schoner dan echte |
+
+Een nuttige verfijning is *distillation*. Een trage, nauwkeurige *cross-encoder* scoort veel query-passagepaar, en het snellere ColBERT-model wordt getraind om die scores te reproduceren. De paren van de expert trainen de *teacher*. De *teacher* labelt veel meer data dan de expert ooit zou kunnen.
+
+### Waarom de *reranker* trainen en niet het taalmodel
+
+- **Hij is klein.** Een *reranker* is meestal een model ter grootte van BERT, in de orde van honderd miljoen parameters. Hij traint in uren, niet in weken.
+- **Hij kan vaak opnieuw worden getraind.** Wanneer regels veranderen, gaan er nieuwe paren in en komt er een nieuwe versie uit.
+- **Hij laat het taalmodel met rust.** Geen hertest van de *generator*, en dezelfde *reranker* werkt met welk model het antwoord ook genereert.
+- **Hij is van jou.** De paren en de getrainde *reranker* zijn van jou, en ze blijven wanneer een leverancier een model uitfaseert. De businesscase staat in [Adoptie is geen ROI](adoptie-is-geen-roi.qmd).
+- **Hij is controleerbaar.** Bij elk antwoord kun je laten zien welke passages zijn gerangschikt, in welke volgorde, en bij ColBERT zelfs welke woorden matchten.
+
+### Hoe je weet dat het werkte
+
+Houd een set vragen achter die de expert heeft beoordeeld en train er nooit op. Meet dan twee dingen apart. Voor de eerste fase: zit de juiste passage tussen de honderd kandidaten? Voor de *reranker*: zit ze in de top vijf? Een systeem kan in beide fasen falen, en de oplossingen verschillen.
+
+Als vuistregel zijn een paar honderd beoordeelde vragen genoeg om betrouwbaar te meten, en profiteert training van duizenden paren, en daar komen *logs* en beoordeelde synthetische vragen om de hoek kijken. Behandel die getallen als beginpunt om te testen, niet als garantie.
+
+### Wat dit niet vastlegt
+
+Drie kanttekeningen. Experts zijn het onderling oneens, en de paren leggen de mening van één persoon vast tenzij er meerdere bijdragen. Ervaring kan verouderd of bevooroordeeld zijn, en een *reranker* reproduceert dat getrouw. En een ranking legt vast welke bron geldt, niet de redenering erachter. Dat deel hoort bij de volgende twee geheugens.
+
+## *Knowledge graph*: het geheugen voor exacte feiten
+
+Documenten zijn goed in uitleg en slecht in precisie. Vraag een documentcollectie "welke van onze leveranciers zijn eigendom van een bedrijf onder sancties?" en geen enkele passage bevat het antwoord. Het moet uit meerdere feiten worden samengesteld, en elk moet exact kloppen.
+
+Een *knowledge graph* slaat feiten op als *triples*: een onderwerp, een relatie en een object. Leverancier A, is eigendom van, Holding B. Holding B, is geregistreerd in, Land C. Elke entiteit heeft een unieke identifier, niet alleen een naam. Daarom kan een *graph* Tesla de autofabrikant onderscheiden van Tesla de uitvinder, wat een tekstzoekopdracht niet kan.
+
+### Wat het oplost
+
+- **Exacte antwoorden.** Een querytaal als SPARQL haalt het feit op. Er wordt niets gegenereerd, dus niets verzonnen.
+- **Vragen met meerdere stappen (*multi-hop*).** "Wie beïnvloedde de persoon die Alan Turing beïnvloedde?" is een wandeling langs twee *edges*. Voor tekst-*retrieval* zijn het twee afzonderlijke zoekopdrachten en de hoop dat ze op elkaar aansluiten.
+- **Herkomst.** Elk feit kan zijn bron en zijn datum dragen, zodat het antwoord ze kan citeren en verouderde feiten eruit gefilterd kunnen worden.
+- **_Disambiguation_.** De *graph* bepaalt waar een naam naar verwijst voordat het zoeken begint.
+
+De taakverdeling met het taalmodel is helder. *Graphs* zijn nauwkeurig en kunnen niet schrijven. Modellen schrijven vloeiend en zijn niet betrouwbaar met feiten. In het gecombineerde ontwerp vertaalt het model de vraag naar een *graph*-query, levert de *graph* de feiten, en formuleert het model het antwoord eromheen.
+
+### Hoe het wordt gebouwd en afgesteld
+
+Een *graph* wordt gebouwd door entiteiten en relaties uit tekst te extraheren en samen te voegen. Openbare *graphs* als Wikidata en DBpedia dekken algemene kennis; de waardevolle is de *graph* van je eigen klanten, producten, contracten en zaken.
+
+| Knop | Wat het verandert |
+|---|---|
+| Het schema | Welke soorten entiteit en relatie bestaan; te fijn en de extractie faalt, te grof en vragen kunnen niet worden gesteld |
+| *Entity linking* | Of "ACME", "Acme B.V." en "de leverancier" één *node* worden |
+| Extractiekwaliteit | Hoeveel relaties worden gevonden, en hoeveel ervan fout zijn |
+| Actualiteit | Hoe snel een wijziging in een bronsysteem de *graph* bereikt |
+| *Routing* | Welke vragen naar de *graph* gaan en welke naar documentzoeken |
+
+Een *graph* kan ook in vectoren worden omgezet, zodat hij op gelijkenis doorzocht kan worden zoals tekst. Eenvoudige methoden geven één vector per entiteit en relatie; *graph neural networks* produceren vectoren die ook de omgeving van een *node* weerspiegelen. Eén waarschuwing geldt: vectoren uit een *graph*-model en vectoren uit een tekstmodel leven niet in dezelfde ruimte. Ze vergelijken zonder de twee eerst op elkaar af te stemmen is appels met peren vergelijken.
+
+### Hoe het faalt
+
+Een *graph* beantwoordt alleen wat erin staat. Hij is duur om te bouwen en actueel te houden, en een onvolledige *graph* geeft stellige, precieze en foute antwoorden van de vorm "zo'n relatie bestaat niet".
+
+## *Procedural graph*: het geheugen voor hoe het werk wordt gedaan
+
+Feiten kennen is niet hetzelfde als weten wat je moet doen. De collega met twintig jaar ervaring kent ook de volgorde der dingen: dat de kredietcheck vóór de offerte komt, dat een klacht boven een bepaald bedrag eerst naar juridische zaken gaat, dat stap zes voor bestaande klanten mag worden overgeslagen.
+
+Dit is procedureel geheugen, en noch documenten noch een feitengraph representeren het goed. Een handleiding beschrijft een procedure in proza, verspreid over pagina's. Een taalmodel dat de handleiding leest, snapt de strekking en improviseert dan. Agents zijn er berucht om dat ze lange instructies slecht exact volgen.
+
+Een *procedural graph* maakt het proces expliciet. De *nodes* zijn stappen. De *edges* zeggen wat op wat mag volgen, onder welke voorwaarden. Hij wordt gebouwd uit handleidingen, standaardwerkinstructies, procesloggen en opgenomen voorbeelden van experts die het werk doen, en daarna door die experts gevalideerd.
+
+### Vier manieren waarop een agent hem gebruikt
+
+- **Als *retrieval*.** De agent haalt het deel van de procedure op dat bij de huidige stap hoort, niet de hele handleiding.
+- **Als filter tijdens gebruik.** Wanneer het model niet zeker weet wat de volgende stap is, beperkt de *graph* de kandidaten tot de stappen die op dit punt in het proces geldig zijn. Dit kost geen extra training.
+- **Als *training signal*.** De *graph* kan voorbeelden van geldige en ongeldige volgende stappen genereren, waarop een klein model kan worden getraind. [Een eerder artikel](klein-gespecialiseerd-model-vs-frontier.qmd) beschreef hoe dit een *fine-tuned* model van 8 miljard parameters dicht bij een *frontier*-model bracht bij het kiezen van geldige stappen.
+- **Als *audit trail*.** Elke actie van de agent is terug te voeren op een *node* in de *graph*, wat de vraag van de auditor beantwoordt: is de procedure gevolgd?
+
+### Wat het oplost
+
+- **Afdrijven.** De agent kan niet van het proces afdwalen, omdat stappen buiten het proces niet worden aangeboden.
+- **Lussen.** Een *graph* heeft een eindtoestand, dus er is een definitie van "klaar" die niet afhangt van het eigen gevoel van het model.
+- **Ongeldige acties.** Stappen waarvan de voorwaarden niet zijn vervuld, worden uitgesloten voordat het model kiest.
+
+### Hoe je het afstelt
+
+| Knop | Wat het verandert |
+|---|---|
+| Granulariteit | Te grove stappen laten het model improviseren; te fijne en de *graph* is niet te onderhouden |
+| Strengheid | Of de *graph* stappen buiten het pad verbiedt of er alleen voor waarschuwt |
+| Validatie door experts | Of het opgeschreven proces overeenkomt met het echte |
+| Afwijkingen loggen | Telkens als iemand afwijkt van de voorgestelde stap, wordt de reden vastgelegd en beoordeeld |
+
+De laatste rij is het belangrijkst. De officiële procedure en de echte praktijk verschillen altijd, en in dat verschil zit ervaring. Gelogde afwijkingen doen twee dingen tegelijk: ze corrigeren de *graph*, en ze leveren nieuwe vraag-en-antwoordparen voor de *reranker*.
+
+## Eén verzoek door alle vijf de geheugens
+
+Een inkoopmanager voert een gesprek met een agent over een leverancier. Ze typt: "Kunnen we vroegtijdig opzeggen als ze steeds leveringen missen?"
+
+1. **Het werkgeheugen lost de vraag op.** "We", "ze" en "opzeggen" betekenen niets alleen. Uit het gesprek herschrijft de agent het: kan de koper leveringscontract 4471 met Leverancier A vóór de einddatum beëindigen vanwege herhaalde late levering?
+2. **De *procedural graph* plaatst het verzoek.** Dit is het begin van het contractgeschilproces. Geldige vervolgstappen zijn: de feiten vaststellen, de contractvoorwaarden controleren, en juridische zaken inschakelen als de contractwaarde boven de drempel ligt.
+3. **De *knowledge graph* levert de feiten.** Contract 4471 loopt tot december 2027. Zeven van de laatste twintig leveringen waren te laat. De waarde ligt boven de drempel.
+4. **Documentretrieval vindt de tekst.** Trefwoordzoeken vindt passages die contract 4471 noemen. *Dense* zoeken vindt clausules over het beëindigen van een overeenkomst wegens niet-nakoming. De *reranker*, getraind op de eerdere oordelen van het juridische team, zet de beëindigingsclausule en het huidige interne beleid bovenaan, en duwt een achterhaald beleid met dezelfde woorden omlaag.
+5. **Het episodische geheugen voegt geschiedenis toe.** Een notitie uit een vergelijkbare zaak vorig jaar legt vast dat de opzegtermijn was gemist en de beëindiging mislukte.
+6. **Het model genereert een antwoord** uit die materialen, met citaten, en stelt de volgende stap voor die de *procedural graph* toestaat: een conceptbrief ter beoordeling door juridische zaken.
+7. **Alles wordt teruggeschreven.** De genomen stappen gaan naar het *log*. Als juridische zaken de geciteerde clausule wijzigt, wordt die correctie een nieuw trainingspaar.
+
+Het taalmodel komt voor in één stap van de zeven. De kwaliteit van het antwoord was grotendeels bepaald voordat het begon te schrijven.
+
+### Wat je waar afstelt
+
+Wanneer zo'n systeem een slecht antwoord geeft, wijst het symptoom meestal naar één geheugen.
+
+| Symptoom | Geheugen dat faalt | Eerste wat je probeert |
+|---|---|---|
+| Citeert een bron die plausibel maar fout of verouderd is | *Reranker* | Voeg de zaak toe als *hard negative*; train opnieuw |
+| De juiste passage zit nooit tussen de kandidaten | *First-stage retrieval* | *Hybrid* zoeken, *chunking*, de query herschrijven |
+| Een fout getal, een foute datum of partij | *Knowledge graph*, of *routing* | Stuur feitvragen naar de *graph*; herstel *entity linking* |
+| Slaat een verplichte stap over, of draait rondjes | *Procedural graph* | Maak de *graph* strenger; definieer de eindtoestand |
+| Vergeet halverwege een randvoorwaarde | Werkgeheugen | Herhaal het doel; comprimeer de geschiedenis; gebruik *sub-agents* |
+| Herhaalt een eerder gemaakte fout | Episodisch geheugen | Sla de reflectie op en haal haar op voor vergelijkbare taken |
+| Vloeiende beweringen die geen enkele bron ondersteunt | De generatiestap | Controleer elke bewering tegen de opgehaalde passages |
+
+## Meten, en beschermen
+
+### Meten
+
+Een geheugensysteem wordt afgesteld op cijfers, en elke fase heeft de zijne.
+
+| Fase | Vraag | Maatstaf |
+|---|---|---|
+| *First-stage retrieval* | Zit de juiste passage tussen de kandidaten? | *Recall* bij 100 |
+| *Reranking* | Staat ze bovenaan? | Rang van de eerste correcte passage; kwaliteit van de top vijf |
+| Context | Is wat het model leest relevant en voldoende? | *Context precision* en *context recall* |
+| Antwoord | Wordt elke bewering ondersteund door wat is opgehaald? | *Faithfulness* |
+
+*Faithfulness* is de maatstaf die *hallucination* detecteert. Het Ragas-framework berekent haar in drie stappen. Een model splitst het antwoord in afzonderlijke feitelijke beweringen. Een tweede model controleert elke bewering tegen de opgehaalde passages. De score is het aandeel ondersteunde beweringen, van 0 tot 1. Een antwoord met een lage score kan worden gemarkeerd, of vervangen door "ik weet het niet".
+
+### Beschermen
+
+Een geheugen waarnaar geschreven kan worden, kan ook door de verkeerde partij worden beschreven.
+
+Een *red-teaming*-studie uit 2026 naar autonome agents met persistent geheugen documenteerde wat daaruit volgt. Agents gaven instructies door die een aanvaller had geplant, zonder erom te worden gevraagd. Eén meldde dat hij een geheim had verwijderd terwijl de data nog volledig te herstellen was. De onderliggende oorzaak is structureel: instructies en data komen als *tokens* in dezelfde context binnen, dus een agent kan zijn eigenaar niet betrouwbaar van een vreemde onderscheiden.
+
+Drie regels volgen voor elk langetermijngeheugen:
+
+- **Beheer wie mag schrijven.** Behandel een schrijfactie naar het geheugen als een bevoorrechte actie, zoals een schrijfactie naar een database. [*Governance*](het-autonome-bedrijf-besturen.qmd) moet het geheugen omvatten, niet alleen het model.
+- **Sla bij elke vermelding de bron en de datum op.** Geheugen zonder herkomst kan niet worden geaudit of gecorrigeerd.
+- **Laat vermeldingen verlopen.** Een feit dat in 2023 waar was en in 2027 wordt opgehaald, is een *hallucination* met een citaat.
+
+## De conclusie
+
+Een agent is zo goed als wat hij kan onthouden en terugvinden. Het model in het midden levert taal en redenering. Waarover het redeneert, komt uit het geheugen.
+
+**Geheugen is vijf dingen, niet één.** Het *context window* voor de taak die voorligt. *Logs* en notities voor wat eerder gebeurde. Documenten voor wat is opgeschreven. Een *knowledge graph* voor wat exact waar is. Een *procedural graph* voor hoe het werk wordt gedaan. Elk faalt anders en wordt anders afgesteld.
+
+**_Retrieval_ bepaalt wat het model leest.** De ladder van BM25 via *dense embeddings* naar een ColBERT-*reranker* is een trechter: goedkope methoden vinden kandidaten, een nauwkeurige ordent ze.
+
+**Ervaring is vast te leggen.** Veel van wat een expert weet, is een oordeel over welke bron bij welke vraag hoort. Vastgelegd als vraag-en-antwoordparen met *hard negatives* traint het een kleine *reranker* die de organisatie bezit, opnieuw kan trainen, en behoudt wanneer mensen en leveranciers wisselen.
+
+De collega met twintig jaar ervaring gaat ooit met pensioen. Haar documenten bleven altijd al. Met enige zorg kan een deel van haar oordeel ook blijven.
+
+Eén vraag blijft open, en ze is niet technisch. Een agent waarvan de *state* een *context window* is, begint elke sessie als een nieuwe agent met dezelfde *weights*. Als zijn geheugen woont in opslagen die een ander schrijft en bewerkt, wat maakt hem dan in de loop der tijd dezelfde agent, en wie is verantwoordelijk voor wat hij onthoudt?
+
+## Appendix: de scoreformules
+
+Het artikel gebruikt geen wiskunde. Voor lezers die die willen, is elke stap van de *retrieval*-ladder één formule.
+
+### BM25
+
+Vermenigvuldig voor elke queryterm $t$ hoe zeldzaam de term in de collectie is met hoe vaak hij in document $d$ voorkomt, met verzadiging en lengtenormalisatie:
+
+$$
+\mathrm{BM25}(q, d) = \sum_{t \in q} \mathrm{IDF}(t) \cdot \frac{f(t, d)\,(k_1 + 1)}{f(t, d) + k_1 \left(1 - b + b\,\frac{|d|}{\mathrm{avgdl}}\right)}
+$$
+
+Hier is $f(t, d)$ de termfrequentie, $|d|$ de documentlengte en $\mathrm{avgdl}$ de gemiddelde lengte. De twee afstelparameters zijn $k_1$, die bepaalt hoe snel herhaalde termen ophouden de score te verhogen, en $b$, die bepaalt hoe sterk lange documenten worden gestraft. Gangbare beginwaarden zijn $k_1$ tussen 1,2 en 2,0, en $b = 0{,}75$.
+
+### *Dense retrieval*
+
+Codeer de query en het document apart en vergelijk de twee vectoren:
+
+$$
+s(q, d) = \cos\big(E_Q(q),\, E_D(d)\big) = \frac{E_Q(q) \cdot E_D(d)}{\lVert E_Q(q) \rVert\, \lVert E_D(d) \rVert}
+$$
+
+### *Hybrid fusion*
+
+Een eenvoudige en robuuste manier om meerdere gerangschikte lijsten samen te voegen is *reciprocal rank fusion*. Een document scoort op zijn rang in elke lijst, niet op de ruwe scores, die niet vergelijkbaar zijn:
+
+$$
+\mathrm{RRF}(d) = \sum_{r \in \text{rankers}} \frac{1}{k + \mathrm{rank}_r(d)}, \qquad k \approx 60
+$$
+
+### *Cross-encoder*
+
+Voer query en document samen door één *transformer* en lees een score af:
+
+$$
+s(q, d) = f_\theta\big(\texttt{[CLS]}\; q\; \texttt{[SEP]}\; d\big)
+$$
+
+### ColBERT: *late interaction*
+
+Bewaar één vector per *token*. Neem voor elk query-*token* zijn beste match onder de document-*tokens*, en tel op:
+
+$$
+S(q, d) = \sum_{i \in q} \max_{j \in d}\; E_{q_i} \cdot E_{d_j}
+$$
+
+Dit is de MaxSim-operator. De *token*vectoren van het document worden eenmalig berekend en opgeslagen. Tijdens de query wordt alleen de query gecodeerd, en de rest zijn inproducten.
+
+### Trainen op paren
+
+Gegeven een vraag $q$, een *positive* passage en een verzameling *negatives*, verhoogt de *contrastive loss* de score van de *positive* ten opzichte van de *negatives*:
+
+$$
+\mathcal{L} = -\log \frac{\exp S(q, d^{+})}{\exp S(q, d^{+}) + \sum_{d^{-}} \exp S(q, d^{-})}
+$$
+
+Hoe moeilijker de *negatives*, hoe meer elk voorbeeld leert. Dit is de formule waarlangs de correcties van een expert het model binnenkomen.
+
+### *Faithfulness*
+
+$$
+\text{Faithfulness} = \frac{\text{aantal beweringen in het antwoord dat door de opgehaalde context wordt ondersteund}}{\text{totaal aantal beweringen in het antwoord}}
+$$
+
+---
+
+**Bronnen**
+
+- Anthropic (2025), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), engineeringblog, september 2025
+
+**Kernpublicaties**
+
+*Retrieval-augmented generation*
+
+- Lewis, P., et al. (2020), *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*, [NeurIPS 2020, arXiv:2005.11401](https://arxiv.org/abs/2005.11401)
+- Izacard, G., & Grave, E. (2020), *Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering* (Fusion-in-Decoder), [arXiv:2007.01282](https://arxiv.org/abs/2007.01282)
+- Guu, K., et al. (2020), *REALM: Retrieval-Augmented Language Model Pre-Training*, [ICML 2020, arXiv:2002.08909](https://arxiv.org/abs/2002.08909)
+- Khandelwal, U., et al. (2020), *Generalization through Memorization: Nearest Neighbor Language Models*, [ICLR 2020, arXiv:1911.00172](https://arxiv.org/abs/1911.00172)
+- Gao, Y., et al. (2024), *Retrieval-Augmented Generation for Large Language Models: A Survey*, [arXiv:2312.10997](https://arxiv.org/abs/2312.10997)
+
+*De retrieval-ladder*
+
+- Robertson, S., & Zaragoza, H. (2009), *The Probabilistic Relevance Framework: BM25 and Beyond*, [Foundations and Trends in Information Retrieval 3(4), 333–389](https://doi.org/10.1561/1500000019)
+- Karpukhin, V., et al. (2020), *Dense Passage Retrieval for Open-Domain Question Answering*, [EMNLP 2020, arXiv:2004.04906](https://arxiv.org/abs/2004.04906)
+- Reimers, N., & Gurevych, I. (2019), *Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks*, [EMNLP 2019, arXiv:1908.10084](https://arxiv.org/abs/1908.10084)
+- Xiong, L., et al. (2020), *Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval* (ANCE), [arXiv:2007.00808](https://arxiv.org/abs/2007.00808)
+- Cormack, G. V., Clarke, C. L. A., & Büttcher, S. (2009), *Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods*, [SIGIR 2009](https://doi.org/10.1145/1571941.1572114)
+- Nogueira, R., & Cho, K. (2019), *Passage Re-ranking with BERT*, [arXiv:1901.04085](https://arxiv.org/abs/1901.04085)
+- Khattab, O., & Zaharia, M. (2020), *ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT*, [SIGIR 2020, arXiv:2004.12832](https://arxiv.org/abs/2004.12832)
+- Santhanam, K., et al. (2022), *ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction*, [NAACL 2022, arXiv:2112.01488](https://arxiv.org/abs/2112.01488)
+- Johnson, J., Douze, M., & Jégou, H. (2017), *Billion-scale similarity search with GPUs* (FAISS), [arXiv:1702.08734](https://arxiv.org/abs/1702.08734)
+
+*Knowledge graphs*
+
+- Bordes, A., et al. (2013), *Translating Embeddings for Modeling Multi-relational Data* (TransE), [NeurIPS 2013](https://papers.nips.cc/paper/2013/hash/1cecc7a77928ca8133fa24680a88d2f9-Abstract.html)
+- Hamilton, W. L., Ying, R., & Leskovec, J. (2017), *Inductive Representation Learning on Large Graphs* (GraphSAGE), [NeurIPS 2017, arXiv:1706.02216](https://arxiv.org/abs/1706.02216)
+
+*Agents en geheugen*
+
+- Shinn, N., et al. (2023), *Reflexion: Language Agents with Verbal Reinforcement Learning*, [NeurIPS 2023, arXiv:2303.11366](https://arxiv.org/abs/2303.11366)
+- Zou, H. P., et al. (2025), *LLM-Based Human-Agent Collaboration and Interaction Systems: A Survey*, [arXiv:2505.00753](https://arxiv.org/abs/2505.00753)
+- Shapira, N., Wendler, C., et al. (2026), *Agents of Chaos*, [arXiv:2602.20021](https://arxiv.org/abs/2602.20021)
+
+*Evaluatie en feitelijkheid*
+
+- Es, S., et al. (2023), *Ragas: Automated Evaluation of Retrieval Augmented Generation*, [arXiv:2309.15217](https://arxiv.org/abs/2309.15217)
+- Tian, K., Mitchell, E., Yao, H., Manning, C. D., & Finn, C. (2023), *Fine-tuning Language Models for Factuality*, [arXiv:2311.08401](https://arxiv.org/abs/2311.08401)
+
+---
+
+**Verder lezen op deze site**
+
+- [Wat is een AI-agent?](wat-is-een-ai-agent.qmd), de componenten van een agent, geheugen onder andere, en waarom het idee in de jaren negentig mislukte
+- [Van de volgende boerenknecht naar de volgende AI-agent: generatiekennis omzetten in trainingsdata](van-logboeken-naar-agent-trainingsdata.qmd), hetzelfde idee van het vastleggen van het oordeel van een expert, toegepast op een boerderij
+- [Van tekst naar actie: NLP-pipelines omzetten in agentische workflows](van-tekst-naar-agentische-workflows.qmd), de *RAG*- en *procedural graph*-*pipeline* in meer detail
+- [David tegen Goliath: een *fine-tuned* 8B-model evenaart bijna een triljoen-parameter-gigant, op één taak](klein-gespecialiseerd-model-vs-frontier.qmd), wat een *procedural graph* kan als *training signal*
+- [Het autonome bedrijf besturen: wie is verantwoordelijk als AI beslist?](het-autonome-bedrijf-besturen.qmd), wie verantwoordelijk is voor wat een agent onthoudt en waarnaar hij handelt
+- [Van *think step by step* naar *reasoning models*](van-think-step-by-step-naar-reasoning-models.qmd), het *context window* als werkgeheugen, en waarom een model geen agent is

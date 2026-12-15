@@ -82,3 +82,4 @@ A logbook entry from 2013, or a farming manual from 1890, was never written with
 - [David vs. Goliath: Small Model vs. Frontier](small-specialized-model-vs-frontier.qmd), what a domain-specialized model built on this kind of data can achieve
 - [The Institutional Moat](the-institutional-moat.qmd), why proprietary training data like this is the real competitive advantage
 - [Adoption is not ROI](adoption-is-not-roi.qmd), why capturing expert knowledge and training a narrow model on it is the shortest route to a measurable return
+- [Twenty years of experience, zero days of memory](twenty-years-of-experience-zero-days-of-memory.qmd), how an expert's judgment about which source applies can be trained into a reranker
