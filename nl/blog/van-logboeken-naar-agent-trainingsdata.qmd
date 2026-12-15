@@ -81,5 +81,4 @@ Een logboekinvoer uit 2013, of een landbouwhandleiding uit 1890, werd nooit gesc
 - [Wat is een AI-agent?](wat-is-een-ai-agent.qmd), wat de getrainde agent waarvoor deze data bedoeld is eigenlijk is
 - [David tegen Goliath: klein model versus frontier](klein-gespecialiseerd-model-vs-frontier.qmd), wat een domein-gespecialiseerd model gebouwd op dit soort data kan bereiken
 - [De institutionele slotgracht](de-institutionele-slotgracht.qmd), waarom propriëtaire trainingsdata als deze het echte concurrentievoordeel is
-- [Adoptie is geen ROI](adoptie-is-geen-roi.qmd), waarom vakkennis vastleggen en er een smal model op trainen de kortste weg is naar meetbaar rendement
 - [Twintig jaar ervaring, nul dagen geheugen](twintig-jaar-ervaring-nul-dagen-geheugen.qmd), hoe het oordeel van een expert over welke bron geldt in een *reranker* kan worden getraind

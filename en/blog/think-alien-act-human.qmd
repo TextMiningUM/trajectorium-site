@@ -97,7 +97,6 @@ So both posts turn out to be about the same thing. **The value is in the externa
 **Further reading on this site**
 
 - [There Is No Data Like Strange Data](there-is-no-data-like-strange-data.qmd), why the external judge, not the volume of data, determines whether training actually improves the model
-- [What Is an AI Agent?](what-is-an-ai-agent.qmd), the seven-component architecture that the split described here maps onto
 - [From Text to Action: Turning NLP Pipelines into Agentic Workflows](from-text-to-agentic-workflows.qmd), building the training pipelines where machine-checkable reward signals can actually be defined
 - [Governing the Autonomous Organization](governing-the-autonomous-organization.qmd), who is accountable when the alignment layer is bypassed or misconfigured
 - [From Triple to Quintuple](from-triple-to-quintuple.qmd), how structured reasoning traces, rather than free-form generation, give the alignment layer something it can evaluate

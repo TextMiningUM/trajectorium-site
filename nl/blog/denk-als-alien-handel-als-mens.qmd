@@ -97,7 +97,6 @@ Beide stukken blijken dus over hetzelfde te gaan. **De waarde zit in de externe 
 **Verder lezen op deze site**
 
 - [Er Is Geen Data Zoals Vreemde Data](er-is-geen-data-zoals-vreemde-data.qmd), waarom de externe beoordelaar, niet het volume van data, bepaalt of training het model daadwerkelijk verbetert
-- [Wat Is een AI-agent?](wat-is-een-ai-agent.qmd), de zeven-componenten-architectuur waarop de hier beschreven splitsing van toepassing is
 - [Van Tekst naar Actie: NLP-pipelines omzetten in agentische workflows](van-tekst-naar-agentische-workflows.qmd), het bouwen van trainingspipelines waar machinaal controleerbare beloningssignalen werkelijk gedefinieerd kunnen worden
 - [Het Besturen van de Autonome Organisatie](het-autonome-bedrijf-besturen.qmd), wie is verantwoordelijk als de afstemmingslaag wordt omzeild of verkeerd geconfigureerd
 - [Van Drieluik naar Quintuplet](van-drieluik-naar-quintuplet.qmd), hoe gestructureerde redeneertraces, in plaats van vrije generatie, de afstemmingslaag iets geven dat zij kan beoordelen
