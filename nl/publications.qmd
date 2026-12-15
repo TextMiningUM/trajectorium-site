@@ -105,20 +105,6 @@ toc: true
 
 ---
 
-## Octrooien
-
-- Scholtes, J.C. (2020). System and method for automatic document classification in eDiscovery, compliance and legacy information clean-up. US-octrooi 10,565,502 B2 (verleend 18 feb. 2020). [Google Patents](https://patents.google.com/patent/US10565502B2/en)
-- Scholtes, J.C., & Pasichnyk, Y. (2016). System and method for real-time dynamic measurement of best-estimate quality levels while reviewing classified or enriched data. US-octrooi 9,477,750 B2 (verleend 25 okt. 2016). [Google Patents](https://patents.google.com/patent/US9477750B2/en)
-- Scholtes, J.C., & Maes, F.P.E. (2016). System and method for authorship disambiguation and alias resolution in electronic data. US-octrooi 9,264,387 B2 (verleend 16 feb. 2016). [Google Patents](https://patents.google.com/patent/US9264387B2/en)
-- Scholtes, J.C. (2016). System and method for automatic document classification in eDiscovery, compliance and legacy information clean-up. US-octrooi 9,235,812 B2 (verleend 12 jan. 2016). [Google Patents](https://patents.google.com/patent/US9235812B2/en)
-- Scholtes, J.C., & Pasichnyk, Y. (2015). System and method for real-time dynamic measurement of best-estimate quality levels while reviewing classified or enriched data. US-octrooi 9,171,072 B2 (verleend 27 okt. 2015). [Google Patents](https://patents.google.com/patent/US9171072B2/en)
-- Scholtes, J.C., & Bloembergen, S. (2015). System and method for near and exact de-duplication of documents. US-octrooi 9,135,252 B2 (verleend 15 sep. 2015). [Google Patents](https://patents.google.com/patent/US9135252B2/en)
-- Scholtes, J.C., & Bloembergen, S. (2013). System and method for near and exact de-duplication of documents. US-octrooi 8,504,578 B2 (verleend 6 aug. 2013). [Google Patents](https://patents.google.com/patent/US8504578B2/en)
-- Scholtes, J.C., & Bloembergen, S. (2012). System and method for near and exact de-duplication of documents. US-octrooi 8,250,079 B2 (verleend 21 aug. 2012). [Google Patents](https://patents.google.com/patent/US8250079B2/en)
-- Scholtes, J.C., & Bloembergen, S. (2011). System and method for near and exact de-duplication of documents. US-octrooi 7,930,306 B2 (verleend 19 apr. 2011). [Google Patents](https://patents.google.com/patent/US7930306B2/en)
-
----
-
 ## Werkpublicaties en preprints
 
 - Scholtes, J.C. (2022). A Proposed Framework for Legal Defensibility. Werkpublicatie, LegalTech Bridge.
