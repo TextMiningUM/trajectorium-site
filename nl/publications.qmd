@@ -12,7 +12,7 @@ toc: true
 ## Boeken en boekhoofdstukken
 
 - Scholtes, J.C. (2021). *The LegalTech Bridge* (in het Nederlands). In *Meesterlijk. Liber Amicorum Prof. dr. H.J. van den Herik*. H.M. Custers, F. Dechesne & S. van der Hof (Red.).
-- Scholtes, J.C., & van den Herik, H.J. (2021). Big Data Analytics for eDiscovery. In R. Vögl (Red.), *Big Data Law*. Edgar Publishing. [ISBN 978-1-78897-281-9](https://www.e-elgar.com/shop/gbp/research-handbook-on-big-data-law-9781788972819.html)
+- Scholtes, J.C., & van den Herik, H.J. (2021). Big Data Analytics for eDiscovery. In R. Vogl (Red.; CodeX, Stanford Law School), *Research Handbook on Big Data Law* (hoofdstuk 13). Edward Elgar Publishing. [ISBN 978-1-78897-281-9](https://www.e-elgar.com/shop/gbp/research-handbook-on-big-data-law-9781788972819.html)
 - Scholtes, J.C., & van den Herik, H.J. (2019). Big Data Analytics for Legal Fact Finding. In L.R. van den Berg et al. (Red.), *Recht en Technology, vraagstukken van de digitale revolutie*. Boom Juridisch.
 - Scholtes, J.C. (2009). *Text Mining, de volgende stap in zoektechnologie; Vinden wat er niet lijkt te zijn, of vinden wie niet gevonden wil worden*. Inaugurele rede, Universiteit Maastricht. [Download (1535 downloads)](https://cris.maastrichtuniversity.nl/en/publications/text-mining-de-volgende-stap-in-zoektechnologie-vinden-zonder-pre)
 - Scholtes, J.C. (1995). *Artificial Neural Networks in Information Retrieval in a Libraries Context*. EC DG-XIII.
@@ -22,6 +22,9 @@ toc: true
 
 ## Tijdschriftartikelen en preprints
 
+- Maka, P., Andruszkiewicz, P., Semerci, Y.C., Scholtes, J., & Spanakis, G. (2026). Improving Visual Sensitivity of LLMs on Multimodal Machine Translation with Metric-based Loss Weighting. *arXiv preprint*. [arXiv:2609.31169](https://arxiv.org/abs/2609.31169)
+- Maka, P., Semerci, Y.C., Scholtes, J., & Spanakis, G. (2026). Scaling Attention Head Analysis via Gradient-Based Attribution in Context-Aware Machine Translation. *arXiv preprint*. [arXiv:2609.28117](https://arxiv.org/abs/2609.28117)
+- Issam, A., Semerci, Y.C., Scholtes, J., & Spanakis, G. (2026). A Study of Crosslinguistic Influence in Language Models. *arXiv preprint*. [arXiv:2601.21587](https://arxiv.org/abs/2601.21587)
 - Shingjergji, K., Celebi, R., Scholtes, J., & Dumontier, M. (2021). Relation extraction from DailyMed structured product labels by optimally combining crowd, experts and machines. *Journal of Biomedical Informatics, 122*, 103902. [doi.org/10.1016/j.jbi.2021.103902](https://doi.org/10.1016/j.jbi.2021.103902)
 - Scholtes, J.C., van der Zee, Y., & Westerhoud, M. (2021). Science helps auditors take on the data challenge. *European Court of Auditors Journal, 2021*(1), 170–177.
 - van der Zee, Y., Scholtes, J.C., Westerhoud, M., & Rossi, J. (2021). Code Word Detection in Fraud Investigations using a Deep-Learning Approach. *arXiv preprint*. [arXiv:2103.09606](https://arxiv.org/abs/2103.09606)
@@ -32,6 +35,14 @@ toc: true
 ---
 
 ## Conferentiebijdragen
+
+### 2026
+
+- Fayazi, M., Härmä, A., & Scholtes, J. (2026). Discourse-Aware, Unsupervised Summarisation and Emotion Detection for Dutch Long-Term-Care Interviews. *BNAIC/BeNeLearn 2026* (mondelinge presentatie). [OpenReview](https://openreview.net/forum?id=vwDICML0M1)
+- Bălan, A., & Scholtes, J. (2026). From Manuals to Reasoning Traces: Extracting Procedural Workflows and Building Process-Supervision Data for Training Small LLM Agents. *BNAIC/BeNeLearn 2026* (mondelinge presentatie). [OpenReview](https://openreview.net/forum?id=RRls5Jippr)
+- Damoiseaux, Y., de Kok, J., van Rosmalen, F., & Scholtes, J. (2026). Making Sense of Dutch ICU Notes: A Pipeline for Automated Discharge Summarisation. *BNAIC/BeNeLearn 2026* (poster). [OpenReview](https://openreview.net/forum?id=lJ1wPvZMu4)
+- Issam, A., Semerci, Y.C., Scholtes, J., & Spanakis, G. (2026). Align, Integrate, and Fire: Efficient Token-Level Alignment for Zero-Shot SpeechLLMs. *WMT 2026: Conference on Machine Translation*. [doi.org/10.18653/2026.wmt-main.18](https://doi.org/10.18653/2026.wmt-main.18)
+- Issam, A., Semerci, Y.C., Scholtes, J., & Spanakis, G. (2026). Cross-Modal Robustness Transfer (CMRT): Training Robust Speech Translation Models Using Adversarial Text. *Interspeech 2026*. [doi.org/10.21437/interspeech.2026-2278](https://doi.org/10.21437/interspeech.2026-2278)
 
 ### 2025
 
