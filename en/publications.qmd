@@ -11,7 +11,7 @@ toc: true
 
 ## Books and Book Chapters
 
-- Scholtes, J.C. (2021). *The LegalTech Bridge* (in Dutch). In *Meesterlijk. Liber Amicorum Prof. dr. H.J. van den Herik*. H.M. Custers, F. Dechesne & S. van der Hof (Eds.).
+- Scholtes, J.C. (2021). *The LegalTech Bridge* (in Dutch). In *Meesterlijk. Liber Amicorum Prof. dr. H.J. van den Herik* (Leiden University). H.M. Custers, F. Dechesne & S. van der Hof (Eds.).
 - Scholtes, J.C., & van den Herik, H.J. (2021). Big Data Analytics for eDiscovery. In R. Vogl (Ed.; CodeX, Stanford Law School), *Research Handbook on Big Data Law* (Chapter 13). Edward Elgar Publishing. [ISBN 978-1-78897-281-9](https://www.e-elgar.com/shop/gbp/research-handbook-on-big-data-law-9781788972819.html)
 - Scholtes, J.C., & van den Herik, H.J. (2019). Big Data Analytics for Legal Fact Finding. In L.R. van den Berg et al. (Eds.), *Recht en Technology, vraagstukken van de digitale revolutie*. Boom Juridisch.
 - Scholtes, J.C. (2009). *Text Mining, the next step in search technology; Finding what doesn't seem to be there, or finding who doesn't want to be found*. Inaugural lecture, Maastricht University. [Download (1535 downloads)](https://cris.maastrichtuniversity.nl/en/publications/text-mining-de-volgende-stap-in-zoektechnologie-vinden-zonder-pre)
